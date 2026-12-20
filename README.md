@@ -1,6 +1,6 @@
 # Yash Chhikara — Portfolio
 
-A one-page portfolio for Yash Chhikara, software engineer. It combines two styles:
+A one-page portfolio for Yash Chhikara, Software Development Engineer at S&P Global working in regulatory reporting. It combines two styles:
 
 - **Light editorial look:** cream `#F9EBE7` background, ink `#2A0A0C` text, red gradient display headings (Anton), a magnetic hero portrait, a two-row scroll marquee, character-by-character About text, a dark Services band with a looping stack marquee, and sticky-stacking project cards.
 - **Live build animation:** the page starts empty and a swarm of robot cursors builds it as you scroll. Each bot flies to a block, drags out a wireframe, then the text types in, pops in or wipes in.

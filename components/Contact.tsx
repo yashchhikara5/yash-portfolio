@@ -1,9 +1,10 @@
-import { ArrowUpRight, Github, Instagram, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, Github, Instagram, Linkedin, Mail, Phone } from "lucide-react";
 import { ContactButton, SectionHeading } from "@/components/primitives";
 import { CONTACT, PROFILE } from "@/lib/content";
 
 const ICONS = {
   mail: Mail,
+  phone: Phone,
   github: Github,
   linkedin: Linkedin,
   instagram: Instagram,

@@ -6,11 +6,13 @@
 export const PROFILE = {
   first: "Yash",
   fullName: "Yash Chhikara",
-  role: "Software Engineer",
-  email: "55747425+yashchhikara5@users.noreply.github.com",
-  location: "New Delhi, India",
+  role: "Software Development Engineer",
+  company: "S&P Global",
+  email: "yashchhikara5@gmail.com",
+  phone: "+91 99103 56769",
+  location: "Gurugram, India",
   metaDescription:
-    "Portfolio of Yash Chhikara, software engineer in New Delhi. Python and JavaScript projects in fraud risk scoring, graph fraud detection and bot detection.",
+    "Portfolio of Yash Chhikara, Software Development Engineer at S&P Global in Gurugram. Regulatory reporting (trade and transaction reporting), Python and data engineering, with projects in fraud risk scoring, graph fraud detection and bot detection.",
   /** Transparent PNG or SVG cut-out in /public. Replace it with your own (1920 x 2160 works best). */
   portrait: "/portrait-placeholder.svg",
   portraitAlt: "Yash Chhikara portrait placeholder",
@@ -30,7 +32,7 @@ export const NAV = [
 export const HERO = {
   /** Big gradient heading = `${greeting} ${PROFILE.first}` */
   greeting: "Hi, i'm",
-  tagline: "a software engineer building fraud detection, bot detection and data tools that work",
+  tagline: "a software development engineer at S&P Global, building regulatory reporting systems and data tools that work",
   ctaLabel: "Contact Me",
   ctaHref: "#contact",
 };
@@ -49,28 +51,28 @@ export interface MarqueeTile {
 
 export const MARQUEE: { top: MarqueeTile[]; bottom: MarqueeTile[] } = {
   top: [
+    { label: "Regulatory Reporting", sub: "S&P Global" },
+    { label: "Trade Reporting", sub: "EMIR · MiFID II · SFTR" },
+    { label: "CFTC · ASIC · MAS", sub: "Cross-jurisdiction" },
+    { label: "Python", sub: "Data and automation" },
+    { label: "SQL", sub: "Data quality" },
     { label: "Fraud Risk", sub: "IEEE-CIS ML pipeline" },
-    { label: "Python", sub: "ML and data" },
-    { label: "LightGBM", sub: "Fraud scoring" },
     { label: "Graph Fraud", sub: "Fraud ring detection" },
     { label: "Bot Detection", sub: "Behavioural biometrics" },
     { label: "FastAPI", sub: "Model serving" },
     { label: "Docker", sub: "Containers" },
-    { label: "SHAP", sub: "Explainable AI" },
-    { label: "JavaScript", sub: "Web" },
-    { label: "TypeScript", sub: "Types" },
-    { label: "NetworkX", sub: "Graph analytics" },
+    { label: "LightGBM", sub: "Fraud scoring" },
   ],
   bottom: [
-    { label: "Isolation Forest", sub: "Anomaly detection" },
-    { label: "DBSCAN", sub: "Clustering" },
-    { label: "UMAP", sub: "Visualisation" },
+    { label: "Reconciliation", sub: "Reporting breaks" },
+    { label: "Exception Management", sub: "Rejections and fixes" },
+    { label: "Anomaly Detection", sub: "Isolation Forest" },
+    { label: "Clustering", sub: "DBSCAN" },
+    { label: "Explainable AI", sub: "SHAP" },
     { label: "scikit-learn", sub: "Machine learning" },
     { label: "Pandas", sub: "Data pipelines" },
     { label: "Git", sub: "Version control" },
     { label: "GitHub", sub: "Code hosting" },
-    { label: "Vercel", sub: "Deploy" },
-    { label: "Next.js", sub: "Web" },
     { label: "Ship, then polish", sub: "Principle" },
   ],
 };
@@ -82,7 +84,7 @@ export const MARQUEE: { top: MarqueeTile[]; bottom: MarqueeTile[] } = {
 export const ABOUT = {
   heading: "About me",
   paragraph:
-    "I'm a software engineer in New Delhi. I build data and machine learning projects with Python, including fraud risk scoring, fraud ring detection and bot detection. I like to turn messy data into clear tools that work. Let's build something incredible together!",
+    "I'm a Software Development Engineer at S&P Global in Gurugram, working in regulatory reporting. I help build the systems that capture, validate and report trade and transaction data across regimes like EMIR, MiFID II, SFTR, CFTC, ASIC, MAS, HKMA and JFSA. I care about data quality, reconciliation and automation, so reports reach regulators on time and without errors. Outside of work, I build Python projects in fraud risk scoring, graph fraud detection and bot detection. Let's build something incredible together!",
   ctaLabel: "Contact Me",
 };
 
@@ -99,10 +101,12 @@ export const PROPS: { glyph: string; corner: "tl" | "bl" | "tr" | "br"; rotate: 
 /* ------------------------------------------------------------------ */
 
 export const TIMELINE = [
+  { title: "S&P Global", sub: "Software Development Engineer · Regulatory Reporting", tag: "SDE" },
+  { title: "Regulatory Reporting", sub: "Trade and transaction reporting · EMIR, MiFID II, SFTR, CFTC, ASIC, MAS, HKMA, JFSA", tag: "Domain" },
   { title: "Fraud Risk Scoring", sub: "IEEE-CIS dataset · LightGBM, SHAP and FastAPI serving", tag: "AUC 0.91" },
   { title: "Graph Fraud Detection", sub: "Entity graph and fraud ring analysis with NetworkX", tag: "+0.026" },
   { title: "Bot Detection", sub: "Behavioural biometrics · Isolation Forest and DBSCAN", tag: "AUC 0.99" },
-  { title: "Open Source", sub: "github.com/yashchhikara5 · Python, JavaScript and TypeScript", tag: "GitHub" },
+  { title: "Certified in AI", sub: "Oracle Cloud Infrastructure 2025 · AI Foundations and Generative AI Professional", tag: "Oracle" },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -112,13 +116,13 @@ export const TIMELINE = [
 export const SERVICES = [
   {
     n: "01",
-    title: "Software & Web Development",
-    desc: "Websites and dashboards with JavaScript, TypeScript, React and Next.js, built to load quickly and stay easy to use.",
+    title: "Regulatory Reporting Systems",
+    desc: "Trade and transaction reporting pipelines that capture, validate, enrich and submit data to regulators across multiple jurisdictions.",
   },
   {
     n: "02",
-    title: "Machine Learning & Data",
-    desc: "Supervised and unsupervised models in Python with LightGBM, scikit-learn, SHAP and Pandas, from raw data to clear results.",
+    title: "Data Quality & Automation",
+    desc: "Reconciliation, exception management and automated checks with Python and SQL, so reporting breaks are found and fixed early.",
   },
   {
     n: "03",
@@ -127,13 +131,17 @@ export const SERVICES = [
   },
   {
     n: "04",
-    title: "Fraud & Risk Analytics",
-    desc: "Feature engineering, graph analytics and anomaly detection to find fraud rings, risky transactions and bot sessions.",
+    title: "Machine Learning & Fraud Analytics",
+    desc: "Supervised and unsupervised models with LightGBM, scikit-learn and SHAP, plus graph and anomaly detection to find fraud rings and bot sessions.",
   },
 ];
 
 export const TOOLS = [
   "Python",
+  "SQL",
+  "Regulatory Reporting",
+  "EMIR · MiFID II · SFTR",
+  "Reconciliation",
   "LightGBM",
   "XGBoost",
   "scikit-learn",
@@ -150,7 +158,6 @@ export const TOOLS = [
   "React",
   "Next.js",
   "Tailwind CSS",
-  "Node.js",
   "Git",
   "GitHub",
   "Vercel",
@@ -209,10 +216,11 @@ export const PROJECTS: Project[] = [
 export const CONTACT = {
   heading: "Let’s talk",
   blurb:
-    "Open to software engineering roles and interesting data projects. The fastest way to reach me is email.",
+    "Open to software engineering roles and interesting data projects. The fastest way to reach me is email or phone.",
   ctaLabel: "Email Me",
   channels: [
     { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: "mail" },
+    { label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, "")}`, icon: "phone" },
     { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github, icon: "github" },
     { label: "LinkedIn", value: "in/yash-c-0b6203121", href: PROFILE.links.linkedin, icon: "linkedin" },
   ] as const,
