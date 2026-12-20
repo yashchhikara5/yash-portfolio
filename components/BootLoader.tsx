@@ -7,7 +7,7 @@ import { agentStore, useAgentSettings } from "@/lib/agent-store";
 import { runTour } from "@/lib/tour";
 import { PROFILE } from "@/lib/content";
 
-const BOOT_MS = 600;
+const BOOT_MS = 800;
 
 /** A ring of agent dots on an empty page; the agents spawn from it and start building. */
 export function BootLoader() {

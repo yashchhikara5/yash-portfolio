@@ -89,10 +89,10 @@ html.build-mode [data-build]:not(.built) {
   visibility: hidden;
 }
 [data-build="pop"].built:not(.instant) {
-  animation: build-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: build-pop 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-build="wipe"].built:not(.instant) {
-  animation: build-wipe 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: build-wipe 0.42s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @keyframes build-pop {
   from {
