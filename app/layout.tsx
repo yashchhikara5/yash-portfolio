@@ -10,12 +10,18 @@ const mono = Geist_Mono({ subsets: ["latin"], variable: "--nf-mono", display: "s
 
 const TITLE = `${PROFILE.fullName} — ${PROFILE.role}`;
 
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yashchhikara.com";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: TITLE,
   description: PROFILE.metaDescription,
   openGraph: {
     title: TITLE,
     description: PROFILE.metaDescription,
+    url: "/",
+    siteName: TITLE,
+    type: "website",
     images: [PROFILE.portrait],
   },
 };
@@ -26,10 +32,10 @@ export const viewport: Viewport = {
 };
 
 /**
- * Runs before first paint so the page starts empty for the agents to build.
- * Order: ?agents=on|off, then the viewer's last dock toggle, then the OS reduced-motion setting.
+ * The page shows fully built by default. The agent animation is opt-in:
+ * add ?agents=on to the URL to see the bots build the page.
  */
-const BUILD_MODE_SCRIPT = `(function(){try{var d=document.documentElement,q=new URLSearchParams(location.search).get('agents'),s=null;try{s=localStorage.getItem('agents')}catch(e){}var r=matchMedia('(prefers-reduced-motion: reduce)').matches;if(q?q!=='off':s?s==='on':!r)d.classList.add('build-mode')}catch(e){}})();`;
+const BUILD_MODE_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search).get('agents');if(q==='on')document.documentElement.classList.add('build-mode')}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (

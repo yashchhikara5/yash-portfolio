@@ -139,6 +139,18 @@ export function ContactButton({ href, children }: { href: string; children: Reac
   );
 }
 
+export function OutlineButton({ href, children, download = false }: { href: string; children: ReactNode; download?: boolean }) {
+  return (
+    <a
+      href={href}
+      {...(download ? { download: "" } : { target: "_blank", rel: "noreferrer" })}
+      className="inline-flex select-none items-center justify-center whitespace-nowrap rounded-full border-2 border-ink px-8 py-3 text-xs font-medium uppercase tracking-widest text-ink transition-colors duration-200 hover:bg-ink hover:text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg active:scale-[0.97] sm:px-10 sm:py-3.5 sm:text-sm md:px-12 md:py-4 md:text-base"
+    >
+      {children}
+    </a>
+  );
+}
+
 export function LiveProjectButton({ href, children = "Live Project" }: { href: string; children?: ReactNode }) {
   return (
     <a

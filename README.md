@@ -30,17 +30,17 @@ Everything you need to edit is in **`lib/content.ts`**:
 | `PROJECTS` | Sticky cards. Add `live`, `code`, and `images: [small, small, tall]` |
 | `CONTACT` | Contact heading, blurb, channels, footer note |
 
-Images go in `public/`. The hero uses `public/portrait-placeholder.svg` until you add your own transparent PNG cut-out (1920 x 2160 works best), then set `PROFILE.portrait` to the new file.
+The agent animation is off by default. Add `?agents=on` to the URL to see the bots build the page. Add your CV at `public/cv.pdf` for the Download CV button.
 
 ## Record a reel
 
 1. Open `http://localhost:3210/?agents=on` in Chrome, full screen (F11), 100% zoom.
-2. Start recording, then click **Tour** in the bottom dock (or press `T`).
+2. Start recording, then press `T` to start the tour.
 3. The page reloads empty, the bots build the hero, then it scrolls by itself.
 
 Keys: `T` tour · `A` agents on/off · `P` pause.
 
-With reduced motion turned on, everything shows instantly. Add `?agents=on` or use the Tour button to see the build.
+Images go in `public/`. The hero uses `public/portrait-placeholder.svg` until you add your own transparent PNG cut-out (1920 x 2160 works best), then set `PROFILE.portrait` to the new file.
 
 ## Deploy
 

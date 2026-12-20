@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { ContactButton, FadeIn, Magnet } from "@/components/primitives";
+import { ContactButton, FadeIn, Magnet, OutlineButton } from "@/components/primitives";
 import { HERO, NAV, PROFILE } from "@/lib/content";
 
 export function Hero() {
@@ -74,7 +74,10 @@ export function Hero() {
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20} className="shrink-0">
-          <div data-build="pop">
+          <div data-build="pop" className="flex flex-col items-end gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <OutlineButton href={PROFILE.cv} download>
+              {HERO.cvLabel}
+            </OutlineButton>
             <ContactButton href={HERO.ctaHref}>{HERO.ctaLabel}</ContactButton>
           </div>
         </FadeIn>

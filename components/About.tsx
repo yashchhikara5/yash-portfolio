@@ -1,4 +1,4 @@
-import { AnimatedText, ContactButton, FadeIn, SectionHeading } from "@/components/primitives";
+import { AnimatedText, ContactButton, FadeIn, OutlineButton, SectionHeading } from "@/components/primitives";
 import { ABOUT, PROFILE, PROPS } from "@/lib/content";
 
 const CORNERS: Record<string, string> = {
@@ -38,8 +38,11 @@ export function About() {
           className="max-w-[560px] text-center text-[clamp(1rem,2vw,1.35rem)] font-medium leading-relaxed text-ink"
         />
         <FadeIn y={20} delay={0.1}>
-          <div data-build="pop">
+          <div data-build="pop" className="flex flex-col items-center gap-3 sm:flex-row sm:gap-4">
             <ContactButton href={`mailto:${PROFILE.email}`}>{ABOUT.ctaLabel}</ContactButton>
+            <OutlineButton href={PROFILE.cv} download>
+              Download CV
+            </OutlineButton>
           </div>
         </FadeIn>
       </div>

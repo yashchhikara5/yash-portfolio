@@ -2,7 +2,6 @@ import { About } from "@/components/About";
 import { BootLoader } from "@/components/BootLoader";
 import { Builder } from "@/components/Builder";
 import { Contact } from "@/components/Contact";
-import { Dock } from "@/components/Dock";
 import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
 import { Marquee } from "@/components/Marquee";
@@ -24,7 +23,6 @@ export default function Home() {
         <Projects />
         <Contact />
       </main>
-      <Dock />
       <Builder />
     </>
   );

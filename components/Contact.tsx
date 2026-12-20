@@ -56,7 +56,7 @@ export function Contact() {
           © {new Date().getFullYear()} {PROFILE.fullName}
         </span>
         <span>
-          {CONTACT.footerNote} · {PROFILE.location}
+          {PROFILE.role} · {PROFILE.company} · {PROFILE.location}
         </span>
       </footer>
     </section>

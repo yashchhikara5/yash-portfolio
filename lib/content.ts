@@ -10,6 +10,8 @@ export const PROFILE = {
   company: "S&P Global",
   email: "yashchhikara5@gmail.com",
   phone: "+91 99103 56769",
+  /** Put your CV at public/cv.pdf (or change this path). */
+  cv: "/cv.pdf",
   location: "Gurugram, India",
   metaDescription:
     "Portfolio of Yash Chhikara, Software Development Engineer at S&P Global in Gurugram. Regulatory reporting (trade and transaction reporting), Python and data engineering, with projects in fraud risk scoring, graph fraud detection and bot detection.",
@@ -31,10 +33,11 @@ export const NAV = [
 
 export const HERO = {
   /** Big gradient heading = `${greeting} ${PROFILE.first}` */
-  greeting: "Hi, i'm",
+  greeting: "Hi, I’m",
   tagline: "a software development engineer at S&P Global, building regulatory reporting systems and data tools that work",
   ctaLabel: "Contact Me",
   ctaHref: "#contact",
+  cvLabel: "Download CV",
 };
 
 /* ------------------------------------------------------------------ */
@@ -224,5 +227,5 @@ export const CONTACT = {
     { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github, icon: "github" },
     { label: "LinkedIn", value: "in/yash-c-0b6203121", href: PROFILE.links.linkedin, icon: "linkedin" },
   ] as const,
-  footerNote: "Built by an agent swarm",
+  footerNote: "",
 };
