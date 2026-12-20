@@ -27,18 +27,21 @@ export function Experience() {
           </p>
           <p className="mt-4 max-w-3xl text-[14px] leading-relaxed text-muted">{EXPERIENCE.summary}</p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-5 border-t border-line pt-6 sm:grid-cols-4">
-            {EXPERIENCE.stats.map((s) => (
-              <div key={s.label}>
-                <dd className="hero-heading font-display text-[clamp(24px,3.2vw,42px)] leading-none tracking-tight">
-                  {s.value}
-                </dd>
-                <dt className="mt-1.5 font-mono text-[9.5px] uppercase leading-relaxed tracking-[0.12em] text-muted">
-                  {s.label}
-                </dt>
-              </div>
-            ))}
-          </dl>
+          <div className="mt-8 border-t border-line pt-6">
+            <p className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-muted">
+              Tech stack
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {EXPERIENCE.stack.map((t) => (
+                <li
+                  key={t}
+                  className="rounded-full border border-line-strong px-3 py-1 text-[12px] leading-none text-ink"
+                >
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <ul className="mt-8 border-t border-line md:mt-10">
@@ -54,6 +57,9 @@ export function Experience() {
                   {w.title}
                 </h3>
                 <p className="mt-2.5 max-w-3xl text-[14px] leading-relaxed text-muted">{w.desc}</p>
+                <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">
+                  {w.stack.join(" · ")}
+                </p>
               </div>
             </li>
           ))}

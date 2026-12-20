@@ -25,7 +25,7 @@ Everything you need to edit is in **`lib/content.ts`**:
 | `HERO` | Greeting, tagline, Contact button |
 | `MARQUEE` | The two scroll rows. Add `image: "/work/shot.png"` to a tile to show a screenshot |
 | `ABOUT` / `PROPS` | About paragraph, button, corner glyphs |
-| `EXPERIENCE` | Role, stats, selected work and certifications |
+| `EXPERIENCE` | Role, tech stack, focus areas (with their tech) and certifications |
 | `SERVICES` / `SKILL_GROUPS` / `TOOLS` | Dark band list, grouped skills and the looping stack marquee |
 | `PROJECTS` | Sticky cards. Add `live`, `code`, and `images: [small, small, tall]` |
 | `CONTACT` | Contact heading, blurb, channels, footer note |
