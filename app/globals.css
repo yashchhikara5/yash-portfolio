@@ -238,6 +238,65 @@ html.build-mode [data-build]:not(.built) {
   animation: bot-ripple 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+/* ---------- Dock box: agents rest here at the end of the page ---------- */
+.agent-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  width: 220px;
+  height: 92px;
+  border: 1px dashed color-mix(in srgb, var(--color-wire) 55%, transparent);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--color-card) 85%, transparent);
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+.agent-dock.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+.agent-dock::before {
+  content: "agents at rest";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + 6px);
+  text-align: center;
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-faint);
+}
+/* Resting: no bobbing, eyes closed, name hidden, just a small sleeping badge */
+.agent-cursor[data-state="rest"] .bot-tag {
+  animation: none;
+  left: 10px;
+  top: 17px;
+  padding: 3px 4px 3px 3px;
+  box-shadow: none;
+}
+.agent-cursor[data-state="rest"] .bot-name {
+  display: none;
+}
+.agent-cursor[data-state="rest"] .bot-eye {
+  animation: none;
+  width: 3.5px;
+  height: 1px;
+  box-shadow: none;
+}
+.agent-cursor[data-state="rest"] .bot-antenna::after {
+  animation: none;
+  opacity: 0.35;
+  box-shadow: none;
+}
+.agent-cursor[data-state="rest"] .bot-arrow {
+  filter: none;
+  transform: rotate(0deg);
+}
+
 /* Working: eyes narrow into scanning LEDs, antenna flashes, no bobbing */
 .agent-cursor[data-state="working"] .bot-tag {
   animation: none;

@@ -71,6 +71,7 @@ export function Builder() {
   const frames = useRef<(HTMLDivElement | null)[]>([]);
   const tags = useRef<(HTMLSpanElement | null)[]>([]);
   const ripples = useRef<(HTMLSpanElement | null)[]>([]);
+  const dock = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!booted) return;
@@ -224,11 +225,27 @@ export function Builder() {
 
       const anchorRect = swarm && anchor && queue.length === 0 ? anchor.getBoundingClientRect() : null;
 
+      // At the very bottom of the page the agents stop moving and rest in a dock box.
+      const atEnd = window.scrollY + vh() >= document.documentElement.scrollHeight - 8;
+      const rest = atEnd && queue.length === 0 && agents.every((a) => !a.job);
+      const dockEl = dock.current;
+      const dockRect = rest && dockEl ? dockEl.getBoundingClientRect() : null;
+      if (dockEl) dockEl.classList.toggle("on", rest);
+      const COLS = 6;
+      if (dockEl) dockEl.style.height = `${Math.ceil(n / COLS) * 36 + 20}px`;
+
       for (let i = 0; i < n; i++) {
         const a = agents[i];
         const def = AGENTS[i];
 
-        if (a.phase === "idle") {
+        if (a.phase === "idle" && dockRect) {
+          // Park in the dock box: a neat 6-column grid that sits at the bottom of the screen.
+          const col = i % COLS;
+          const row = Math.floor(i / COLS);
+          a.tx = dockRect.left + 16 + col * 34;
+          a.ty = dockRect.top + 13 + row * 36;
+          a.rate = 9;
+        } else if (a.phase === "idle") {
           const active = agents.reduce((c, b) => c + (b.job ? 1 : 0), 0);
           if (active >= MAX_ACTIVE || !takeJob(i, now)) {
             if (anchorRect) {
@@ -337,7 +354,7 @@ export function Builder() {
           // Lean into horizontal motion like a little rover.
           a.tilt += (clamp(dx * 1.6, -14, 14) - a.tilt) * 0.2;
           c.style.setProperty("--tilt", `${a.tilt.toFixed(2)}deg`);
-          const state = a.phase === "idle" ? "idle" : a.phase === "travel" ? "moving" : "working";
+          const state = a.phase === "idle" ? (rest ? "rest" : "idle") : a.phase === "travel" ? "moving" : "working";
           if (c.dataset.state !== state) c.dataset.state = state;
         }
       }
@@ -362,6 +379,7 @@ export function Builder() {
       className="pointer-events-none fixed inset-0 z-[90] overflow-hidden transition-opacity duration-300"
       style={{ opacity: booted && enabled ? 1 : 0 }}
     >
+      <div ref={dock} className="agent-dock" />
       {AGENTS.slice(0, count).map((a, i) => (
         <div key={a.name}>
           <div ref={(el) => { frames.current[i] = el; }} className="build-frame" style={{ "--c": a.color } as CSSProperties}>

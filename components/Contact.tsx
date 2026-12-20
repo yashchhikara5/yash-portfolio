@@ -51,7 +51,7 @@ export function Contact() {
         })}
       </ul>
 
-      <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-line px-1 pb-28 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint md:px-2">
+      <footer className="mt-20 flex flex-wrap items-center justify-between gap-3 border-t border-line px-1 pb-36 pt-6 font-mono text-[10.5px] uppercase tracking-[0.12em] text-faint md:px-2">
         <span>
           © {new Date().getFullYear()} {PROFILE.fullName}
         </span>
