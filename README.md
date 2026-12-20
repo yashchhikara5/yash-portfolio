@@ -11,7 +11,7 @@ The cursors are part of the site's own code, so it works in any browser, phones 
 
 ```bash
 npm install
-npm run dev        # http://localhost:3210/?agents=on
+npm run dev        # http://localhost:3210/
 ```
 
 ## Edit content
@@ -30,11 +30,11 @@ Everything you need to edit is in **`lib/content.ts`**:
 | `PROJECTS` | Sticky cards. Add `live`, `code`, and `images: [small, small, tall]` |
 | `CONTACT` | Contact heading, blurb, channels, footer note |
 
-The agent animation is off by default. Add `?agents=on` to the URL to see the bots build the page. Add your CV at `public/cv.pdf` for the Download CV button.
+The agent cursors are on by default. Add `?agents=off` to the URL to see the page fully built with no animation. Add your CV at `public/cv.pdf` for the Download CV button.
 
 ## Record a reel
 
-1. Open `http://localhost:3210/?agents=on` in Chrome, full screen (F11), 100% zoom.
+1. Open `http://localhost:3210/` in Chrome, full screen (F11), 100% zoom.
 2. Start recording, then press `T` to start the tour.
 3. The page reloads empty, the bots build the hero, then it scrolls by itself.
 

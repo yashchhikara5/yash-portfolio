@@ -2,7 +2,7 @@ import { agentStore } from "./agent-store";
 
 const SPEED_PX_PER_S = 95;
 const RAMP = 0.06;
-const HERO_BUILD_MS = 5200; // let the agents finish the hero before scrolling
+const HERO_BUILD_MS = 2600; // let the agents finish the hero before scrolling
 
 let raf = 0;
 let timer = 0;

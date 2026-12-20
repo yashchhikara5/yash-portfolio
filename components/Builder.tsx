@@ -49,7 +49,7 @@ const rand = (a: number, b: number) => a + Math.random() * (b - a);
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 /** Cap on agents building at once, so only a few wireframes are on screen at a time. */
-const MAX_ACTIVE = 6;
+const MAX_ACTIVE = 10;
 
 function textNodes(el: HTMLElement): Text[] {
   const out: Text[] = [];
@@ -117,7 +117,7 @@ export function Builder() {
         });
         queue.sort((a, b) => (a.el.compareDocumentPosition(b.el) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
       },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      { rootMargin: "0px 0px 15% 0px", threshold: 0.01 },
     );
     if (root.classList.contains("build-mode")) {
       document.querySelectorAll<HTMLElement>("[data-build]").forEach((el) => io.observe(el));
@@ -187,7 +187,7 @@ export function Builder() {
         a.job = job;
         a.phase = "travel";
         a.t0 = now;
-        a.rate = 6.5;
+        a.rate = 15;
         return true;
       }
       return false;
@@ -210,7 +210,7 @@ export function Builder() {
 
       // Safety net: nothing stays hidden for long, even if every agent is busy.
       for (let q = queue.length - 1; q >= 0; q--) {
-        if (now - queue[q].queuedAt > 12000 && parentReady(queue[q].el)) {
+        if (now - queue[q].queuedAt > 3500 && parentReady(queue[q].el)) {
           buildNow(queue[q].el);
           queue.splice(q, 1);
         }
@@ -234,8 +234,8 @@ export function Builder() {
             } else if (now > a.until) {
               a.tx = rand(80, vw() - 80);
               a.ty = rand(110, vh() - 140);
-              a.until = now + rand(1400, 3200);
-              a.rate = 1.6;
+              a.until = now + rand(900, 2000);
+              a.rate = 2.4;
             }
           }
         }
@@ -247,11 +247,11 @@ export function Builder() {
           if (a.phase === "travel") {
             a.tx = r.left;
             a.ty = r.top;
-            if (Math.hypot(a.tx - a.x, a.ty - a.y) < 10 || now - a.t0 > 1300) {
+            if (Math.hypot(a.tx - a.x, a.ty - a.y) < 14 || now - a.t0 > 650) {
               a.phase = "draw";
               a.t0 = now;
               pulse(i);
-              a.dur = clamp(380 + (r.width + r.height) * 0.3, 480, 850);
+              a.dur = clamp(180 + (r.width + r.height) * 0.1, 220, 420);
               setFrame(i, r.left, r.top, 0, 0);
               showFrame(i, true);
               const f = frames.current[i];
@@ -263,7 +263,7 @@ export function Builder() {
             label(i, `${def.name} · ${Math.round(r.width)} × ${Math.round(r.height)}`);
             a.tx = r.left + r.width * p;
             a.ty = r.top + r.height * p;
-            a.rate = 18;
+            a.rate = 28;
             if (p >= 1) {
               a.phase = "fill";
               a.t0 = now;
@@ -277,10 +277,10 @@ export function Builder() {
                 el.style.minHeight = `${r.height}px`;
                 nodes.forEach((t) => (t.nodeValue = ""));
                 a.typing = { nodes, full, total };
-                a.dur = clamp(total * 14, 320, 1500);
+                a.dur = clamp(total * 5, 200, 600);
                 label(i, `${def.name} · typing`);
               } else {
-                a.dur = 460;
+                a.dur = 260;
                 label(i, `${def.name} · ${a.job.kind === "wipe" ? "rendering" : "placing"}`);
               }
               el.classList.add("built");
@@ -304,7 +304,7 @@ export function Builder() {
               const row = Math.min(lines - 1, Math.floor(prog));
               a.tx = r.left + (prog - row) * r.width;
               a.ty = r.top + (row + 0.75) * (r.height / lines);
-              a.rate = 14;
+              a.rate = 28;
             } else {
               a.tx = r.left + r.width * (0.55 + 0.3 * p);
               a.ty = r.top + r.height * (0.55 + 0.3 * p);

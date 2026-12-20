@@ -89,10 +89,10 @@ html.build-mode [data-build]:not(.built) {
   visibility: hidden;
 }
 [data-build="pop"].built:not(.instant) {
-  animation: build-pop 0.46s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: build-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 [data-build="wipe"].built:not(.instant) {
-  animation: build-wipe 0.55s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: build-wipe 0.32s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 @keyframes build-pop {
   from {
@@ -117,8 +117,8 @@ html.build-mode [data-build]:not(.built) {
   background: color-mix(in srgb, var(--color-wire) 8%, transparent);
   opacity: 0;
   transition:
-    opacity 0.35s ease,
-    background-color 0.45s ease;
+    opacity 0.2s ease,
+    background-color 0.25s ease;
   will-change: transform, width, height;
 }
 .build-frame.filling {

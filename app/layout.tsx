@@ -32,10 +32,10 @@ export const viewport: Viewport = {
 };
 
 /**
- * The page shows fully built by default. The agent animation is opt-in:
- * add ?agents=on to the URL to see the bots build the page.
+ * The agent build animation is on by default. Add ?agents=off to the URL
+ * to see the page fully built with no animation.
  */
-const BUILD_MODE_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search).get('agents');if(q==='on')document.documentElement.classList.add('build-mode')}catch(e){}})();`;
+const BUILD_MODE_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search).get('agents');if(q!=='off')document.documentElement.classList.add('build-mode')}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
