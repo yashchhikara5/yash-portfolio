@@ -20,12 +20,12 @@ export function Hero() {
 
       {/* Navbar */}
       <FadeIn y={-20} className="relative z-20">
-        <nav data-build="type" aria-label="Primary" className="flex items-center justify-between px-6 pt-6 md:px-10 md:pt-8">
+        <nav data-build="type" aria-label="Primary" className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 px-5 pt-5 sm:justify-between sm:gap-x-4 sm:px-6 sm:pt-6 md:px-10 md:pt-8">
           {NAV.map((n) => (
             <a
               key={n.id}
               href={`#${n.id}`}
-              className="text-sm font-medium uppercase tracking-wider text-ink transition-opacity duration-200 hover:opacity-70 md:text-lg lg:text-[1.4rem]"
+              className="text-[11px] font-medium uppercase tracking-wider text-ink transition-opacity duration-200 hover:opacity-70 sm:text-xs md:text-base lg:text-[1.25rem]"
             >
               {n.label}
             </a>

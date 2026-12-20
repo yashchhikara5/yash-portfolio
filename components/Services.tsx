@@ -1,15 +1,15 @@
 import { FadeIn, SectionHeading } from "@/components/primitives";
-import { SERVICES, TOOLS } from "@/lib/content";
+import { SERVICES, SKILL_GROUPS, TOOLS } from "@/lib/content";
 
 export function Services() {
   return (
     <section
-      id="services"
-      className="relative z-0 rounded-t-[40px] bg-ink px-5 pb-24 pt-20 text-bg sm:rounded-t-[50px] sm:px-8 sm:pb-28 sm:pt-24 md:rounded-t-[60px] md:px-10 md:pb-36 md:pt-32"
+      id="skills"
+      className="relative z-0 scroll-mt-10 rounded-t-[40px] bg-ink px-5 pb-24 pt-20 text-bg sm:rounded-t-[50px] sm:px-8 sm:pb-28 sm:pt-24 md:rounded-t-[60px] md:px-10 md:pb-36 md:pt-32"
     >
       <div data-build="wipe">
         <SectionHeading dark className="mb-16 sm:mb-20 md:mb-28">
-          Services
+          Skills
         </SectionHeading>
       </div>
 
@@ -28,6 +28,25 @@ export function Services() {
           </li>
         ))}
       </ul>
+
+      {/* Grouped skills */}
+      <div className="mx-auto mt-12 grid max-w-5xl gap-4 sm:grid-cols-2 md:mt-16">
+        {SKILL_GROUPS.map((g) => (
+          <div key={g.title} data-build="pop" className="rounded-3xl border border-bg/15 p-6">
+            <h3 className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-bg/60">{g.title}</h3>
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {g.items.map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-bg/20 px-3 py-1 text-[12px] leading-none text-bg/85"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
 
       {/* Looping stack marquee */}
       <div className="mx-auto mt-14 max-w-5xl md:mt-20">

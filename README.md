@@ -1,6 +1,6 @@
 # Yash Chhikara — Portfolio
 
-A one-page portfolio for Yash Chhikara, Software Development Engineer at S&P Global working in regulatory reporting. It combines two styles:
+A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence working on regulatory reconciliation reporting. It combines two styles:
 
 - **Light editorial look:** cream `#F9EBE7` background, ink `#2A0A0C` text, red gradient display headings (Anton), a magnetic hero portrait, a two-row scroll marquee, character-by-character About text, a dark Services band with a looping stack marquee, and sticky-stacking project cards.
 - **Live build animation:** the page starts empty and a swarm of robot cursors builds it as you scroll. Each bot flies to a block, drags out a wireframe, then the text types in, pops in or wipes in.
@@ -25,8 +25,8 @@ Everything you need to edit is in **`lib/content.ts`**:
 | `HERO` | Greeting, tagline, Contact button |
 | `MARQUEE` | The two scroll rows. Add `image: "/work/shot.png"` to a tile to show a screenshot |
 | `ABOUT` / `PROPS` | About paragraph, button, corner glyphs |
-| `TIMELINE` | Highlight rows |
-| `SERVICES` / `TOOLS` | Dark band list and the looping stack marquee |
+| `EXPERIENCE` | Role, stats, selected work and certifications |
+| `SERVICES` / `SKILL_GROUPS` / `TOOLS` | Dark band list, grouped skills and the looping stack marquee |
 | `PROJECTS` | Sticky cards. Add `live`, `code`, and `images: [small, small, tall]` |
 | `CONTACT` | Contact heading, blurb, channels, footer note |
 
