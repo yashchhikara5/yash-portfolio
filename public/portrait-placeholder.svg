@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 2160" fill="none">
+  <defs>
+    <linearGradient id="ink" x1="0.15" y1="0" x2="0.85" y2="1">
+      <stop offset="0" stop-color="#2A0A0C"/>
+      <stop offset="0.55" stop-color="#4A0D12"/>
+      <stop offset="1" stop-color="#8E141C"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.45" r="0.5">
+      <stop offset="0" stop-color="#E8221C" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#E8221C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="960" cy="1010" rx="760" ry="860" fill="url(#glow)"/>
+  <path d="M360 2160C360 1800 610 1580 960 1580C1310 1580 1560 1800 1560 2160Z" fill="url(#ink)"/>
+  <rect x="850" y="1280" width="220" height="330" rx="110" fill="url(#ink)"/>
+  <circle cx="960" cy="930" r="330" fill="url(#ink)"/>
+  <path d="M1274 1040C1250 1150 1180 1225 1085 1265" stroke="#FD4B16" stroke-width="22" stroke-linecap="round" opacity="0.85"/>
+  <path d="M420 1710C520 1640 640 1600 760 1590" stroke="#F9EBE7" stroke-width="10" stroke-linecap="round" opacity="0.18"/>
+  <text x="960" y="1990" text-anchor="middle" font-family="Arial Black, Arial, Helvetica, sans-serif" font-weight="900" font-size="270" letter-spacing="8" fill="#F9EBE7">YC</text>
+</svg>

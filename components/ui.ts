@@ -1,0 +1,3 @@
+/** Shared style for the controls in the bottom dock: idle / hover / active / focus-visible / disabled. */
+export const dockBtn =
+  "inline-flex select-none items-center justify-center gap-2 whitespace-nowrap font-mono uppercase tracking-[0.08em] transition-[background-color,color,border-color,transform] duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-flame focus-visible:ring-offset-2 focus-visible:ring-offset-bg disabled:pointer-events-none disabled:opacity-40 h-8 rounded-full px-3 text-[10.5px] text-muted hover:bg-ink/10 hover:text-ink active:bg-ink/15";
