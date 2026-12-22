@@ -1,0 +1,66 @@
+name: Deploy to S3
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build static site
+        run: npm run build
+        env:
+          NEXT_PUBLIC_SITE_URL: https://yashchhikara.com
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_REGION }}
+
+      # Hashed files in /_next never change name, so cache them for a year.
+      - name: Upload _next assets
+        run: >
+          aws s3 sync out/_next "s3://${{ secrets.S3_BUCKET }}/_next"
+          --delete
+          --cache-control "public, max-age=31536000, immutable"
+
+      # Images and other public files.
+      - name: Upload public files
+        run: >
+          aws s3 sync out "s3://${{ secrets.S3_BUCKET }}"
+          --exclude "_next/*" --exclude "*.html"
+          --cache-control "public, max-age=86400"
+
+      # HTML must revalidate so new deploys show at once.
+      - name: Upload HTML
+        run: >
+          aws s3 sync out "s3://${{ secrets.S3_BUCKET }}"
+          --exclude "*" --include "*.html"
+          --cache-control "public, max-age=0, must-revalidate"
+
+      # Optional: runs only when the Cloudflare secrets are set.
+      - name: Purge Cloudflare cache
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: |
+          curl -sS -X POST "https://api.cloudflare.com/client/v4/zones/${CLOUDFLARE_ZONE_ID}/purge_cache" \
+            -H "Authorization: Bearer ${CLOUDFLARE_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            --data '{"purge_everything":true}' | tee /dev/stderr | grep -q '"success":true'
