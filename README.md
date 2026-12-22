@@ -44,7 +44,37 @@ Images go in `public/`. The hero uses `public/portrait-placeholder.svg` until yo
 
 ## Deploy
 
-Push to GitHub and import the repo into Vercel. No environment variables are needed.
+The site is static (`output: "export"`), hosted on AWS S3 behind Cloudflare at `https://yashchhikara.com`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and syncs it to the S3 bucket.
+
+Add these repository secrets under GitHub → Settings → Secrets and variables → Actions:
+
+| Secret | Value |
+| --- | --- |
+| `AWS_ACCESS_KEY_ID` | Access key of the IAM user that can write to the bucket |
+| `AWS_SECRET_ACCESS_KEY` | Secret key of that IAM user |
+| `AWS_REGION` | Bucket region, for example `ap-south-1` |
+| `S3_BUCKET` | Bucket name, for example `yashchhikara.com` |
+| `CLOUDFLARE_API_TOKEN` | Optional. Token with Zone → Cache Purge permission |
+| `CLOUDFLARE_ZONE_ID` | Optional. Zone ID from the Cloudflare dashboard |
+
+S3 setup: bucket named after the domain, Block Public Access off, static website hosting on (index `index.html`, error `404.html`), and this bucket policy (replace the bucket name if it differs):
+
+```json
+{
+  "Version": "2012-10-08",
+  "Statement": [
+    {
+      "Sid": "PublicRead",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::yashchhikara.com/*"
+    }
+  ]
+}
+```
+
+Cloudflare setup: add `yashchhikara.com`, move the nameservers from Spaceship to the two Cloudflare nameservers, keep the existing MX and TXT records for Spacemail, then add a proxied CNAME `@` → `yashchhikara.com.s3-website.<region>.amazonaws.com`. Set a configuration rule that uses Flexible SSL for this host, because the S3 website endpoint does not serve HTTPS. Add `www` as a proxied CNAME to the root and a redirect rule from `www` to the root.
 
 ## Stack
 

@@ -8,7 +8,7 @@ export const PROFILE = {
   fullName: "Yash Chhikara",
   role: "Software Development Engineer (.NET)",
   company: "S&P Global Market Intelligence",
-  email: "yashchhikara5@gmail.com",
+  email: "work@yashchhikara.com",
   phone: "+91 99103 56769",
   /** Put your CV at public/cv.pdf (or change this path). */
   cv: "/cv.pdf",
@@ -20,7 +20,7 @@ export const PROFILE = {
   portraitAlt: "Yash Chhikara portrait placeholder",
   links: {
     github: "https://github.com/yashchhikara5",
-    linkedin: "https://www.linkedin.com/in/yash-c-0b6203121/",
+    linkedin: "https://www.linkedin.com/in/yashchhikara/",
   },
 } as const;
 
@@ -347,7 +347,7 @@ export const CONTACT = {
     { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: "mail" },
     { label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, "")}`, icon: "phone" },
     { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github, icon: "github" },
-    { label: "LinkedIn", value: "in/yash-c-0b6203121", href: PROFILE.links.linkedin, icon: "linkedin" },
+    { label: "LinkedIn", value: "in/yashchhikara", href: PROFILE.links.linkedin, icon: "linkedin" },
   ] as const,
   footerNote: "",
 };
