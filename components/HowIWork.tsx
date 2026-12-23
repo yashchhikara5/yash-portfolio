@@ -1,23 +1,22 @@
 import { FadeIn, SectionIntro } from "@/components/primitives";
-import { APPROACH, APPROACH_INTRO } from "@/lib/content";
+import { APPROACH } from "@/lib/content";
 
-export function Approach() {
+export function HowIWork() {
   return (
     <section id="approach" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
         <SectionIntro
-          index="04"
-          label="Approach"
+          label={APPROACH.label}
           title={
             <>
-              Slow to diagnose. <em className="italic text-rust">Fast to ship.</em>
+              Measure first. <em className="italic text-rust">Then fix the cause.</em>
             </>
           }
-          intro={APPROACH_INTRO}
+          intro={APPROACH.intro}
         />
 
         <ol className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {APPROACH.map((s, i) => (
+          {APPROACH.habits.map((s, i) => (
             <li key={s.n}>
               <FadeIn delay={i * 0.06}>
                 <div className="flex gap-5">
@@ -31,6 +30,13 @@ export function Approach() {
             </li>
           ))}
         </ol>
+
+        <FadeIn className="mt-14">
+          <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{APPROACH.lookingForLabel}</p>
+            <p className="mt-3 max-w-4xl text-base leading-relaxed text-ink sm:text-lg">{APPROACH.lookingFor}</p>
+          </div>
+        </FadeIn>
       </div>
     </section>
   );

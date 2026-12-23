@@ -4,7 +4,7 @@ import { NAV, PROFILE } from "@/lib/content";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-4 px-6 sm:px-8">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
         <a
           href="#top"
           className="font-display text-2xl leading-none tracking-[-0.01em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
@@ -12,7 +12,7 @@ export function SiteHeader() {
           Yash Chhikara<span className="text-rust">.</span>
         </a>
 
-        <nav aria-label="Primary" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
           {NAV.map((n) => (
             <a
               key={n.id}

@@ -5,17 +5,8 @@ import { CONTACT, PROFILE } from "@/lib/content";
 export function Contact() {
   return (
     <section id="contact" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
-        <SectionIntro
-          index="08"
-          label="Contact"
-          title={
-            <>
-              Hiring someone who makes production <em className="italic text-rust">calm?</em>
-            </>
-          }
-          intro={CONTACT.blurb}
-        />
+      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
+        <SectionIntro label={CONTACT.label} title={CONTACT.title} intro={CONTACT.blurb} />
 
         <FadeIn>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">

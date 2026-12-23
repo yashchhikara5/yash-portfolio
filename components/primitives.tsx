@@ -21,6 +21,9 @@ export function FadeIn({
   delay?: number;
   className?: string;
 }) {
+  const reduce = useReducedMotion();
+  if (reduce) return <div className={className}>{children}</div>;
+
   return (
     <motion.div
       className={className}
@@ -67,17 +70,15 @@ export function RevealText({ text, className = "" }: { text: string; className?:
 }
 
 /* ------------------------------------------------------------------ */
-/* SectionIntro: small index label, serif heading, short intro line    */
+/* SectionIntro: label, serif heading, short intro line                */
 /* ------------------------------------------------------------------ */
 
 export function SectionIntro({
-  index,
   label,
   title,
   intro,
   dark = false,
 }: {
-  index: string;
   label: string;
   title: ReactNode;
   intro?: string;
@@ -85,9 +86,7 @@ export function SectionIntro({
 }) {
   return (
     <FadeIn>
-      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/60" : "text-rust"}`}>
-        {index} / {label}
-      </p>
+      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/60" : "text-rust"}`}>{label}</p>
       <h2
         className={`mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl md:text-6xl ${
           dark ? "text-bg" : "text-ink"
