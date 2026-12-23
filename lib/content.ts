@@ -379,7 +379,9 @@ export const BEYOND: BeyondItem[] = [
   {
     label: "Fitness enthusiast",
     title: "The gym is my reset.",
-    text: "Training teaches the same lesson as production: steady work beats sudden bursts. A good session clears my head for the next debugging round.",
+    text: "33 weight-training sessions in 2026, 38h 12m in total. On the bike: 20 rides and 628.3 km all time.",
+    href: "https://www.strava.com/athletes/yash_chhikara",
+    linkLabel: "See my Strava",
   },
   {
     label: "Runner",
