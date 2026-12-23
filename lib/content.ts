@@ -35,11 +35,12 @@ export const NAV = [
 /* ------------------------------------------------------------------ */
 
 export const HERO = {
-  eyebrow: "Software Development Engineer · .NET · AWS · Gurugram",
+  name: "Yash Chhikara",
+  eyebrow: "Software Development Engineer (.NET) · Gurugram, India",
   titleLead: "Slow systems,",
   titleAccent: "made fast.",
   summary:
-    "Backend engineer with two years at S&P Global Market Intelligence. I build and support regulatory reporting systems in C#, .NET 8/10 and AWS, backed by MySQL. I cut the largest consolidated client file by about 70% (7h 21m to 2h 11m), led the Notification Service to production, and handled 154 production issues in 2026 on a platform that serves 600+ financial institutions.",
+    "Software development engineer with two years of experience building backend services in C# and .NET for financial software. I work on large-scale data processing and regulatory reporting: designing reliable services, improving performance, and keeping systems stable in production. I use AWS, MySQL, Docker, Kubernetes, CI/CD and observability tools, with a focus on distributed systems, idempotency, clean APIs and maintainable code.",
   chips: [
     "C#",
     ".NET 8 / 10",
