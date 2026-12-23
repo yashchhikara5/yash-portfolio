@@ -9,12 +9,11 @@ export const PROFILE = {
   role: "Software Development Engineer (.NET)",
   company: "S&P Global Market Intelligence",
   email: "work@yashchhikara.com",
-  phone: "+91 99103 56769",
-  /** Put your CV at public/cv.pdf (or change this path). */
-  cv: "/cv.pdf",
+  /** CV file in public/. Built by resume/build_resume.py. */
+  cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf",
   location: "Gurugram, India",
   metaDescription:
-    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence. He cut a 1.4 GB regulatory reconciliation file from 7h 21m to 2h 11m, led the Notification Service to production and handled 154 production issues in 2026. Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions.",
+    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He works on reconciliation services that handle ~8 GB production archives and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. He led the Notification Service to production and resolved 154 production issues in 2026. Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
   links: {
     github: "https://github.com/yashchhikara5",
     linkedin: "https://www.linkedin.com/in/yashchhikara/",
@@ -24,9 +23,9 @@ export const PROFILE = {
 export const NAV = [
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "off-the-clock", label: "Off the clock" },
   { id: "approach", label: "How I work" },
   { id: "background", label: "Background" },
+  { id: "off-the-clock", label: "Off the clock" },
   { id: "contact", label: "Contact" },
 ] as const;
 
@@ -36,11 +35,11 @@ export const NAV = [
 
 export const HERO = {
   name: "Yash Chhikara",
-  eyebrow: "Software Development Engineer (.NET) · Gurugram, India",
+  eyebrow: "Backend engineer at S&P Global (Cappitech) · 2.5+ years",
   titleLead: "Slow systems,",
   titleAccent: "made fast.",
   summary:
-    "Software development engineer with two years of experience building backend services in C# and .NET for financial software. I work on large-scale data processing and regulatory reporting: designing reliable services, improving performance, and keeping systems stable in production. I use AWS, MySQL, Docker, Kubernetes, CI/CD and observability tools, with a focus on distributed systems, idempotency, clean APIs and maintainable code.",
+    "I own reconciliation services that process ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m. I build reliable C# and .NET services for regulatory reporting, where a wrong or duplicate report is a problem, not just a bug.",
   chips: [
     "C#",
     ".NET 8 / 10",
@@ -49,6 +48,7 @@ export const HERO = {
     "MySQL",
     "Docker · Kubernetes",
     "GitHub Actions",
+    "Distributed systems",
   ],
   primaryLabel: "See the work",
   primaryHref: "#work",
@@ -56,21 +56,40 @@ export const HERO = {
 } as const;
 
 export const PROOF = [
-  { value: "~70%", label: "faster on the largest client file, 1.4 GB" },
-  { value: "600+", label: "financial institutions on the platform" },
-  { value: "154", label: "production issues handled in 2026, 82 high priority" },
+  { value: "~70%", label: "faster: a 1.4 GB test archive went from 7h 21m to 2h 11m" },
+  { value: "~8 GB", label: "production consolidated archives, zipped" },
   { value: "60+", label: "schema files generated from one 25,000-item batch" },
+  { value: "154", label: "production issues resolved in 2026, 82 high priority" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Work: the role and three stories from production                    */
+/* Work: platform context, ownership, three stories from production    */
 /* ------------------------------------------------------------------ */
+
+export const PLATFORM = {
+  label: "The platform",
+  stats: [
+    { value: "650+", label: "capital-markets clients" },
+    { value: ">10%", label: "of EU trading volume" },
+    { value: "10+", label: "regulatory regimes" },
+  ],
+  text: "Cappitech is S&P Global's regulatory-reporting SaaS. I work on its reconciliation and task-coordination services, where a wrong or duplicate report is a regulatory problem, not just a bug.",
+  source: "Platform figures: public Cappitech and S&P Global product materials.",
+} as const;
+
+export interface CaseStudy {
+  n: string;
+  title: string;
+  area: string;
+  ownership: string;
+  blocks: { label: string; text: string }[];
+}
 
 export const WORK = {
   label: "Selected work",
   title: "Three problems from my day job.",
   intro:
-    "I work on Cappitech Reconciliation (Recon) and Task Coordinator (TC) at S&P Global Market Intelligence. Our services compare trade data and produce regulatory reports for EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA. Banks and asset managers depend on these reports for their filings. These three projects show how I think about performance, correctness and ownership.",
+    "I work on the Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) at S&P Global Market Intelligence. The platform compares trade data and files regulatory reports across EMIR Refit, SFTR, CFTC, ASIC, MiFID II, HKMA and other regimes. These three projects show how I work from diagnosis to production, and where my ownership starts and ends.",
   role: "Software Development Engineer (.NET)",
   company: "S&P Global Market Intelligence",
   period: "Jun 2024 – Present",
@@ -78,51 +97,162 @@ export const WORK = {
   summary:
     "Cappitech Recon and Task Coordinator: Scheduler, Delivery, API and Notification services. They produce regulatory reconciliation reports for global financial institutions across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA.",
   stack: ["C#", ".NET 8 → .NET 10", "AWS S3 · SQS · Lambda", "MySQL", "Docker", "Helm", "GitHub Actions"],
+  scopeLabel: "Ownership map",
+  scopeTitle: "Where I own, and where I contribute.",
+  scope: [
+    {
+      area: "Notification Service",
+      status: "Owned",
+      detail:
+        "Primary author. Led the service end to end: architecture input, internals, data model, outbox and DLQ, Helm chart, runbook, QA and UAT.",
+    },
+    {
+      area: "Production reliability",
+      status: "Owned",
+      detail:
+        "154 issues in 2026, including 82 high priority and 14 TechOps escalations. Added logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
+    },
+    {
+      area: "Releases and CI/CD",
+      status: "Owned",
+      detail:
+        "GitHub Actions pipelines with SonarQube, Mend and Fortify gates; 34 pull requests across Helm deployment repos; releases every 2 to 3 weeks.",
+    },
+    {
+      area: "Recon platform",
+      status: "Contributed",
+      detail:
+        "Performance and correctness on the large-file pipeline: streaming, bounded batching, the distributed lock and zip handling above 2 GB.",
+    },
+    {
+      area: "Task Coordinator",
+      status: "Contributed",
+      detail:
+        "Work across Scheduler, Delivery and API services, including configurable parallel message processing, and with Product on Price, Valuation and Event Date logic.",
+    },
+  ],
   stories: [
     {
       n: "01",
-      title: "The 1.4 GB file",
-      problem:
-        "One consolidated client file took 7 hours 21 minutes to process. Timing logs showed the write phase at 320 to 336 seconds per 25,000-item batch, while the database phase took about 2 seconds.",
-      work: "I replaced the slow write path with buffered writes, streaming I/O and bounded batching. I also fixed zip handling for archives above 2 GB.",
-      result: "The file now finishes in 2h 11m, about 70% faster. One batch still fans out to 60+ schema files.",
+      title: "Performance at production scale",
+      area: "Recon pipeline",
+      ownership: "Contributor: I diagnosed and fixed the write path inside the existing service.",
+      blocks: [
+        {
+          label: "Context and stakes",
+          text: "Consolidated client archives arrive zipped and reach about 8 GB in production. Each archive is split into batches and fanned out into schema files for reconciliation reports, so a slow write path turns into hours of backlog.",
+        },
+        {
+          label: "My role and scope",
+          text: "Contributor. I measured the phases, found the write path and changed it. The pipeline design, schema and output format stayed with the team.",
+        },
+        {
+          label: "Diagnosis",
+          text: "On a 1.4 GB test archive, end-to-end processing took 7h 21m. Per-phase timing logs showed the write phase at 320 to 336 seconds per 25,000-item batch, while the database phase took about 2 seconds. The cost was in the write path, not the database.",
+        },
+        {
+          label: "Design decisions and trade-offs",
+          text: "Stream the input instead of holding it in memory. Buffer writes and bound the batch size. One 25,000-item batch still fans out to 60+ schema files. Fix zip handling above 2 GB so production-sized archives work. Trade-off: bounded batches give predictable memory in exchange for more, smaller writes.",
+        },
+        {
+          label: "Ship",
+          text: "Merged into the existing reconciliation pipeline through the team review and CI checks, with phase-level timing logs in place to prove the effect.",
+        },
+        {
+          label: "Operate",
+          text: "The phase timing logs stayed in the service, so the next slow phase is visible without attaching a profiler.",
+        },
+        {
+          label: "Result",
+          text: "The 1.4 GB test archive finishes in 2h 11m, about 70% faster, with the same output. Production archives reach about 8 GB zipped and use the same path; I do not have before-and-after timings for archives of that size yet.",
+        },
+      ],
     },
     {
       n: "02",
-      title: "Safe under redelivery",
-      problem:
-        "SQS delivers at least once. A duplicate run on a regulatory file is not acceptable, because the client and the regulator must see the same report.",
-      work: "I built a distributed lock in MySQL with Dapper, keyed by the S3 file key: insert-based acquire, a heartbeat with conditional takeover, instance-scoped release, and a cap of 2 large files in flight.",
-      result: "The pipeline processes each file effectively once over at-least-once delivery, with lock-takeover metrics for observability.",
+      title: "Correctness under redelivery",
+      area: "Recon pipeline",
+      ownership: "Contributor: I designed and built the lock inside the existing worker.",
+      blocks: [
+        {
+          label: "Context and stakes",
+          text: "SQS delivers at least once, so the same file can arrive twice. A duplicate reconciliation run is not acceptable: the client and the regulator must see the same report.",
+        },
+        {
+          label: "My role and scope",
+          text: "Contributor. I owned the lock design and its implementation inside the existing worker; queue topology and deployment stayed with the team.",
+        },
+        {
+          label: "Diagnosis",
+          text: "Retries and duplicate events could start a second run for the same S3 file key while the first was still in flight. The pipeline needed one owner per file, even when workers restart or stop mid-run.",
+        },
+        {
+          label: "Design decisions and trade-offs",
+          text: "A distributed lock in MySQL with Dapper, keyed by the S3 file key: insert-based acquire, a heartbeat that renews the lease, conditional takeover only when the lease is stale, and instance-scoped release so one worker cannot free another worker's lock. A cap of two large files in flight gives backpressure over raw throughput. MySQL was already the coordination point, so this added no new infrastructure to run. Trade-off: a lease adds heartbeat traffic and takeover edge cases in exchange for correctness.",
+        },
+        {
+          label: "Ship",
+          text: "Shipped inside the existing worker with lock-takeover metrics so operators can see when ownership moves.",
+        },
+        {
+          label: "Operate",
+          text: "Lock-takeover metrics and logs show when a worker stopped and another took over. The file key keeps release safe across restarts.",
+        },
+        {
+          label: "Result",
+          text: "Each file is processed effectively once over at-least-once delivery, with lock-takeover metrics for observability.",
+        },
+      ],
     },
     {
       n: "03",
       title: "The Notification Service",
-      problem:
-        "QA and operations teams fetched Trade Repository reports from S3 by hand, one report at a time.",
-      work: "I led the service end to end: data-driven subscriptions, event and delivery ledgers, lease-based dispatch, an outbox relay and dead-letter queue (DLQ) handling, plus the Helm chart and runbook.",
-      result: "It passed QA and UAT end-to-end tests and removed manual report fetching for QA and operations.",
+      area: "Task Coordinator",
+      ownership: "Primary author: I led the service end to end.",
+      blocks: [
+        {
+          label: "Context and stakes",
+          text: "QA and operations teams fetched Trade Repository reports from S3 by hand, one report at a time. Notifications had to reach the right people automatically, and every status had to match what really happened.",
+        },
+        {
+          label: "My role and scope",
+          text: "Primary author. I led the service end to end: architecture input, service internals, MySQL data model, SQS and lease-based dispatch, outbox relay and DLQ handling, Helm chart, runbook, and QA and UAT sign-off.",
+        },
+        {
+          label: "Diagnosis",
+          text: "Manual fetching was slow and easy to get wrong. A notification could also be lost if a delivery failed or a consumer restarted, and a status label that says sent when nothing was delivered misleads the team.",
+        },
+        {
+          label: "Design decisions and trade-offs",
+          text: "Data-driven subscriptions in MySQL. Event and delivery ledgers so every notification has a record. Lease-based dispatch with an outbox relay, DLQ handling and replay for failed deliveries. Status wording matched to the true delivery state. Trade-off: more tables and moving parts in exchange for no lost notifications and a full audit trail.",
+        },
+        {
+          label: "Ship",
+          text: "Helm chart for deployment, QA and UAT end-to-end tests, and a runbook for operations.",
+        },
+        {
+          label: "Operate",
+          text: "DLQ alerts, delivery ledgers and a runbook. Delivery state is visible, and a failed message can be replayed.",
+        },
+        {
+          label: "Result",
+          text: "Passed QA and UAT end-to-end tests, is in production, and removed manual report fetching from S3 for QA and operations teams.",
+        },
+      ],
     },
+  ] satisfies CaseStudy[],
+  productionLabel: "Production ownership",
+  productionTitle: "Production is part of the job.",
+  productionIntro:
+    "Handling incidents taught me to fix the cause and leave the next person a way to see it.",
+  production: [
+    { value: "154", label: "production issues handled in 2026" },
+    { value: "82", label: "high or highest priority" },
+    { value: "14", label: "TechOps escalations" },
+    { value: "34", label: "pull requests across Helm deployment repos" },
   ],
-  moreLabel: "The rest of the job",
-  more: [
-    {
-      label: "Production",
-      text: "Handled 154 production issues in 2026, including 82 high or highest priority and 14 TechOps escalations. I added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks to stop repeats.",
-    },
-    {
-      label: "Releases",
-      text: "I maintain GitHub Actions CI/CD pipelines with SonarQube, Mend and Fortify quality gates, and raised 34 pull requests across Helm deployment repos. Releases ship every 2 to 3 weeks.",
-    },
-    {
-      label: "Services",
-      text: "I contribute across TC's four deployable services (Scheduler, Delivery, API and Notification) and work with Product on Price, Valuation and Event Date logic.",
-    },
-    {
-      label: "Platform",
-      text: "I upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
-    },
-  ],
+  productionNote:
+    "I added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks so the same issue does not come back. Releases ship every 2 to 3 weeks, and I upgraded the Reconciliation Lambda from .NET 8 to .NET 10. I also tune MySQL queries, schemas and partitioning.",
   earlierLabel: "Before S&P Global",
   earlier: {
     role: "Full Stack Developer Intern",
@@ -143,17 +273,27 @@ export interface Project {
   summary: string;
   stack: string[];
   code: string;
-  /** Cover image in public/photos/. Code art shows if the file is missing. */
-  cover: string;
-  art: "fraud" | "graph" | "bot";
+  /** Cover image in public/photos/. Code art shows if the field or file is missing. */
+  cover?: string;
+  art: "strava" | "fraud" | "graph";
 }
 
 export const PROJECTS_INTRO =
-  "Personal projects in Python and machine learning. They keep my data skills sharp and teach me tools I do not use at work.";
+  "A .NET service that powers the live numbers lower on this page, plus personal projects in Python and machine learning.";
 
 export const PROJECTS: Project[] = [
   {
     n: "01",
+    title: "Strava Sync",
+    category: ".NET 10 · AWS serverless",
+    summary:
+      "A .NET 10 Lambda service that keeps the Training numbers on this site current. A Strava webhook lands on a Function URL, SQS buffers events with a DLQ, DynamoDB stores one item per activity, and the worker rewrites strava.json in the site bucket. Terraform provisions the stack, and 33 NUnit tests cover the core logic and event flow.",
+    stack: [".NET 10", "AWS Lambda", "SQS + DLQ", "DynamoDB", "S3", "Terraform"],
+    code: "https://github.com/yashchhikara5/strava-sync",
+    art: "strava",
+  },
+  {
+    n: "02",
     title: "Fraud Risk Scoring",
     category: "Machine learning · IEEE-CIS",
     summary:
@@ -164,7 +304,7 @@ export const PROJECTS: Project[] = [
     art: "fraud",
   },
   {
-    n: "02",
+    n: "03",
     title: "Graph Fraud Detection",
     category: "Graph analytics · Fraud rings",
     summary:
@@ -173,17 +313,6 @@ export const PROJECTS: Project[] = [
     code: "https://github.com/yashchhikara5/graph-fraud-project",
     cover: "/photos/project-graph.jpg",
     art: "graph",
-  },
-  {
-    n: "03",
-    title: "Bot Detection",
-    category: "Behavioural biometrics · ML",
-    summary:
-      "A model that learns from typing cadence, mouse, click, scroll and session timing across 50,000 sessions. Isolation Forest and DBSCAN catch new bot types without labels.",
-    stack: ["Python", "LightGBM", "Isolation Forest", "DBSCAN", "SHAP"],
-    code: "https://github.com/yashchhikara5/bot-detection-project",
-    cover: "/photos/project-bot.jpg",
-    art: "bot",
   },
 ];
 
@@ -277,7 +406,7 @@ export const APPROACH = {
     {
       n: "01",
       title: "Measure",
-      text: "Find the real cost before I change code. Per-phase timing logs showed the write path at 336 seconds and the database at about 2.",
+      text: "Find the real cost before I change code. Per-phase timing logs showed the write path at 336 seconds per batch and the database phase at about 2.",
     },
     {
       n: "02",
@@ -295,9 +424,6 @@ export const APPROACH = {
       text: "Watch logs, metrics and DLQ alerts. When something breaks, fix the cause and leave a runbook behind.",
     },
   ],
-  lookingForLabel: "What I am looking for",
-  lookingFor:
-    "Backend and cloud engineering roles where reliability and scale matter. I work with C#, .NET 8/10, ASP.NET Core, REST APIs, AWS (S3, SQS, Lambda, EventBridge, CloudWatch), MySQL, Docker, Kubernetes, Helm and GitHub Actions.",
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -332,91 +458,32 @@ export const BACKGROUND = {
     },
     {
       when: "2026",
-      title: "Ownership at scale",
-      text: "Cut the largest reconciliation file by about 70%, led the Notification Service to production, and handled 154 production issues.",
+      title: "Ownership at production scale",
+      text: "Cut processing of a 1.4 GB reconciliation test archive from 7h 21m to 2h 11m, about 70%; production archives reach ~8 GB zipped. Led the Notification Service to production and handled 154 production issues.",
     },
   ],
   skillsLabel: "Toolkit",
   skillGroups: [
-    { title: "Languages", items: ["C#", "SQL", "Python", "JavaScript", "TypeScript"] },
+    { title: "Languages", items: ["C#", "SQL", "Python", "TypeScript"] },
     {
-      title: "Backend & APIs",
-      items: [
-        ".NET 8",
-        ".NET 10",
-        "ASP.NET Core",
-        "REST APIs",
-        "JWT",
-        "Swagger / OpenAPI",
-        "FluentValidation",
-        "LINQ",
-        "async / await",
-        "concurrency",
-        "MediatR",
-        "Dapper",
-        "Polly",
-      ],
+      title: "Backend and APIs",
+      items: [".NET 8", ".NET 10", "ASP.NET Core", "REST APIs", "async / await", "concurrency", "MediatR", "Dapper", "Polly"],
     },
     {
       title: "Distributed systems",
-      items: [
-        "event-driven architecture",
-        "batch processing",
-        "idempotency",
-        "distributed locking",
-        "retries",
-        "dead-letter queues (DLQ)",
-        "outbox pattern",
-        "state machines",
-      ],
+      items: ["event-driven architecture", "batch processing", "idempotency", "distributed locking", "retries", "dead-letter queues (DLQ)", "outbox pattern"],
     },
     {
       title: "Data",
-      items: [
-        "MySQL",
-        "PostgreSQL",
-        "Npgsql",
-        "DbUp migrations",
-        "schema design",
-        "query optimisation",
-        "partition pruning",
-        "streaming and buffered I/O",
-      ],
+      items: ["MySQL", "PostgreSQL", "query optimisation", "partition pruning", "streaming and buffered I/O"],
     },
     {
-      title: "Cloud & DevOps",
-      items: [
-        "AWS S3",
-        "SQS FIFO",
-        "Lambda",
-        "EventBridge",
-        "Amazon MQ",
-        "Secrets Manager",
-        "CloudWatch",
-        "Docker",
-        "Kubernetes",
-        "Helm",
-        "GitHub Actions",
-        "CI/CD",
-        "JFrog",
-      ],
+      title: "Cloud and DevOps",
+      items: ["AWS S3", "SQS FIFO", "Lambda", "EventBridge", "Secrets Manager", "CloudWatch", "Docker", "Kubernetes", "Helm", "GitHub Actions", "CI/CD"],
     },
     {
-      title: "Quality & observability",
-      items: [
-        "NUnit",
-        "MSTest",
-        "Moq",
-        "coverlet",
-        "SonarQube",
-        "Mend",
-        "Fortify",
-        "NLog",
-        ".NET metrics",
-        "health probes",
-        "code review",
-        "runbooks",
-      ],
+      title: "Quality and observability",
+      items: ["NUnit", "MSTest", "Moq", "SonarQube", "Mend", "Fortify", "NLog", ".NET metrics", "health probes", "runbooks"],
     },
   ],
   educationLabel: "Education",
@@ -451,11 +518,10 @@ export const CONTACT = {
   label: "Contact",
   title: "Say hi.",
   blurb:
-    "I am open to .NET backend and cloud roles where reliability and scale matter. The fastest way to reach me is email or phone.",
+    "Questions, roles, or just want to compare notes on .NET and distributed systems? Email is the fastest way to reach me.",
   ctaLabel: "Email me",
   channels: [
     { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
-    { label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, "")}` },
     { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github },
     { label: "LinkedIn", value: "in/yashchhikara", href: PROFILE.links.linkedin },
   ],

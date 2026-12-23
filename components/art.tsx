@@ -230,27 +230,82 @@ function GraphCover({ className = "" }: { className?: string }) {
   );
 }
 
-function BotCover({ className = "" }: { className?: string }) {
-  const wave = (amp: number, shift: number) => {
-    const pts: string[] = [];
-    for (let x = 0; x <= 800; x += 20) {
-      const y = 260 + Math.sin((x + shift) / 62) * amp + Math.sin((x + shift) / 21) * (amp * 0.3);
-      pts.push(`${x},${y.toFixed(1)}`);
-    }
-    return pts.join(" ");
-  };
-  const keys = [90, 130, 160, 240, 270, 380, 410, 430, 520, 560, 640, 690, 720];
+function StravaCover({ className = "" }: { className?: string }) {
+  const nodes = [
+    { x: 46, label: "WEBHOOK" },
+    { x: 240, label: "SQS + DLQ" },
+    { x: 440, label: "WORKER" },
+    { x: 628, label: "S3 JSON" },
+  ];
   return (
-    <Frame viewBox="0 0 800 600" label="Keystroke and cursor telemetry art" className={className}>
+    <Frame viewBox="0 0 800 600" label="Strava sync pipeline: webhook to SQS to worker to S3" className={className}>
       <rect width="800" height="600" fill={INK} />
-      <polyline points={wave(120, 0)} fill="none" stroke={ACCENT} strokeWidth="3" opacity="0.6" />
-      <polyline points={wave(84, 120)} fill="none" stroke={GOLD} strokeWidth="3" opacity="0.9" />
-      <polyline points={wave(46, 260)} fill="none" stroke={CREAM} strokeWidth="2" opacity="0.5" />
-      {keys.map((x, i) => (
-        <rect key={i} x={x} y={460 - (i % 4) * 18} width="10" height={40 + (i % 4) * 18} rx="4" fill={CREAM} opacity="0.55" />
+      <g opacity="0.2" stroke={CREAM} strokeWidth="1">
+        {Array.from({ length: 9 }, (_, i) => (
+          <line key={`h${i}`} x1="0" y1={60 + i * 60} x2="800" y2={60 + i * 60} />
+        ))}
+      </g>
+      {nodes.map((n, i) => (
+        <g key={n.label}>
+          <rect
+            x={n.x}
+            y="236"
+            width="126"
+            height="92"
+            rx="18"
+            fill={i === 2 ? ACCENT : "#173328"}
+            stroke={i === 3 ? GOLD : CREAM}
+            strokeOpacity={i === 3 ? 1 : 0.22}
+            strokeWidth="2"
+          />
+          <text
+            x={n.x + 63}
+            y="289"
+            textAnchor="middle"
+            fill={CREAM}
+            fontFamily="ui-monospace, monospace"
+            fontSize="16"
+            letterSpacing="1.5"
+          >
+            {n.label}
+          </text>
+          {i < nodes.length - 1 ? (
+            <path
+              d={`M${n.x + 132} 282 h46 m-12 -10 l12 10 l-12 10`}
+              fill="none"
+              stroke={GOLD}
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          ) : null}
+        </g>
       ))}
-      <path d="M560 120 L620 150 L590 158 L606 190 L588 198 L574 166 L554 180 Z" fill={CREAM} opacity="0.9" />
-      <circle cx="620" cy="150" r="22" fill="none" stroke={GOLD} strokeWidth="2.5" opacity="0.9" />
+      <rect x="290" y="386" width="220" height="62" rx="14" fill="none" stroke={CREAM} strokeOpacity="0.25" strokeWidth="2" />
+      <text
+        x="400"
+        y="423"
+        textAnchor="middle"
+        fill={CREAM}
+        fillOpacity="0.7"
+        fontFamily="ui-monospace, monospace"
+        fontSize="14"
+        letterSpacing="1.5"
+      >
+        DYNAMODB
+      </text>
+      <path d="M503 386 V330" fill="none" stroke={CREAM} strokeOpacity="0.35" strokeWidth="2" strokeDasharray="5 6" />
+      <text
+        x="400"
+        y="132"
+        textAnchor="middle"
+        fill={GOLD}
+        fontFamily="ui-monospace, monospace"
+        fontSize="14"
+        letterSpacing="2.5"
+      >
+        STRAVA → SITE
+      </text>
     </Frame>
   );
 }
@@ -281,7 +336,7 @@ export function SpeedDiagram() {
         </div>
       </div>
       <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-        1.4 GB consolidated file · same result
+        1.4 GB test archive · production archives reach ~8 GB zipped
       </p>
     </div>
   );
@@ -327,9 +382,9 @@ export function PipelineDiagram() {
   );
 }
 
-export function coverArt(kind: "fraud" | "graph" | "bot") {
+export function coverArt(kind: "strava" | "fraud" | "graph") {
   if (kind === "fraud") return <FraudCover />;
   if (kind === "graph") return <GraphCover />;
-  return <BotCover />;
+  return <StravaCover />;
 }
 

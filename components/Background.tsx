@@ -14,9 +14,9 @@ export function Background() {
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint">{BACKGROUND.journeyLabel}</h3>
             </FadeIn>
             <ol className="mt-4 border-t border-line">
-              {BACKGROUND.journey.map((j, i) => (
+              {BACKGROUND.journey.map((j) => (
                 <li key={j.title}>
-                  <FadeIn delay={i * 0.05}>
+                  <FadeIn>
                     <div className="grid gap-1 border-b border-line py-5 sm:grid-cols-[92px_1fr] sm:gap-6">
                       <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent sm:pt-1.5">
                         {j.when}
@@ -36,9 +36,9 @@ export function Background() {
             <FadeIn>
               <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-faint">{BACKGROUND.skillsLabel}</h3>
             </FadeIn>
-            <div className="mt-4 space-y-7">
-              {BACKGROUND.skillGroups.map((g, i) => (
-                <FadeIn key={g.title} delay={0.04 * (i % 3)}>
+            <div className="mt-4 space-y-6">
+              {BACKGROUND.skillGroups.map((g) => (
+                <FadeIn key={g.title}>
                   <h4 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{g.title}</h4>
                   <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {g.items.map((item) => (
@@ -66,7 +66,7 @@ export function Background() {
             </p>
           </FadeIn>
 
-          <FadeIn delay={0.08}>
+          <FadeIn>
             <p className="font-mono text-xs uppercase tracking-[0.16em] text-faint">{BACKGROUND.certsLabel}</p>
             <ul className="mt-3 space-y-3">
               {BACKGROUND.certifications.map((c) => (

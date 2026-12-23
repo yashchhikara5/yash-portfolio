@@ -5,8 +5,8 @@ Run from the project root:
     python3 resume/build_resume.py
 
 Outputs:
-    resume/Yash_Chhikara_Resume.pdf
-    public/cv.pdf
+    resume/Yash_Chhikara_SDE2_Backend_DotNet_Resume_v4.pdf
+    public/Yash-Chhikara-Backend-DotNet-CV.pdf
 """
 
 from pathlib import Path
@@ -18,15 +18,15 @@ from reportlab.lib.units import inch
 from reportlab.platypus import HRFlowable, Paragraph, SimpleDocTemplate
 
 ROOT = Path(__file__).resolve().parent.parent
-OUT_RESUME = ROOT / "resume" / "Yash_Chhikara_Resume.pdf"
-OUT_CV = ROOT / "public" / "cv.pdf"
+OUT_RESUME = ROOT / "resume" / "Yash_Chhikara_SDE2_Backend_DotNet_Resume_v4.pdf"
+OUT_CV = ROOT / "public" / "Yash-Chhikara-Backend-DotNet-CV.pdf"
 
 INK = HexColor("#111111")
 MUTED = HexColor("#444444")
 RULE = HexColor("#999999")
 
-BODY_SIZE = 9.2
-BODY_LEADING = 11.3
+BODY_SIZE = 8.8
+BODY_LEADING = 10.5
 
 NAME = ParagraphStyle(
     "Name",
@@ -39,26 +39,26 @@ NAME = ParagraphStyle(
 ROLE = ParagraphStyle(
     "Role",
     fontName="Helvetica-Bold",
-    fontSize=9.6,
-    leading=12,
+    fontSize=9.4,
+    leading=11.6,
     textColor=INK,
-    spaceAfter=3,
+    spaceAfter=2,
 )
 CONTACT = ParagraphStyle(
     "Contact",
     fontName="Helvetica",
-    fontSize=8.2,
-    leading=10,
+    fontSize=8.0,
+    leading=9.8,
     textColor=MUTED,
     spaceAfter=1,
 )
 SECTION = ParagraphStyle(
     "Section",
     fontName="Helvetica-Bold",
-    fontSize=9.6,
-    leading=11,
+    fontSize=9.3,
+    leading=10.6,
     textColor=INK,
-    spaceBefore=4,
+    spaceBefore=5,
     spaceAfter=1,
 )
 BODY = ParagraphStyle(
@@ -67,13 +67,13 @@ BODY = ParagraphStyle(
     fontSize=BODY_SIZE,
     leading=BODY_LEADING,
     textColor=INK,
-    spaceAfter=1,
+    spaceAfter=1.5,
 )
 JOB_TITLE = ParagraphStyle(
     "JobTitle",
     fontName="Helvetica-Bold",
-    fontSize=9.6,
-    leading=11.2,
+    fontSize=9.3,
+    leading=10.8,
     textColor=INK,
     spaceBefore=2,
     spaceAfter=0,
@@ -81,8 +81,8 @@ JOB_TITLE = ParagraphStyle(
 JOB_SUB = ParagraphStyle(
     "JobSub",
     fontName="Helvetica",
-    fontSize=8.8,
-    leading=10.4,
+    fontSize=8.4,
+    leading=9.9,
     textColor=MUTED,
     spaceAfter=1,
 )
@@ -92,9 +92,9 @@ BULLET = ParagraphStyle(
     fontSize=BODY_SIZE,
     leading=BODY_LEADING,
     textColor=INK,
-    leftIndent=10,
+    leftIndent=9,
     bulletIndent=0,
-    spaceAfter=0.6,
+    spaceAfter=0.8,
 )
 
 
@@ -120,7 +120,7 @@ def build():
     story.append(Paragraph("YASH CHHIKARA", NAME))
     story.append(
         Paragraph(
-            "Software Development Engineer (.NET) &nbsp;|&nbsp; Backend &nbsp;|&nbsp; Cloud &amp; DevOps",
+            "Backend Software Engineer (.NET) &nbsp;|&nbsp; Distributed Systems &nbsp;|&nbsp; AWS &amp; Kubernetes",
             ROLE,
         )
     )
@@ -140,11 +140,12 @@ def build():
     story += section("Professional Summary")
     story.append(
         Paragraph(
-            "Software Development Engineer (.NET) with 2.5+ years of experience building backend services, "
-            "data pipelines and cloud infrastructure for regulatory reconciliation at S&amp;P Global Market "
-            "Intelligence. Handled reconciliation data for 600+ SaaS clients and cut processing time by ~70% "
-            "with streaming, batching and SQL tuning. Strong in C#, .NET, AWS, Docker, Kubernetes/Helm and "
-            "CI/CD with GitHub Actions, plus hands-on DevSecOps tooling.",
+            "Backend engineer with 2.5+ years at S&amp;P Global Market Intelligence (Cappitech), building C#/.NET "
+            "distributed services for regulatory reconciliation across EU, US, SG and JP environments (EMIR Refit, "
+            "SFTR, CFTC, ASIC, MiFID II, HKMA). Production consolidated archives reach <b>~8 GB zipped</b>; on a "
+            "<b>1.4 GB test archive</b> I cut end-to-end processing from <b>7h 21m to 2h 11m (~70%)</b> with "
+            "streaming, buffered writes and bounded batching. Led an event-driven notification service end to end; "
+            "strong in effectively-once processing, concurrency, performance diagnosis and production reliability.",
             BODY,
         )
     )
@@ -152,20 +153,31 @@ def build():
     # ---------- Skills ----------
     story += section("Technical Skills")
     skill_lines = [
-        ("Languages:", "C#, SQL, Python, JavaScript, TypeScript"),
+        ("Languages:", "C#, SQL, Python, TypeScript"),
         (
             "Backend &amp; APIs:",
-            ".NET 8, .NET 10, ASP.NET Core, REST APIs, FastAPI, distributed systems, idempotency, "
-            "distributed locking, retries, dead-letter queues (DLQ), event-driven architecture, batch processing",
+            ".NET 8/.NET 10, ASP.NET Core, REST APIs, JWT, Swagger/OpenAPI, FluentValidation, LINQ, async/await, "
+            "concurrency, MediatR, Dapper, Polly",
         ),
-        ("Data:", "MySQL, schema design, migrations, query optimisation, partition pruning, streaming"),
-        ("Cloud (AWS):", "S3, SQS, Lambda, Secrets Manager"),
-        ("DevOps &amp; CI/CD:", "Docker, Kubernetes, Helm, GitHub Actions, JFrog, Git, CI/CD"),
-        ("DevSecOps &amp; Quality:", "SonarQube, Mend, Fortify, regression testing, code review"),
         (
-            "Observability &amp; Domain:",
-            "logging, metrics, root-cause analysis, incident management, runbooks; regulatory reporting, "
-            "reconciliation, EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID II, HKMA",
+            "Distributed Systems:",
+            "Event-driven architecture, batch processing, idempotency, distributed locking, retries, dead-letter "
+            "queues (DLQ), outbox pattern, state machines, Factory/Strategy patterns",
+        ),
+        (
+            "Data:",
+            "MySQL, PostgreSQL (Npgsql, DbUp migrations), schema design, query optimisation, partition pruning, "
+            "streaming / buffered I/O",
+        ),
+        (
+            "Cloud &amp; DevOps:",
+            "AWS (S3, SQS FIFO, Lambda, EventBridge, Amazon MQ, Secrets Manager, CloudWatch), Docker, Kubernetes, "
+            "Helm, GitHub Actions, CI/CD, JFrog",
+        ),
+        (
+            "Quality &amp; Observability:",
+            "NUnit, MSTest, Moq, coverlet, SonarQube, Mend, Fortify, NLog, .NET metrics, health probes, code review, "
+            "runbooks",
         ),
     ]
     for label, items in skill_lines:
@@ -175,106 +187,81 @@ def build():
     story += section("Experience")
     story.append(
         Paragraph(
-            "Software Development Engineer (.NET) &nbsp;|&nbsp; S&amp;P Global Market Intelligence",
+            "Software Development Engineer (.NET) — S&amp;P Global Market Intelligence, Gurugram &nbsp;|&nbsp; "
+            "Jun 2024 – Present",
             JOB_TITLE,
         )
     )
-    story.append(Paragraph("Gurugram, India &nbsp;|&nbsp; Jun 2024 – Present", JOB_SUB))
     story.append(
         Paragraph(
-            "Market Intelligence division · Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) "
-            "service. Recon produces regulatory reconciliation reports for global clients across EMIR Refit, "
-            "FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA.",
+            "Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) — Scheduler, Delivery, API and "
+            "Notification services producing regulatory reconciliation reports for global financial institutions; "
+            "the platform serves 650+ capital-markets clients.",
             JOB_SUB,
         )
     )
     story += bullets(
         [
-            "Built and maintained <b>C#/.NET</b> services for high-volume <b>batch processing</b> and "
-            "file-based data pipelines, handling reconciliation data for <b>600+ SaaS clients</b>.",
-            "Cut reconciliation processing time by <b>~70%</b> using buffered I/O, streaming and bounded "
-            "batching, removing memory spikes and timeouts on very large client files.",
-            "Designed idempotent, queue-driven processing with <b>AWS SQS</b>, distributed locking, retries "
-            "and <b>dead-letter queues (DLQ)</b> to prevent duplicate work and make recovery from failures safe.",
-            "Delivered an event-driven <b>notification service</b> end to end: .NET service code, MySQL "
-            "migration, SQS queue handling, Docker/Helm deployment configuration and a runbook. Reduced "
-            "manual steps for QA and operations teams.",
-            "Upgraded production services from <b>.NET 8 to .NET 10</b>, tuned <b>MySQL</b> queries, schemas "
-            "and partitioning (partition pruning), and wrote regression tests and technical documentation.",
-            "Built and maintained <b>CI/CD</b> pipelines in <b>GitHub Actions</b> with reusable workflows; "
-            "integrated <b>SonarQube</b>, <b>Mend</b> and <b>Fortify</b> for code quality and security "
-            "scanning, and managed build artifacts in <b>JFrog</b>.",
-            "Operated services on <b>AWS</b> (S3, SQS, Lambda, Secrets Manager) with <b>Docker</b> and "
-            "<b>Kubernetes/Helm</b>; resolved high-priority production incidents using logs and metrics, "
-            "then added monitoring and documentation to prevent repeat issues.",
+            "<b>Performance at production scale:</b> Production consolidated archives reach <b>~8 GB zipped</b>. "
+            "Diagnosed the write path on a <b>1.4 GB test archive</b> via per-phase timing logs (write phase "
+            "320–336s per 25,000-item batch vs ~2s DB phase); fixed with streaming, buffered writes and bounded "
+            "batching, cutting end-to-end processing from <b>7h 21m to 2h 11m (~70%)</b>. Also fixed zip handling "
+            "above 2 GB; 25,000-item batches fan out to 60+ schema files.",
+            "<b>Effectively-once processing:</b> Built a MySQL/Dapper distributed lock keyed by S3 file key — "
+            "insert-based acquire, heartbeat with conditional takeover, instance-scoped release, and a cap of 2 large "
+            "files in flight — giving effectively-once processing over SQS at-least-once delivery, with lock-takeover "
+            "metrics for observability.",
+            "<b>Feature leadership:</b> Led the Notification Service as primary author — data-driven subscriptions, "
+            "event/delivery ledgers, lease-based dispatch, outbox relay and DLQ handling, plus Helm chart and runbook; "
+            "passed QA/UAT end-to-end tests and removes manual Trade Repository report fetching from S3 for QA and "
+            "operations teams.",
+            "<b>Backend services:</b> Contribute across TC's four deployable services (Scheduler, Delivery, API, "
+            "Notification) with configurable parallel message processing; worked directly with Product on Price, "
+            "Valuation and Event Date logic.",
+            "<b>Production reliability:</b> Handled 154 production issues in 2026, including 82 High/Highest priority "
+            "and 14 Support/TechOps escalations; added phase-level logging, CloudWatch SQS-age/DLQ alerts and runbooks "
+            "to prevent repeat incidents.",
+            "<b>CI/CD &amp; releases:</b> Maintain GitHub Actions pipelines with SonarQube/Mend/Fortify quality and "
+            "security gates; raised 34 PRs across Helm deployment repos supporting releases roughly every 2–3 weeks.",
+            "<b>Platform modernisation:</b> Upgraded the Reconciliation Lambda from .NET 8 to .NET 10; tuned MySQL "
+            "queries, schemas and partitioning.",
         ]
     )
 
-    story.append(Paragraph("Full Stack Developer Intern &nbsp;|&nbsp; SS Web Solutions", JOB_TITLE))
-    story.append(Paragraph("2024 &nbsp;|&nbsp; 6-month internship", JOB_SUB))
-    story += bullets(
-        [
-            "Built and maintained responsive full-stack web features for client projects with "
-            "JavaScript/TypeScript and SQL-backed data.",
-            "Fixed bugs, reviewed requirements with designers and senior developers, and supported releases.",
-        ]
+    story.append(
+        Paragraph(
+            "Full Stack Developer Intern — SS Web Solutions &nbsp;|&nbsp; 2024 (6 months) — Built responsive "
+            "full-stack features with JavaScript/TypeScript and SQL-backed data for client projects.",
+            JOB_SUB,
+        )
     )
 
     # ---------- Projects ----------
     story += section("Projects")
-    story.append(
-        Paragraph(
-            "<b>Fraud Risk Scoring</b> &nbsp;|&nbsp; Python, LightGBM, SHAP, FastAPI, Docker",
-            JOB_TITLE,
-        )
-    )
-    story += bullets(
-        [
-            "Built an end-to-end card fraud detection pipeline with 40+ device, velocity and email-domain "
-            "features, a gradient-boosted classifier and Isolation Forest anomaly detection. Explained each "
-            "score with SHAP and served risk scores and top reasons through a FastAPI service.",
-        ]
-    )
-    story.append(
-        Paragraph(
-            "<b>Graph Fraud</b> &nbsp;|&nbsp; Python, NetworkX, LightGBM, PyVis",
-            JOB_TITLE,
-        )
-    )
-    story += bullets(
-        [
-            "Built an entity graph of cards, devices, email domains and addresses to find fraud rings and "
-            "mule networks. Added graph features (PageRank, degree, component fraud rate), raising AUC from "
-            "<b>0.911 to 0.937</b>, and rendered the largest ring as an interactive HTML graph.",
-        ]
-    )
-    story.append(
-        Paragraph(
-            "<b>Bot Detection</b> &nbsp;|&nbsp; Python, LightGBM, Isolation Forest, DBSCAN, SHAP",
-            JOB_TITLE,
-        )
-    )
-    story += bullets(
-        [
-            "Trained a behavioural biometrics classifier on <b>50,000 sessions</b> using typing cadence, "
-            "mouse, click, scroll and session timing features; used Isolation Forest and DBSCAN to catch "
-            "new bot types without labels.",
-        ]
-    )
-
-    # ---------- Certifications ----------
-    story += section("Certifications")
-    story.append(
-        Paragraph(
-            "Oracle OCI 2025 Certified Generative AI Professional &nbsp;|&nbsp; "
-            "Oracle OCI 2025 Certified AI Foundations Associate",
-            BODY,
-        )
-    )
+    projects = [
+        (
+            "Strava Sync &nbsp;|&nbsp; .NET 10, AWS Lambda, SQS + DLQ, DynamoDB, SSM, S3, Terraform",
+            "Serverless .NET 10 service that keeps the live training totals on yashchhikara.com current: Strava "
+            "webhook to Function URL to SQS with DLQ, worker Lambda, DynamoDB and strava.json in S3; refresh-token "
+            "rotation in SSM; 33 NUnit tests.",
+        ),
+        (
+            "Fraud Risk Scoring &nbsp;|&nbsp; Python, LightGBM, SHAP, FastAPI, Docker",
+            "End-to-end card-fraud pipeline with 40+ device, velocity and email-domain features, gradient-boosted "
+            "classifier and Isolation Forest anomaly detection; SHAP-explained scores served via FastAPI.",
+        ),
+        (
+            "Graph Fraud Detection &nbsp;|&nbsp; Python, NetworkX, LightGBM, PyVis",
+            "Entity graph to surface fraud rings; graph features raised AUC from 0.911 to 0.937.",
+        ),
+    ]
+    for title, text in projects:
+        story.append(Paragraph(f"<b>{title}</b>", JOB_TITLE))
+        story += bullets([text])
 
     # ---------- Education ----------
     story += section("Education")
-    story.append(Paragraph("B.Tech in Computer Science and Engineering", JOB_TITLE))
+    story.append(Paragraph("B.Tech, Computer Science and Engineering", JOB_TITLE))
     story.append(
         Paragraph(
             "Guru Gobind Singh Indraprastha University (GGSIPU), Delhi &nbsp;|&nbsp; 2024 &nbsp;|&nbsp; CGPA 9.2/10",
@@ -285,11 +272,11 @@ def build():
     doc = SimpleDocTemplate(
         str(OUT_RESUME),
         pagesize=A4,
-        leftMargin=0.55 * inch,
-        rightMargin=0.55 * inch,
-        topMargin=0.45 * inch,
-        bottomMargin=0.35 * inch,
-        title="Yash Chhikara - Software Development Engineer (.NET)",
+        leftMargin=0.5 * inch,
+        rightMargin=0.5 * inch,
+        topMargin=0.4 * inch,
+        bottomMargin=0.3 * inch,
+        title="Yash Chhikara - Backend Software Engineer (.NET)",
         author="Yash Chhikara",
         subject="Resume",
         creator="Resume builder",

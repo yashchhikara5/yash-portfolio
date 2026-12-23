@@ -21,9 +21,9 @@ export default function Home() {
         <Hero />
         <Work />
         <Projects />
-        <Strava />
         <HowIWork />
         <Background />
+        <Strava />
         <Contact />
       </main>
     </>

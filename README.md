@@ -1,18 +1,18 @@
 # Yash Chhikara — Portfolio
 
-A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence.
+A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence (Cappitech).
 
 ## Page structure
 
-1. **Hero** — headline, summary, skill chips, portrait, and a proof strip with four numbers.
-2. **Selected work** — the role and three production stories, each with a diagram (speed, lock, pipeline).
-3. **Projects** — three personal ML projects with cover art and code links.
-4. **Off the clock** — a dark Strava band with four live numbers and a 12-week chart, then three life cards.
-5. **How I work** — four habits (Measure, Design, Ship, Operate) and what Yash is looking for.
-6. **Background** — timeline, toolkit chips, education and certifications.
-7. **Contact** — email, phone, GitHub, LinkedIn.
+1. **Hero** — name, role line, summary, skill chips, CV/GitHub/LinkedIn links, portrait, and a proof strip with four personal numbers.
+2. **Selected work** — the role, a platform context strip (attributed, platform-wide figures), an ownership map, three case studies (context, scope, diagnosis, design, ship, operate, result), a production ownership band, and the earlier internship.
+3. **Projects** — Strava Sync first, then Fraud Risk Scoring and Graph Fraud Detection. Each whole card links to its code.
+4. **How I work** — four habits: Measure, Design, Ship, Operate.
+5. **Background** — timeline, trimmed toolkit, education and certifications.
+6. **Off the clock** — a compact dark Strava band with four live numbers, a 12-week chart, and three small life cards.
+7. **Contact** — email, GitHub, LinkedIn, CV. No phone number.
 
-Look: emerald and ivory theme. Ivory `#F6F2E9` background, deep forest ink `#10241C` text, emerald `#0F6B4F` accents, amber `#D99A2B` highlights. Instrument Serif for headings and Geist for body text. Motion is light: sections fade up once.
+Look: emerald and ivory theme. Ivory `#F6F2E9` background, deep forest ink `#10241C` text, emerald `#0F6B4F` accents, amber `#D99A2B` highlights. Instrument Serif for headings and Geist for body text. Reveal motion uses CSS scroll-driven animation only: content stays visible without JavaScript or with reduced motion.
 
 ## Run
 
@@ -28,15 +28,20 @@ Everything is in **`lib/content.ts`**:
 
 | Export | What it controls |
 | --- | --- |
-| `PROFILE` | Name, role, email, location, links, SEO text |
-| `NAV` | Header links |
-| `HERO` / `PROOF` | Headline, summary, skill chips, buttons and the proof strip |
-| `WORK` | Role, three stories, "the rest of the job", the earlier internship |
+| `PROFILE` | Name, role, email, location, CV path, links, SEO text |
+| `NAV` | Header links (desktop and mobile menu) |
+| `HERO` / `PROOF` | Headline, summary, chips, buttons and the proof strip |
+| `PLATFORM` | Platform context strip under Selected work (platform-wide, attributed) |
+| `WORK` | Role, ownership map, three case studies, production band, earlier internship |
 | `PROJECTS` | Project cards, cover paths and code links |
-| `BEYOND` / `STRAVA_FALLBACK` | Strava section text, life cards, fallback numbers |
-| `APPROACH` | Four habits and the "what I am looking for" note |
+| `BEYOND` / `STRAVA_FALLBACK` | Training band text, life cards, fallback numbers |
+| `APPROACH` | Four habits |
 | `BACKGROUND` | Timeline, toolkit, education, certifications |
 | `CONTACT` | Contact blurb and channels |
+
+## CV
+
+`python3 resume/build_resume.py` writes `resume/Yash_Chhikara_SDE2_Backend_DotNet_Resume_v4.pdf` and copies it to `public/Yash-Chhikara-Backend-DotNet-CV.pdf`, the file the site links to. Rebuild it on every resume edit.
 
 ## Photos
 
@@ -50,9 +55,8 @@ Every image slot has code-drawn art as a fallback if a file is missing. Drop a f
 | `travel.jpg` | Off the clock, Travel card (4:3) |
 | `project-fraud.jpg` | Fraud Risk Scoring cover (4:3) |
 | `project-graph.jpg` | Graph Fraud Detection cover (4:3) |
-| `project-bot.jpg` | Bot Detection cover (4:3) |
 
-Keep each photo under about 250 KB (compress to WebP or JPEG quality 80).
+The Strava Sync card uses code art. Keep each photo under about 250 KB (compress to WebP or JPEG quality 80).
 
 ## Live Strava numbers
 

@@ -5,7 +5,7 @@
   --color-card: #fffdf7;
   --color-ink: #10241c;
   --color-muted: #3f5a4e;
-  --color-faint: #74897d;
+  --color-faint: #5c7266;
   --color-line: rgb(16 36 28 / 0.14);
   --color-line-strong: rgb(16 36 28 / 0.28);
   --color-accent: #0f6b4f;
@@ -35,6 +35,29 @@ body {
 ::selection {
   background: var(--color-ink);
   color: var(--color-bg);
+}
+
+/* Content is always visible. Browsers with scroll-driven animations fade
+   sections up on entry; others show them at rest. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

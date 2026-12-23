@@ -16,9 +16,9 @@ export function HowIWork() {
         />
 
         <ol className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
-          {APPROACH.habits.map((s, i) => (
+          {APPROACH.habits.map((s) => (
             <li key={s.n}>
-              <FadeIn delay={i * 0.06}>
+              <FadeIn>
                 <div className="flex gap-5">
                   <span className="pt-1 font-mono text-xs tracking-[0.16em] text-accent">{s.n}</span>
                   <div>
@@ -30,13 +30,6 @@ export function HowIWork() {
             </li>
           ))}
         </ol>
-
-        <FadeIn className="mt-14">
-          <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{APPROACH.lookingForLabel}</p>
-            <p className="mt-3 max-w-4xl text-base leading-relaxed text-ink sm:text-lg">{APPROACH.lookingFor}</p>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

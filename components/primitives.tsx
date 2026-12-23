@@ -1,40 +1,22 @@
-"use client";
-
 import type { ReactNode } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
 
-const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const FOCUS =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg";
 
 /* ------------------------------------------------------------------ */
-/* FadeIn: rises and fades in once when it scrolls into view           */
+/* FadeIn: CSS reveal on scroll. Visible by default, so text shows     */
+/* without JavaScript, with reduced motion, or on slow connections.    */
 /* ------------------------------------------------------------------ */
 
 export function FadeIn({
   children,
-  delay = 0,
   className,
 }: {
   children: ReactNode;
-  delay?: number;
   className?: string;
 }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "0px 0px -10% 0px" }}
-      transition={{ duration: 0.7, delay, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={`reveal ${className ?? ""}`}>{children}</div>;
 }
 
 /* ------------------------------------------------------------------ */
@@ -54,7 +36,7 @@ export function SectionIntro({
 }) {
   return (
     <FadeIn>
-      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/60" : "text-accent"}`}>{label}</p>
+      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/70" : "text-accent"}`}>{label}</p>
       <h2
         className={`mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl md:text-6xl ${
           dark ? "text-bg" : "text-ink"
@@ -63,7 +45,7 @@ export function SectionIntro({
         {title}
       </h2>
       {intro ? (
-        <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${dark ? "text-bg/70" : "text-muted"}`}>
+        <p className={`mt-5 max-w-2xl text-lg leading-relaxed ${dark ? "text-bg/80" : "text-muted"}`}>
           {intro}
         </p>
       ) : null}

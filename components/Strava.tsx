@@ -85,7 +85,7 @@ export function Strava() {
   return (
     <section id="off-the-clock" className="scroll-mt-20 border-t border-line">
       <div className="bg-ink text-bg">
-        <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
+        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-20">
           <SectionIntro
             dark
             label={BEYOND.eyebrow}
@@ -97,23 +97,23 @@ export function Strava() {
             intro={BEYOND.intro}
           />
 
-          <dl className="mt-12 grid grid-cols-2 gap-x-8 gap-y-10 lg:grid-cols-4">
-            {counters.map((c, i) => (
-              <FadeIn key={c.label} delay={i * 0.06}>
+          <dl className="mt-10 grid grid-cols-2 gap-x-8 gap-y-8 lg:grid-cols-4">
+            {counters.map((c) => (
+              <FadeIn key={c.label}>
                 <div>
-                  <dt className="font-display text-5xl leading-none text-bg sm:text-6xl">{c.value}</dt>
-                  <dd className="mt-3 max-w-[16rem] text-sm leading-relaxed text-bg/70">{c.label}</dd>
+                  <dt className="font-display text-4xl leading-none text-bg sm:text-5xl">{c.value}</dt>
+                  <dd className="mt-2.5 max-w-[16rem] text-sm leading-relaxed text-bg/80">{c.label}</dd>
                 </div>
               </FadeIn>
             ))}
           </dl>
 
           {hasWeeks ? (
-            <FadeIn className="mt-14">
-              <div className="rounded-2xl border border-bg/15 bg-bg/[0.04] p-6 sm:p-8">
+            <FadeIn className="mt-10">
+              <div className="rounded-2xl border border-bg/15 bg-bg/[0.04] p-5 sm:p-6">
                 <div className="flex flex-wrap items-baseline justify-between gap-3">
-                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-bg/60">Last 12 weeks</h3>
-                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-bg/60">
+                  <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-bg/75">Last 12 weeks</h3>
+                  <ul className="flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-[0.14em] text-bg/75">
                     {LEGEND.map((item) => (
                       <li key={item.key} className="flex items-center gap-2">
                         <span className={`size-2.5 rounded-sm ${WEEK_COLORS[item.key]}`} /> {item.label}
@@ -122,8 +122,8 @@ export function Strava() {
                   </ul>
                 </div>
 
-                <div className="mt-6">
-                  <div className="flex h-36 items-end gap-1.5 sm:gap-3">
+                <div className="mt-5">
+                  <div className="flex h-24 items-end gap-1.5 sm:gap-3">
                     {weeks.map((w, i) => {
                       const total = totals[i];
                       const height = Math.max(4, Math.round((total / maxWeek) * 100));
@@ -144,11 +144,11 @@ export function Strava() {
                       );
                     })}
                   </div>
-                  <div className="mt-3 flex gap-1.5 sm:gap-3">
+                  <div className="mt-2.5 flex gap-1.5 sm:gap-3">
                     {weeks.map((w, i) => (
                       <span
                         key={w.start}
-                        className="flex-1 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-bg/45"
+                        className="flex-1 text-center font-mono text-[10px] uppercase tracking-[0.08em] text-bg/65"
                       >
                         {i % 2 === 0 ? weekLabel(w.start) : ""}
                       </span>
@@ -160,46 +160,46 @@ export function Strava() {
           ) : null}
 
           <FadeIn>
-            <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
               <TextLink href={BEYOND.stravaProfile} external className="border-bg/40 text-bg hover:border-bg">
                 {BEYOND.stravaLabel}
                 <ExternalLink className="size-3.5" />
               </TextLink>
               {synced ? (
-                <p className="font-mono text-xs uppercase tracking-[0.14em] text-bg/45">
+                <p className="font-mono text-xs uppercase tracking-[0.14em] text-bg/65">
                   Strava numbers synced {synced}
                 </p>
               ) : null}
             </div>
           </FadeIn>
-        </div>
-      </div>
 
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
-        <FadeIn>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{BEYOND.label}</p>
-        </FadeIn>
-
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {BEYOND.life.map((b, i) => {
-            const Art = LIFE_ART[b.id];
-            return (
-              <FadeIn key={b.id} delay={i * 0.08} className="h-full">
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card">
-                  <div className="aspect-[4/3] overflow-hidden border-b border-line bg-ink">
-                    <Photo src={b.photo} alt={b.title}>
-                      <Art />
-                    </Photo>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{b.label}</p>
-                    <h4 className="mt-2 font-display text-2xl italic leading-tight text-ink">{b.title}</h4>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
-                  </div>
-                </article>
-              </FadeIn>
-            );
-          })}
+          {/* Life outside work: compact row inside the same band. */}
+          <div className="mt-10 border-t border-bg/15 pt-7">
+            <FadeIn>
+              <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold">{BEYOND.label}</p>
+            </FadeIn>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              {BEYOND.life.map((b) => {
+                const Art = LIFE_ART[b.id];
+                return (
+                  <FadeIn key={b.id} className="h-full">
+                    <article className="flex h-full items-center gap-4 rounded-xl border border-bg/15 bg-bg/[0.04] p-3">
+                      <div className="size-[72px] shrink-0 overflow-hidden rounded-lg bg-ink">
+                        <Photo src={b.photo} alt={b.title}>
+                          <Art />
+                        </Photo>
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-gold">{b.label}</p>
+                        <h4 className="mt-0.5 font-display text-lg italic leading-tight text-bg">{b.title}</h4>
+                        <p className="mt-1 text-xs leading-relaxed text-bg/80">{b.text}</p>
+                      </div>
+                    </article>
+                  </FadeIn>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </div>
     </section>
