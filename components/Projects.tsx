@@ -7,7 +7,7 @@ import { PROJECTS, PROJECTS_INTRO } from "@/lib/content";
 export function Projects() {
   return (
     <section id="projects" className="scroll-mt-20 border-t border-line">
-      <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
+      <div className="mx-auto max-w-6xl px-6 py-14 sm:px-8 sm:py-16 md:py-20">
         <SectionIntro
           label="Projects"
           title={
@@ -18,7 +18,7 @@ export function Projects() {
           intro={PROJECTS_INTRO}
         />
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-10 grid gap-6 md:grid-cols-3">
           {PROJECTS.map((p) => (
             <FadeIn key={p.title} className="h-full">
               <a

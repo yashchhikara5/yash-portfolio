@@ -1,6 +1,8 @@
 /**
  * Portfolio content — edit this file to update text and links.
  * The page reads every section from here.
+ * Rule: each fact appears once. Hero carries the headline numbers;
+ * sections below add depth, not repetition.
  */
 
 export const PROFILE = {
@@ -13,7 +15,7 @@ export const PROFILE = {
   cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf",
   location: "Gurugram, India",
   metaDescription:
-    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He works on reconciliation services that handle ~8 GB production archives and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. He led the Notification Service to production and resolved 154 production issues in 2026. Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
+    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He owns the Notification Service and production reliability for reconciliation services handling ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%). Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
   links: {
     github: "https://github.com/yashchhikara5",
     linkedin: "https://www.linkedin.com/in/yashchhikara/",
@@ -39,7 +41,7 @@ export const HERO = {
   titleLead: "Slow systems,",
   titleAccent: "made fast.",
   summary:
-    "I own reconciliation services that process ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m. I build reliable C# and .NET services for regulatory reporting, where a wrong or duplicate report is a problem, not just a bug.",
+    "I own the Notification Service and production reliability for reconciliation services that process ~8 GB production archives — and cut a 1.4 GB test archive from 7h 21m to 2h 11m. Reliable C# and .NET, for regulatory reporting.",
   chips: [
     "C#",
     ".NET 8 / 10",
@@ -63,19 +65,8 @@ export const PROOF = [
 ] as const;
 
 /* ------------------------------------------------------------------ */
-/* Work: platform context, ownership, three stories from production    */
+/* Work: role, ownership map, three stories                            */
 /* ------------------------------------------------------------------ */
-
-export const PLATFORM = {
-  label: "The platform",
-  stats: [
-    { value: "650+", label: "capital-markets clients" },
-    { value: ">10%", label: "of EU trading volume" },
-    { value: "10+", label: "regulatory regimes" },
-  ],
-  text: "Cappitech is S&P Global's regulatory-reporting SaaS. I work on its reconciliation and task-coordination services, where a wrong or duplicate report is a regulatory problem, not just a bug.",
-  source: "Platform figures: public Cappitech and S&P Global product materials.",
-} as const;
 
 export interface CaseStudy {
   n: string;
@@ -88,14 +79,14 @@ export interface CaseStudy {
 export const WORK = {
   label: "Selected work",
   title: "Three problems from my day job.",
-  intro:
-    "I work on the Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) at S&P Global Market Intelligence. The platform compares trade data and files regulatory reports across EMIR Refit, SFTR, CFTC, ASIC, MiFID II, HKMA and other regimes. These three projects show how I work from diagnosis to production, and where my ownership starts and ends.",
   role: "Software Development Engineer (.NET)",
   company: "S&P Global Market Intelligence",
   period: "Jun 2024 – Present",
   location: "Gurugram, India",
   summary:
-    "Cappitech Recon and Task Coordinator: Scheduler, Delivery, API and Notification services. They produce regulatory reconciliation reports for global financial institutions across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA.",
+    "Cappitech Recon and Task Coordinator (Scheduler, Delivery, API, Notification): regulatory reconciliation reports across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA, where a wrong or duplicate report is a regulatory problem, not just a bug.",
+  platform:
+    "Cappitech platform: 650+ capital-markets clients, >10% of EU trading volume, 10+ regulatory regimes (public S&P Global / Cappitech figures).",
   stack: ["C#", ".NET 8 → .NET 10", "AWS S3 · SQS · Lambda", "MySQL", "Docker", "Helm", "GitHub Actions"],
   scopeLabel: "Ownership map",
   scopeTitle: "Where I own, and where I contribute.",
@@ -103,32 +94,28 @@ export const WORK = {
     {
       area: "Notification Service",
       status: "Owned",
-      detail:
-        "Primary author. Led the service end to end: architecture input, internals, data model, outbox and DLQ, Helm chart, runbook, QA and UAT.",
+      detail: "Primary author, end to end: internals, data model, outbox and DLQ, Helm chart, runbook, QA and UAT.",
     },
     {
       area: "Production reliability",
       status: "Owned",
-      detail:
-        "154 issues in 2026, including 82 high priority and 14 TechOps escalations. Added logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
+      detail: "Incident fixes plus the logging, CloudWatch SQS-age and DLQ alerts, and runbooks that stop repeats.",
     },
     {
       area: "Releases and CI/CD",
       status: "Owned",
       detail:
-        "GitHub Actions pipelines with SonarQube, Mend and Fortify gates; 34 pull requests across Helm deployment repos; releases every 2 to 3 weeks.",
+        "GitHub Actions with SonarQube, Mend and Fortify gates; releases every 2–3 weeks; upgraded the Recon Lambda .NET 8 → 10.",
     },
     {
       area: "Recon platform",
       status: "Contributed",
-      detail:
-        "Performance and correctness on the large-file pipeline: streaming, bounded batching, the distributed lock and zip handling above 2 GB.",
+      detail: "Performance and correctness on the large-file pipeline: streaming, bounded batching, the distributed lock, zip handling above 2 GB.",
     },
     {
       area: "Task Coordinator",
       status: "Contributed",
-      detail:
-        "Work across Scheduler, Delivery and API services, including configurable parallel message processing, and with Product on Price, Valuation and Event Date logic.",
+      detail: "Scheduler, Delivery and API services, including configurable parallel message processing and Price / Valuation / Event Date logic with Product.",
     },
   ],
   stories: [
@@ -139,32 +126,16 @@ export const WORK = {
       ownership: "Contributor: I diagnosed and fixed the write path inside the existing service.",
       blocks: [
         {
-          label: "Context and stakes",
-          text: "Consolidated client archives arrive zipped and reach about 8 GB in production. Each archive is split into batches and fanned out into schema files for reconciliation reports, so a slow write path turns into hours of backlog.",
+          label: "Problem",
+          text: "Consolidated client archives reach ~8 GB zipped in production and fan out into schema files for reconciliation reports. A slow write path meant hours of backlog: a 1.4 GB test archive took 7h 21m end to end.",
         },
         {
-          label: "My role and scope",
-          text: "Contributor. I measured the phases, found the write path and changed it. The pipeline design, schema and output format stayed with the team.",
-        },
-        {
-          label: "Diagnosis",
-          text: "On a 1.4 GB test archive, end-to-end processing took 7h 21m. Per-phase timing logs showed the write phase at 320 to 336 seconds per 25,000-item batch, while the database phase took about 2 seconds. The cost was in the write path, not the database.",
-        },
-        {
-          label: "Design decisions and trade-offs",
-          text: "Stream the input instead of holding it in memory. Buffer writes and bound the batch size. One 25,000-item batch still fans out to 60+ schema files. Fix zip handling above 2 GB so production-sized archives work. Trade-off: bounded batches give predictable memory in exchange for more, smaller writes.",
-        },
-        {
-          label: "Ship",
-          text: "Merged into the existing reconciliation pipeline through the team review and CI checks, with phase-level timing logs in place to prove the effect.",
-        },
-        {
-          label: "Operate",
-          text: "The phase timing logs stayed in the service, so the next slow phase is visible without attaching a profiler.",
+          label: "What I did",
+          text: "Per-phase timing logs pinned it down: writes cost 320–336s per 25,000-item batch, the database ~2s. I streamed the input instead of holding it in memory, buffered writes, bounded the batch size, and fixed zip handling above 2 GB. Trade-off: predictable memory in exchange for more, smaller writes.",
         },
         {
           label: "Result",
-          text: "The 1.4 GB test archive finishes in 2h 11m, about 70% faster, with the same output. Production archives reach about 8 GB zipped and use the same path; I do not have before-and-after timings for archives of that size yet.",
+          text: "The 1.4 GB test archive now finishes in 2h 11m — about 70% faster, same output, one batch still fanning out to 60+ schema files. The phase logs stayed in, so the next slow phase is visible without a profiler.",
         },
       ],
     },
@@ -175,32 +146,16 @@ export const WORK = {
       ownership: "Contributor: I designed and built the lock inside the existing worker.",
       blocks: [
         {
-          label: "Context and stakes",
-          text: "SQS delivers at least once, so the same file can arrive twice. A duplicate reconciliation run is not acceptable: the client and the regulator must see the same report.",
+          label: "Problem",
+          text: "SQS delivers at least once, so the same file can arrive twice — and a duplicate reconciliation run is not acceptable. Client and regulator must see the same report, even when workers restart mid-run.",
         },
         {
-          label: "My role and scope",
-          text: "Contributor. I owned the lock design and its implementation inside the existing worker; queue topology and deployment stayed with the team.",
-        },
-        {
-          label: "Diagnosis",
-          text: "Retries and duplicate events could start a second run for the same S3 file key while the first was still in flight. The pipeline needed one owner per file, even when workers restart or stop mid-run.",
-        },
-        {
-          label: "Design decisions and trade-offs",
-          text: "A distributed lock in MySQL with Dapper, keyed by the S3 file key: insert-based acquire, a heartbeat that renews the lease, conditional takeover only when the lease is stale, and instance-scoped release so one worker cannot free another worker's lock. A cap of two large files in flight gives backpressure over raw throughput. MySQL was already the coordination point, so this added no new infrastructure to run. Trade-off: a lease adds heartbeat traffic and takeover edge cases in exchange for correctness.",
-        },
-        {
-          label: "Ship",
-          text: "Shipped inside the existing worker with lock-takeover metrics so operators can see when ownership moves.",
-        },
-        {
-          label: "Operate",
-          text: "Lock-takeover metrics and logs show when a worker stopped and another took over. The file key keeps release safe across restarts.",
+          label: "What I did",
+          text: "A distributed lock in MySQL with Dapper, keyed by the S3 file key: insert-based acquire, heartbeat lease renewal, takeover only when the lease is stale, instance-scoped release. A cap of two large files in flight adds backpressure. MySQL was already the coordination point, so no new infrastructure. Trade-off: heartbeat traffic and takeover edge cases, for correctness.",
         },
         {
           label: "Result",
-          text: "Each file is processed effectively once over at-least-once delivery, with lock-takeover metrics for observability.",
+          text: "Each file is processed effectively once over at-least-once delivery, with lock-takeover metrics so operators can see when ownership moves.",
         },
       ],
     },
@@ -211,55 +166,20 @@ export const WORK = {
       ownership: "Primary author: I led the service end to end.",
       blocks: [
         {
-          label: "Context and stakes",
-          text: "QA and operations teams fetched Trade Repository reports from S3 by hand, one report at a time. Notifications had to reach the right people automatically, and every status had to match what really happened.",
+          label: "Problem",
+          text: "QA and operations fetched Trade Repository reports from S3 by hand, one at a time. Notifications had to reach the right people automatically — and a status saying “sent” when nothing was delivered misleads the team.",
         },
         {
-          label: "My role and scope",
-          text: "Primary author. I led the service end to end: architecture input, service internals, MySQL data model, SQS and lease-based dispatch, outbox relay and DLQ handling, Helm chart, runbook, and QA and UAT sign-off.",
-        },
-        {
-          label: "Diagnosis",
-          text: "Manual fetching was slow and easy to get wrong. A notification could also be lost if a delivery failed or a consumer restarted, and a status label that says sent when nothing was delivered misleads the team.",
-        },
-        {
-          label: "Design decisions and trade-offs",
-          text: "Data-driven subscriptions in MySQL. Event and delivery ledgers so every notification has a record. Lease-based dispatch with an outbox relay, DLQ handling and replay for failed deliveries. Status wording matched to the true delivery state. Trade-off: more tables and moving parts in exchange for no lost notifications and a full audit trail.",
-        },
-        {
-          label: "Ship",
-          text: "Helm chart for deployment, QA and UAT end-to-end tests, and a runbook for operations.",
-        },
-        {
-          label: "Operate",
-          text: "DLQ alerts, delivery ledgers and a runbook. Delivery state is visible, and a failed message can be replayed.",
+          label: "What I did",
+          text: "Data-driven subscriptions in MySQL, event and delivery ledgers, lease-based dispatch with an outbox relay, DLQ handling and replay, and status wording matched to the true delivery state. Helm chart and runbook included. Trade-off: more moving parts, in exchange for no lost notifications and a full audit trail.",
         },
         {
           label: "Result",
-          text: "Passed QA and UAT end-to-end tests, is in production, and removed manual report fetching from S3 for QA and operations teams.",
+          text: "Passed QA and UAT end-to-end tests and removed manual report fetching from S3 for QA and operations teams.",
         },
       ],
     },
   ] satisfies CaseStudy[],
-  productionLabel: "Production ownership",
-  productionTitle: "Production is part of the job.",
-  productionIntro:
-    "Handling incidents taught me to fix the cause and leave the next person a way to see it.",
-  production: [
-    { value: "154", label: "production issues handled in 2026" },
-    { value: "82", label: "high or highest priority" },
-    { value: "14", label: "TechOps escalations" },
-    { value: "34", label: "pull requests across Helm deployment repos" },
-  ],
-  productionNote:
-    "I added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks so the same issue does not come back. Releases ship every 2 to 3 weeks, and I upgraded the Reconciliation Lambda from .NET 8 to .NET 10. I also tune MySQL queries, schemas and partitioning.",
-  earlierLabel: "Before S&P Global",
-  earlier: {
-    role: "Full Stack Developer Intern",
-    company: "SS Web Solutions",
-    period: "2024 · 6 months",
-    text: "Built responsive full-stack features with JavaScript/TypeScript, REST APIs and SQL-backed data for client projects.",
-  },
 } as const;
 
 /* ------------------------------------------------------------------ */
@@ -275,46 +195,94 @@ export interface Project {
   code: string;
   /** Cover image in public/photos/. Code art shows if the field or file is missing. */
   cover?: string;
-  art: "strava" | "fraud" | "graph";
+  art: "hisab" | "strava" | "fraud";
 }
 
 export const PROJECTS_INTRO =
-  "A .NET service that powers the live numbers lower on this page, plus personal projects in Python and machine learning.";
+  "A .NET payment-matching product in progress, the service behind this page's live numbers, and one ML pipeline.";
 
 export const PROJECTS: Project[] = [
   {
     n: "01",
+    title: "Hisab",
+    category: ".NET 10 · In progress",
+    summary:
+      "Payment matching for Indian businesses: compares gateway payouts, bank credits and orders, and flags every exception with a reason. Matching engine, streaming CSV parsers and PostgreSQL schema are built and tested; auth and the exceptions inbox are next.",
+    stack: [".NET 10", "PostgreSQL", "Matching engine", "Docker", "CI"],
+    code: "https://github.com/yashchhikara5/hisab",
+    art: "hisab",
+  },
+  {
+    n: "02",
     title: "Strava Sync",
     category: ".NET 10 · AWS serverless",
     summary:
-      "A .NET 10 Lambda service that keeps the Training numbers on this site current. A Strava webhook lands on a Function URL, SQS buffers events with a DLQ, DynamoDB stores one item per activity, and the worker rewrites strava.json in the site bucket. Terraform provisions the stack, and 33 NUnit tests cover the core logic and event flow.",
-    stack: [".NET 10", "AWS Lambda", "SQS + DLQ", "DynamoDB", "S3", "Terraform"],
+      "Keeps the Training numbers on this page current: Strava webhook → SQS with DLQ → DynamoDB → strava.json in the site bucket. Terraform provisions the stack; 33 NUnit tests cover the core logic.",
+    stack: [".NET 10", "AWS Lambda", "SQS + DLQ", "DynamoDB", "Terraform"],
     code: "https://github.com/yashchhikara5/strava-sync",
     art: "strava",
   },
   {
-    n: "02",
+    n: "03",
     title: "Fraud Risk Scoring",
     category: "Machine learning · IEEE-CIS",
     summary:
-      "An end-to-end pipeline that scores card transactions for fraud. It builds 40+ device, velocity and email-domain features, trains a gradient-boosted classifier (LightGBM), adds Isolation Forest anomaly detection and explains each score with SHAP. A FastAPI service returns the score and the top reasons.",
+      "Scores card transactions for fraud: 40+ device, velocity and email-domain features, LightGBM plus Isolation Forest anomaly detection, SHAP explanations, served by FastAPI with the top reasons per score.",
     stack: ["Python", "LightGBM", "SHAP", "FastAPI", "Docker"],
     code: "https://github.com/yashchhikara5/fraud-risk-project",
     cover: "/photos/project-fraud.jpg",
     art: "fraud",
   },
-  {
-    n: "03",
-    title: "Graph Fraud Detection",
-    category: "Graph analytics · Fraud rings",
-    summary:
-      "An entity graph of cards, devices, email domains and addresses that finds fraud rings and mule networks. Graph features like PageRank, degree and component fraud rate raised AUC from 0.911 to 0.937.",
-    stack: ["Python", "NetworkX", "LightGBM", "PyVis"],
-    code: "https://github.com/yashchhikara5/graph-fraud-project",
-    cover: "/photos/project-graph.jpg",
-    art: "graph",
-  },
 ];
+
+/* ------------------------------------------------------------------ */
+/* How I work                                                          */
+/* ------------------------------------------------------------------ */
+
+export const APPROACH = {
+  label: "How I work",
+  title: "Measure first. Then fix the cause.",
+  habits: [
+    { n: "01", title: "Measure", text: "Find the real cost before changing code." },
+    { n: "02", title: "Design", text: "Smallest safe fix; idempotency and locking are design choices." },
+    { n: "03", title: "Ship", text: "Small PRs, quality gates in CI, no release by memory." },
+    { n: "04", title: "Operate", text: "Watch the DLQ, fix the cause, leave a runbook." },
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Background                                                          */
+/* ------------------------------------------------------------------ */
+
+export const BACKGROUND = {
+  label: "Background",
+  title: "From a classroom in Delhi to production.",
+  journeyLabel: "Timeline",
+  journey: [
+    {
+      when: "2024",
+      title: "B.Tech, Computer Science and Engineering",
+      text: "GGSIPU, Delhi — CGPA 9.2/10. Then six months as a Full Stack Developer Intern at SS Web Solutions (JavaScript/TypeScript, REST APIs, SQL).",
+    },
+    {
+      when: "Jun 2024",
+      title: "Software Development Engineer (.NET)",
+      text: "Joined S&P Global Market Intelligence and the Cappitech team; learned the reconciliation platform from its hardest files.",
+    },
+    {
+      when: "2026",
+      title: "Ownership at production scale",
+      text: "Own the Notification Service, production reliability and releases for the services above.",
+    },
+  ],
+  skillsLabel: "Toolkit",
+  skillGroups: [
+    { title: "Languages", items: ["C#", "SQL", "Python"] },
+    { title: "Backend", items: [".NET 8 / 10", "ASP.NET Core", "Dapper", "MySQL · PostgreSQL"] },
+    { title: "Distributed", items: ["Idempotency", "Distributed locking", "Outbox · DLQ", "Batch processing"] },
+    { title: "Cloud & DevOps", items: ["AWS S3 · SQS · Lambda", "Docker · Kubernetes · Helm", "GitHub Actions"] },
+  ],
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Off the clock: Strava numbers and life outside work                 */
@@ -325,8 +293,7 @@ export const BEYOND = {
   eyebrow: "Strava · live",
   titleLead: "The training",
   titleAccent: "log.",
-  intro:
-    "I lift, run and cycle. Strava keeps the score, and the numbers below update by themselves when I log a session.",
+  intro: "I lift, run and cycle — and these numbers update by themselves when I log a session.",
   stravaProfile: "https://www.strava.com/athletes/yash_chhikara",
   stravaLabel: "Follow me on Strava",
   life: [
@@ -334,21 +301,21 @@ export const BEYOND = {
       id: "gym",
       label: "Fitness",
       title: "The gym is my reset.",
-      text: "Weight training, most weeks. It keeps my head clear for hard problems.",
+      text: "Weight training, most weeks.",
       photo: "/photos/gym.jpg",
     },
     {
       id: "run",
       label: "Running",
       title: "A run clears my head.",
-      text: "Road and trail runs near Gurugram. Best efforts: 5K 24:15, 10K 49:19, half marathon 1:46:21.",
+      text: "Road and trail runs near Gurugram.",
       photo: "/photos/run.jpg",
     },
     {
       id: "travel",
       label: "Travel",
       title: "New map, new view.",
-      text: "New places, new food and new points of view. Every problem looks different from another corner of the world.",
+      text: "New places, new food, new points of view.",
       photo: "/photos/travel.jpg",
     },
   ],
@@ -392,123 +359,6 @@ export const STRAVA_FALLBACK: LiveStrava = {
     weeks: [],
   },
 };
-
-/* ------------------------------------------------------------------ */
-/* How I work                                                          */
-/* ------------------------------------------------------------------ */
-
-export const APPROACH = {
-  label: "How I work",
-  title: "Measure first. Then fix the cause.",
-  intro:
-    "I like the part where the cause is still unknown: a slow job, a lock that behaves oddly, a queue that redelivers. I measure first, fix the cause, then leave a runbook so the next person does not have to guess.",
-  habits: [
-    {
-      n: "01",
-      title: "Measure",
-      text: "Find the real cost before I change code. Per-phase timing logs showed the write path at 336 seconds per batch and the database phase at about 2.",
-    },
-    {
-      n: "02",
-      title: "Design",
-      text: "Pick the smallest safe fix. Idempotency, distributed locking and retries are design choices, not afterthoughts.",
-    },
-    {
-      n: "03",
-      title: "Ship",
-      text: "Keep pull requests small and put quality checks in CI, so a release does not depend on memory.",
-    },
-    {
-      n: "04",
-      title: "Operate",
-      text: "Watch logs, metrics and DLQ alerts. When something breaks, fix the cause and leave a runbook behind.",
-    },
-  ],
-} as const;
-
-/* ------------------------------------------------------------------ */
-/* Background: timeline, toolkit, education, certifications            */
-/* ------------------------------------------------------------------ */
-
-export const BACKGROUND = {
-  label: "Background",
-  title: "From a classroom in Delhi to production.",
-  intro: "The short version of how I got here, and the tools I use along the way.",
-  journeyLabel: "Timeline",
-  journey: [
-    {
-      when: "2024",
-      title: "B.Tech, Computer Science and Engineering",
-      text: "Guru Gobind Singh Indraprastha University (GGSIPU), Delhi. Graduated with CGPA 9.2/10.",
-    },
-    {
-      when: "2024",
-      title: "Full Stack Developer Intern",
-      text: "SS Web Solutions, for six months. Built responsive full-stack features with JavaScript/TypeScript, REST APIs and SQL-backed data.",
-    },
-    {
-      when: "Jun 2024",
-      title: "Software Development Engineer (.NET)",
-      text: "Joined S&P Global Market Intelligence and the Cappitech team. Learned the reconciliation platform from its hardest files.",
-    },
-    {
-      when: "2025",
-      title: "Oracle OCI certifications",
-      text: "Certified Generative AI Professional and AI Foundations Associate.",
-    },
-    {
-      when: "2026",
-      title: "Ownership at production scale",
-      text: "Cut processing of a 1.4 GB reconciliation test archive from 7h 21m to 2h 11m, about 70%; production archives reach ~8 GB zipped. Led the Notification Service to production and handled 154 production issues.",
-    },
-  ],
-  skillsLabel: "Toolkit",
-  skillGroups: [
-    { title: "Languages", items: ["C#", "SQL", "Python", "TypeScript"] },
-    {
-      title: "Backend and APIs",
-      items: [".NET 8", ".NET 10", "ASP.NET Core", "REST APIs", "async / await", "concurrency", "MediatR", "Dapper", "Polly"],
-    },
-    {
-      title: "Distributed systems",
-      items: ["event-driven architecture", "batch processing", "idempotency", "distributed locking", "retries", "dead-letter queues (DLQ)", "outbox pattern"],
-    },
-    {
-      title: "Data",
-      items: ["MySQL", "PostgreSQL", "query optimisation", "partition pruning", "streaming and buffered I/O"],
-    },
-    {
-      title: "Cloud and DevOps",
-      items: ["AWS S3", "SQS FIFO", "Lambda", "EventBridge", "Secrets Manager", "CloudWatch", "Docker", "Kubernetes", "Helm", "GitHub Actions", "CI/CD"],
-    },
-    {
-      title: "Quality and observability",
-      items: ["NUnit", "MSTest", "Moq", "SonarQube", "Mend", "Fortify", "NLog", ".NET metrics", "health probes", "runbooks"],
-    },
-  ],
-  educationLabel: "Education",
-  education: {
-    degree: "B.Tech, Computer Science and Engineering",
-    school: "Guru Gobind Singh Indraprastha University (GGSIPU), Delhi",
-    year: "2024",
-    detail: "CGPA 9.2 / 10",
-  },
-  certsLabel: "Certifications",
-  certifications: [
-    {
-      title: "OCI 2025 Certified Generative AI Professional",
-      issuer: "Oracle",
-      year: "2025",
-      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=15EB268BEC4679DC8E2CF543F7781B01546B495BD98FB13BD9C50A4F3F1D983E",
-    },
-    {
-      title: "OCI 2025 Certified AI Foundations Associate",
-      issuer: "Oracle",
-      year: "2025",
-      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=33ECABB0FC2B02AFE2B5FB1E3F6F14764148CB5E564250346550F7D086FE579E",
-    },
-  ],
-} as const;
 
 /* ------------------------------------------------------------------ */
 /* Contact                                                             */

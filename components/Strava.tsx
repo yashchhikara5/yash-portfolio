@@ -85,7 +85,7 @@ export function Strava() {
   return (
     <section id="off-the-clock" className="scroll-mt-20 border-t border-line">
       <div className="bg-ink text-bg">
-        <div className="mx-auto max-w-6xl px-6 py-16 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-6xl px-6 py-12 sm:px-8 sm:py-16">
           <SectionIntro
             dark
             label={BEYOND.eyebrow}
