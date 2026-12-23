@@ -45,31 +45,22 @@ Everything you need to edit is in **`lib/content.ts`**:
 
 Put your CV at `public/cv.pdf` for the Download CV button.
 
-## Live activity numbers (Garmin)
+## Live Strava numbers
 
-The Fitness and Runner cards read `public/fitness.json` in the browser and fall back to the static text in `BEYOND` if the file is missing. `.github/workflows/sync-garmin.yml` refreshes it every 15 minutes with the free Garmin Connect Personal API:
-
-1. Create a Personal API key at https://connect.garmin.com/app/settings/personalApiToken (one year expiry).
-2. Add it as the repository secret `GARMIN_API_KEY`.
-3. The workflow runs `scripts/sync_garmin.py`, which exchanges the key for a 24-hour token, reads all activities, builds the card text and commits `public/fitness.json` only when the numbers change. It then starts `deploy.yml`.
-
-Run it by hand: `GARMIN_API_KEY=... python3 scripts/sync_garmin.py --dry-run`.
-Offline tests: `python3 -m unittest scripts/test_sync_garmin.py`.
-
-File format:
+The Fitness and Runner cards read `public/strava.json` in the browser and fall back to the static text in `BEYOND` if the file is missing. Any sync service can update the cards by writing this file to the site bucket:
 
 ```json
 {
   "updated_at": "2026-12-23T10:32:10Z",
-  "source": "garmin",
+  "source": "manual",
   "cards": {
     "fitness": "33 weight-training sessions in 2026, 38h 12m in total. On the bike: 20 rides and 628.3 km all time.",
-    "runner": "74 runs and 593.2 km on Garmin all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21."
+    "runner": "74 runs and 593.2 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21."
   }
 }
 ```
 
-Keys in `cards` match `BEYOND[].id` (`fitness`, `runner`, `travel`). The best-effort sentence lives in `BEST_EFFORTS` at the top of `scripts/sync_garmin.py`.
+Keys in `cards` match `BEYOND[].id` (`fitness`, `runner`, `travel`).
 
 ## Deploy
 
