@@ -106,7 +106,7 @@ export const PROPS: { glyph: string; corner: "tl" | "bl" | "tr" | "br"; rotate: 
 export const EXPERIENCE = {
   role: "Software Development Engineer (.NET)",
   company: "S&P Global Market Intelligence",
-  period: "Jan 2026 – Present",
+  period: "Jun 2024 – Present",
   location: "Gurugram, India",
   summary:
     "Market Intelligence division · Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) service. Recon produces regulatory reconciliation reports for global clients across EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID and HKMA.",
