@@ -1,10 +1,16 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Anton, Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { PROFILE } from "@/lib/content";
 import "./globals.css";
 
-const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--nf-anton", display: "swap" });
+const serif = Instrument_Serif({
+  weight: "400",
+  style: ["normal", "italic"],
+  subsets: ["latin"],
+  variable: "--nf-serif",
+  display: "swap",
+});
 const geist = Geist({ subsets: ["latin"], variable: "--nf-geist", display: "swap" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--nf-mono", display: "swap" });
 
@@ -22,27 +28,17 @@ export const metadata: Metadata = {
     url: "/",
     siteName: TITLE,
     type: "website",
-    images: [PROFILE.portrait],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F9EBE7",
+  themeColor: "#f9ebe7",
   colorScheme: "light",
 };
 
-/**
- * The agent build animation is on by default. Add ?agents=off to the URL
- * to see the page fully built with no animation.
- */
-const BUILD_MODE_SCRIPT = `(function(){try{var q=new URLSearchParams(location.search).get('agents');if(q!=='off')document.documentElement.classList.add('build-mode')}catch(e){}})();`;
-
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${anton.variable} ${geist.variable} ${mono.variable}`}>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: BUILD_MODE_SCRIPT }} />
-      </head>
+    <html lang="en" className={`${serif.variable} ${geist.variable} ${mono.variable}`}>
       <body>{children}</body>
     </html>
   );

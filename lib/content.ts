@@ -1,6 +1,6 @@
 /**
- * Portfolio content — edit this file to update text, links and images.
- * Every section on the page reads its text, links and images from here.
+ * Portfolio content — edit this file to update text and links.
+ * The page reads every section from here.
  */
 
 export const PROFILE = {
@@ -14,10 +14,7 @@ export const PROFILE = {
   cv: "/cv.pdf",
   location: "Gurugram, India",
   metaDescription:
-    "Portfolio of Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence in Gurugram. Regulatory reconciliation reporting with C#, .NET, AWS, MySQL and DevOps.",
-  /** Transparent PNG or SVG cut-out in /public. Replace it with your own (1920 x 2160 works best). */
-  portrait: "/portrait-placeholder.svg",
-  portraitAlt: "Yash Chhikara portrait placeholder",
+    "Portfolio of Yash Chhikara, .NET engineer at S&P Global Market Intelligence. He cut a 1.4 GB regulatory reconciliation file from 7h 21m to 2h 11m, led the Notification Service, and works with C#, .NET, AWS, Kubernetes and GitHub Actions.",
   links: {
     github: "https://github.com/yashchhikara5",
     linkedin: "https://www.linkedin.com/in/yashchhikara/",
@@ -25,82 +22,49 @@ export const PROFILE = {
 } as const;
 
 export const NAV = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Skills" },
+  { id: "story", label: "Story" },
+  { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { id: "approach", label: "Approach" },
+  { id: "skills", label: "Skills" },
 ] as const;
 
+/* ------------------------------------------------------------------ */
+/* Hero                                                                */
+/* ------------------------------------------------------------------ */
+
 export const HERO = {
-  /** Big gradient heading = `${greeting} ${PROFILE.first}` */
-  greeting: "Hi, I’m",
-  tagline: ".NET engineer at S&P Global Market Intelligence, building reliable regulatory reconciliation systems",
-  ctaLabel: "Contact Me",
-  ctaHref: "#contact",
+  eyebrow: "Software development engineer · .NET · AWS",
+  titleLead: "I make big financial data",
+  titleAccent: "reliable and fast.",
+  intro:
+    "I'm Yash. I build the backend services at S&P Global Market Intelligence that turn 1.4 GB client files into on-time regulatory reports for more than 600 clients.",
+  primaryLabel: "See the work",
+  primaryHref: "#work",
   cvLabel: "Download CV",
-};
+} as const;
+
+export const HERO_FIGURE = {
+  label: "One consolidated client file · 1.4 GB",
+  before: { label: "Before", time: "7h 21m", width: 100 },
+  after: { label: "After", time: "2h 11m", width: 30 },
+  note: "Same file, same result. Buffered writes, streaming and bounded batching did the work.",
+} as const;
 
 /* ------------------------------------------------------------------ */
-/* Scroll marquee: two rows of tiles.                                  */
-/* Add `image: "/work/your-shot.png"` to a tile to show a screenshot.  */
+/* Story: the statement and the short bio                              */
 /* ------------------------------------------------------------------ */
 
-export interface MarqueeTile {
-  label: string;
-  sub?: string;
-  image?: string;
-}
-
-export const MARQUEE: { top: MarqueeTile[]; bottom: MarqueeTile[] } = {
-  top: [
-    { label: "C# & .NET", sub: "Backend services" },
-    { label: "Regulatory Reporting", sub: "S&P Global · Cappitech" },
-    { label: "Reconciliation", sub: "TSR and position reports" },
-    { label: "EMIR Refit", sub: "FCA · SFTR · CFTC" },
-    { label: "ASIC · MiFID · HKMA", sub: "Cross-jurisdiction" },
-    { label: "AWS", sub: "S3 · SQS · Lambda" },
-    { label: "MySQL", sub: "Queries and migrations" },
-    { label: "Distributed Systems", sub: "Locks and idempotency" },
-    { label: "Performance", sub: "Batching and streaming" },
-    { label: "Docker & Helm", sub: "Deployments" },
-    { label: "GitHub Actions", sub: "CI/CD" },
+export const STORY = {
+  tagline: "A missed filing deadline is never just a bug. It is a client problem, and I make sure it does not happen.",
+  paragraphs: [
+    "I work on regulatory reconciliation at S&P Global Market Intelligence. Clients across the EU, US, SG and JP send trade data to our platform. Our services compare it and produce reports for EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA. When a file is late or a run repeats, the client feels it. So I care about speed, correctness and the quiet work that keeps production calm.",
+    "I joined in June 2024 and learned the platform from its hardest files. I like the part where the cause is still unknown: a slow job, a lock that behaves oddly, a queue that redelivers. I measure first, fix the cause, then leave a runbook so the next person does not have to guess.",
   ],
-  bottom: [
-    { label: ".NET 8 → .NET 10", sub: "Runtime upgrade" },
-    { label: "DevSecOps", sub: "SonarQube · Mend · Fortify" },
-    { label: "Observability", sub: "Logs and metrics" },
-    { label: "Runbooks", sub: "Support guides" },
-    { label: "Python", sub: "ML and data projects" },
-    { label: "FastAPI", sub: "Model serving" },
-    { label: "LightGBM", sub: "Fraud scoring" },
-    { label: "Next.js", sub: "This site" },
-    { label: "Code Review", sub: "Peer reviews" },
-    { label: "Ship, then polish", sub: "Principle" },
-  ],
-};
+} as const;
 
 /* ------------------------------------------------------------------ */
-/* About                                                               */
-/* ------------------------------------------------------------------ */
-
-export const ABOUT = {
-  heading: "About me",
-  paragraph:
-    "I’m a Software Development Engineer at S&P Global Market Intelligence in Gurugram. I work in the Market Intelligence division on the Cappitech Reconciliation platform (Recon) and the Task Coordinator (TC) service. Recon produces regulatory reconciliation reports for clients across EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID and HKMA. My work covers C# and .NET services, AWS, MySQL and CI/CD. I like to find the root cause, fix it cleanly and make systems faster and more reliable. Outside of work, I build Python projects in fraud detection and machine learning. Let’s build something reliable together!",
-  ctaLabel: "Contact Me",
-};
-
-/** Decorative corner glyphs. Change the glyphs or their corners (tl, bl, tr, br). */
-export const PROPS: { glyph: string; corner: "tl" | "bl" | "tr" | "br"; rotate: number }[] = [
-  { glyph: "</>", corner: "tl", rotate: -8 },
-  { glyph: "{ }", corner: "bl", rotate: 6 },
-  { glyph: "=>", corner: "tr", rotate: 8 },
-  { glyph: "( )", corner: "br", rotate: -6 },
-];
-
-/* ------------------------------------------------------------------ */
-/* Experience                                                          */
+/* Experience: the role and three stories from it                      */
 /* ------------------------------------------------------------------ */
 
 export const EXPERIENCE = {
@@ -108,189 +72,77 @@ export const EXPERIENCE = {
   company: "S&P Global Market Intelligence",
   period: "Jun 2024 – Present",
   location: "Gurugram, India",
+  intro:
+    "I joined the Cappitech platform in June 2024. Three problems from that work show how I think about performance, correctness and ownership.",
   summary:
-    "Market Intelligence division · Cappitech Reconciliation platform (Recon) and Task Coordinator (TC) service. Recon produces regulatory reconciliation reports for global clients across EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID and HKMA.",
-  stack: [
-    "C#",
-    ".NET 8 / 10",
-    "AWS S3",
-    "AWS SQS",
-    "AWS Lambda",
-    "Secrets Manager",
-    "MySQL",
-    "SQL",
-    "Docker",
-    "Helm",
-    "GitHub Actions",
-    "SonarQube",
-    "Mend",
-    "Fortify",
-  ],
-  work: [
+    "Cappitech Reconciliation (Recon) and Task Coordinator (TC): Scheduler, Delivery, API and Notification services. They produce regulatory reconciliation reports for global financial institutions across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA.",
+  stack: ["C#", ".NET 8 → .NET 10", "AWS S3 · SQS · Lambda", "MySQL", "Docker", "Helm", "GitHub Actions"],
+  stories: [
     {
-      title: "Backend Development",
-      desc: "Build and maintain C# and .NET services for high-volume batch processing and file-based data pipelines. Write clean, maintainable code and support production releases for global clients.",
-      stack: ["C#", ".NET", "Batch processing", "File pipelines", "Code review"],
+      n: "01",
+      title: "The 1.4 GB file",
+      problem:
+        "One consolidated client file took 7 hours 21 minutes. Timing logs showed the write phase at 320 to 336 seconds per 25,000-item batch, while the database phase took about 2 seconds.",
+      work: "Buffered writes, streaming and bounded batching replaced the slow path. I also fixed zip handling for archives above 2 GB.",
+      result: "The file now finishes in 2h 11m, about 70% faster. One batch still fans out to 60+ schema files.",
     },
     {
-      title: "Performance Optimization",
-      desc: "Make services faster and lighter with buffered I/O, streaming and bounded batching. Handle very large files and datasets without memory spikes or timeouts.",
-      stack: ["Performance tuning", "Streaming", "Batching", "Memory optimization", "Large-scale data"],
+      n: "02",
+      title: "Safe under redelivery",
+      problem: "SQS delivers at least once. A duplicate run on a regulatory file is not acceptable.",
+      work: "I built a MySQL and Dapper lock keyed by S3 file key: an insert-based acquire, a heartbeat with conditional takeover, instance-scoped release, and a cap of 2 large files in flight.",
+      result: "The pipeline gets effectively-once processing over at-least-once delivery, with lock-takeover metrics for observability.",
     },
     {
-      title: "Distributed Systems & Reliability",
-      desc: "Design idempotent, queue-driven processing with distributed locking, retries and dead-letter queues. Prevent duplicate work and make recovery from failures safe.",
-      stack: ["Distributed systems", "AWS SQS", "Idempotency", "Distributed locking", "Retries", "Dead-letter queues"],
-    },
-    {
-      title: "Event-Driven Services",
-      desc: "Designed and delivered a new notification service end to end: service code, database migration, queue handling, deployment configuration and runbook. Reduced manual steps for QA and operations teams.",
-      stack: [".NET", "AWS S3", "AWS SQS", "MySQL", "Docker", "Helm", "Runbooks"],
-    },
-    {
-      title: "Cloud, DevOps & CI/CD",
-      desc: "Deploy and operate services on AWS with S3, SQS, Lambda and Secrets Manager. Upgrade .NET runtimes in production, run services with Docker and Helm, and build CI/CD pipelines with GitHub Actions, SonarQube, Mend and Fortify.",
-      stack: ["AWS", "Docker", "Kubernetes / Helm", "GitHub Actions", "CI/CD", "DevSecOps", "SonarQube"],
-    },
-    {
-      title: "Production Support & Incident Resolution",
-      desc: "Investigate and fix high-priority client incidents in production. Use logs and metrics to find the root cause, then add monitoring and documentation so the issue does not return.",
-      stack: ["Production support", "Incident management", "Root-cause analysis", "Observability", "Logging"],
-    },
-    {
-      title: "Regulatory Reporting & Data",
-      desc: "Work across EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID and HKMA reporting. Tune MySQL queries and schema changes, write regression tests and maintain technical documentation.",
-      stack: ["Regulatory reporting", "Reconciliation", "MySQL", "Query optimization", "Regression testing", "Confluence"],
+      n: "03",
+      title: "The Notification Service",
+      problem: "QA and operations teams fetched Trade Repository reports from S3 by hand, one report at a time.",
+      work: "I led the service end to end: data-driven subscriptions, event and delivery ledgers, lease-based dispatch, an outbox relay and DLQ handling, plus the Helm chart and runbook.",
+      result: "It passed QA and UAT end-to-end tests and removed manual report fetching for QA and operations.",
     },
   ],
-  certifications: [
+  more: [
     {
-      title: "OCI 2025 Certified AI Foundations Associate",
-      issuer: "Oracle",
-      year: "2025",
-      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=33ECABB0FC2B02AFE2B5FB1E3F6F14764148CB5E564250346550F7D086FE579E",
+      label: "Production",
+      text: "Handled 154 production bugs in 2026, including 82 high or highest priority and 14 TechOps escalations. I added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks to stop repeats.",
     },
     {
-      title: "OCI 2025 Certified Generative AI Professional",
-      issuer: "Oracle",
-      year: "2025",
-      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=15EB268BEC4679DC8E2CF543F7781B01546B495BD98FB13BD9C50A4F3F1D983E",
+      label: "Releases",
+      text: "I maintain GitHub Actions pipelines with SonarQube, Mend and Fortify gates, and raised 34 pull requests across Helm deployment repos. Releases ship every 2 to 3 weeks.",
+    },
+    {
+      label: "Services",
+      text: "I contribute across TC's four deployable services (Scheduler, Delivery, API and Notification) and work with Product on Price, Valuation and Event Date logic.",
+    },
+    {
+      label: "Platform",
+      text: "I upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
     },
   ],
-};
+  earlier: {
+    role: "Full Stack Developer Intern",
+    company: "SS Web Solutions",
+    period: "2024 · 6 months",
+    text: "Built responsive full-stack features with JavaScript/TypeScript and SQL-backed data for client projects.",
+  },
+} as const;
 
 /* ------------------------------------------------------------------ */
-/* Skills: the dark numbered list + grouped skills + stack marquee.    */
+/* Impact: the dark band with four numbers                             */
 /* ------------------------------------------------------------------ */
 
-export const SERVICES = [
-  {
-    n: "01",
-    title: "Backend & Distributed Systems",
-    desc: "C# and .NET services for high-volume batch processing, with idempotent file handling, SQS queues, distributed locks and reliable retries.",
-  },
-  {
-    n: "02",
-    title: "Performance & Reliability",
-    desc: "Log-driven root-cause analysis, streaming, batching and memory fixes for services under heavy client load, plus runbooks and support guides.",
-  },
-  {
-    n: "03",
-    title: "Cloud, CI/CD & DevSecOps",
-    desc: "AWS (S3, SQS, Lambda, Secrets Manager), Docker, Helm, GitHub Actions reusable workflows, SonarQube, Mend, Fortify and JFrog.",
-  },
-  {
-    n: "04",
-    title: "Regulatory Reconciliation",
-    desc: "TSR and position reports for EMIR Refit, FCA EMIR Refit, SFTR, CFTC, ASIC, MiFID and HKMA, including T/T-2 reporting rules.",
-  },
-];
-
-export const SKILL_GROUPS = [
-  {
-    title: "Languages & Runtime",
-    items: ["C#", ".NET 8", ".NET 10", "SQL", "Python", "JavaScript", "TypeScript"],
-  },
-  {
-    title: "Backend & Distributed Systems",
-    items: ["Distributed locking", "Idempotency", "SQS", "DLQ & relay design", "REST APIs", "FastAPI"],
-  },
-  {
-    title: "Data",
-    items: ["MySQL", "Schema & migrations", "Query optimisation", "Partition pruning", "Streaming", "Batching"],
-  },
-  {
-    title: "Cloud & DevOps",
-    items: [
-      "AWS S3",
-      "AWS SQS",
-      "AWS Lambda",
-      "Secrets Manager",
-      "Docker",
-      "Helm",
-      "GitHub Actions",
-      "SonarQube",
-      "Mend",
-      "Fortify",
-      "JFrog",
-    ],
-  },
-  {
-    title: "Domain",
-    items: [
-      "Regulatory reporting",
-      "TSR reconciliation",
-      "Position reports",
-      "EMIR Refit",
-      "FCA EMIR Refit",
-      "SFTR",
-      "CFTC",
-      "ASIC",
-      "MiFID",
-      "HKMA",
-      "T/T-2 rules",
-    ],
-  },
-  {
-    title: "Practices",
-    items: [
-      "Observability",
-      "Runbooks",
-      "Troubleshooting guides",
-      "Regression testing",
-      "Code review",
-      "AI-assisted engineering",
-    ],
-  },
-];
-
-export const TOOLS = [
-  "C#",
-  ".NET 8/10",
-  "AWS",
-  "S3",
-  "SQS",
-  "Lambda",
-  "MySQL",
-  "Docker",
-  "Helm",
-  "GitHub Actions",
-  "SonarQube",
-  "Mend",
-  "Fortify",
-  "JFrog",
-  "Python",
-  "FastAPI",
-  "LightGBM",
-  "React",
-  "Next.js",
-  "TypeScript",
-  "Git",
-];
+export const IMPACT = {
+  stats: [
+    { value: "~70%", label: "faster on the largest consolidated client file, from 7h 21m to 2h 11m" },
+    { value: "600+", label: "SaaS clients on the reconciliation platform I build and support" },
+    { value: "60+", label: "schema files generated from a single 25,000-item batch" },
+    { value: "154", label: "production bugs handled in 2026, 82 of them high priority" },
+  ],
+  note: "Figures come from my own work on the Cappitech platform at S&P Global Market Intelligence.",
+} as const;
 
 /* ------------------------------------------------------------------ */
-/* Projects: the sticky stack. `images` is optional:                   */
-/* [small top, small bottom, tall right] — put files in /public/work.  */
+/* Projects                                                            */
 /* ------------------------------------------------------------------ */
 
 export interface Project {
@@ -299,55 +151,193 @@ export interface Project {
   category: string;
   summary: string;
   stack: string[];
-  live?: string;
-  code?: string;
-  images?: [string, string, string];
+  code: string;
 }
+
+export const PROJECTS_INTRO =
+  "Personal projects in Python and machine learning. They keep my data skills sharp and teach me tools I do not use at work.";
 
 export const PROJECTS: Project[] = [
   {
     n: "01",
     title: "Fraud Risk Scoring",
-    category: "Personal Project · Machine Learning · IEEE-CIS",
+    category: "Machine learning · IEEE-CIS",
     summary:
-      "An end-to-end pipeline that scores card transactions for fraud. It builds 40+ device, velocity and email-domain features, trains a gradient-boosted classifier, adds Isolation Forest anomaly detection and explains each score with SHAP. A FastAPI service returns the risk score and the top reasons.",
+      "An end-to-end pipeline that scores card transactions for fraud. It builds 40+ device, velocity and email-domain features, trains a gradient-boosted classifier, adds Isolation Forest anomaly detection and explains each score with SHAP. A FastAPI service returns the score and the top reasons.",
     stack: ["Python", "LightGBM", "SHAP", "FastAPI", "Docker"],
     code: "https://github.com/yashchhikara5/fraud-risk-project",
   },
   {
     n: "02",
-    title: "Graph Fraud",
-    category: "Personal Project · Graph Analytics · Fraud rings",
+    title: "Graph Fraud Detection",
+    category: "Graph analytics · Fraud rings",
     summary:
-      "An entity graph of cards, devices, email domains and addresses that finds fraud rings and mule networks. It adds graph features like PageRank, degree and component fraud rate to a LightGBM model, raising AUC from 0.911 to 0.937, and renders the largest ring as an interactive HTML graph.",
+      "An entity graph of cards, devices, email domains and addresses that finds fraud rings and mule networks. Graph features like PageRank, degree and component fraud rate raised AUC from 0.911 to 0.937.",
     stack: ["Python", "NetworkX", "LightGBM", "PyVis"],
     code: "https://github.com/yashchhikara5/graph-fraud-project",
   },
   {
     n: "03",
     title: "Bot Detection",
-    category: "Personal Project · Behavioural Biometrics · ML",
+    category: "Behavioural biometrics · ML",
     summary:
-      "A bot detection pipeline that learns from typing cadence, click patterns, scroll rhythm, mouse movement and session timing. It trains a LightGBM classifier on 50,000 sessions and adds Isolation Forest and DBSCAN to catch new bot types without labels.",
+      "A model that learns from typing cadence, mouse, click, scroll and session timing across 50,000 sessions. Isolation Forest and DBSCAN catch new bot types without labels.",
     stack: ["Python", "LightGBM", "Isolation Forest", "DBSCAN", "SHAP"],
     code: "https://github.com/yashchhikara5/bot-detection-project",
   },
 ];
 
 /* ------------------------------------------------------------------ */
-/* Contact + footer                                                    */
+/* Approach: how I work                                               */
+/* ------------------------------------------------------------------ */
+
+export const APPROACH_INTRO = "Four habits I follow on every task, from a small bug fix to a new service.";
+
+export const APPROACH = [
+  {
+    n: "01",
+    title: "Measure",
+    text: "Find the real cost before I change code. Per-phase timing logs showed the write path at 336 seconds and the database at about 2.",
+  },
+  {
+    n: "02",
+    title: "Design",
+    text: "Pick the smallest safe fix. Idempotency, locks and retries are design choices, not afterthoughts.",
+  },
+  {
+    n: "03",
+    title: "Ship",
+    text: "Keep pull requests small and put quality checks in CI, so a release does not depend on memory.",
+  },
+  {
+    n: "04",
+    title: "Operate",
+    text: "Watch logs, metrics and DLQ alerts. When something breaks, fix the cause and leave a runbook behind.",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Toolkit, education, certifications                                  */
+/* ------------------------------------------------------------------ */
+
+export const SKILL_GROUPS = [
+  { title: "Languages", items: ["C#", "SQL", "Python", "JavaScript", "TypeScript"] },
+  {
+    title: "Backend & APIs",
+    items: [
+      ".NET 8",
+      ".NET 10",
+      "ASP.NET Core",
+      "REST APIs",
+      "JWT",
+      "Swagger / OpenAPI",
+      "FluentValidation",
+      "LINQ",
+      "async / await",
+      "concurrency",
+      "MediatR",
+      "Dapper",
+      "Polly",
+    ],
+  },
+  {
+    title: "Distributed systems",
+    items: [
+      "event-driven architecture",
+      "batch processing",
+      "idempotency",
+      "distributed locking",
+      "retries",
+      "dead-letter queues (DLQ)",
+      "outbox pattern",
+      "state machines",
+    ],
+  },
+  {
+    title: "Data",
+    items: [
+      "MySQL",
+      "PostgreSQL",
+      "Npgsql",
+      "DbUp migrations",
+      "schema design",
+      "query optimisation",
+      "partition pruning",
+      "streaming and buffered I/O",
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    items: [
+      "AWS S3",
+      "SQS FIFO",
+      "Lambda",
+      "EventBridge",
+      "Amazon MQ",
+      "Secrets Manager",
+      "CloudWatch",
+      "Docker",
+      "Kubernetes",
+      "Helm",
+      "GitHub Actions",
+      "CI/CD",
+      "JFrog",
+    ],
+  },
+  {
+    title: "Quality & observability",
+    items: [
+      "NUnit",
+      "MSTest",
+      "Moq",
+      "coverlet",
+      "SonarQube",
+      "Mend",
+      "Fortify",
+      "NLog",
+      ".NET metrics",
+      "health probes",
+      "code review",
+      "runbooks",
+    ],
+  },
+] as const;
+
+export const BACKGROUND = {
+  education: {
+    degree: "B.Tech, Computer Science and Engineering",
+    school: "Guru Gobind Singh Indraprastha University (GGSIPU), Delhi",
+    year: "2024",
+    detail: "CGPA 9.2 / 10",
+  },
+  certifications: [
+    {
+      title: "OCI 2025 Certified Generative AI Professional",
+      issuer: "Oracle",
+      year: "2025",
+      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=15EB268BEC4679DC8E2CF543F7781B01546B495BD98FB13BD9C50A4F3F1D983E",
+    },
+    {
+      title: "OCI 2025 Certified AI Foundations Associate",
+      issuer: "Oracle",
+      year: "2025",
+      href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=33ECABB0FC2B02AFE2B5FB1E3F6F14764148CB5E564250346550F7D086FE579E",
+    },
+  ],
+} as const;
+
+/* ------------------------------------------------------------------ */
+/* Contact                                                             */
 /* ------------------------------------------------------------------ */
 
 export const CONTACT = {
-  heading: "Let’s talk",
   blurb:
-    "Open to software engineering roles and interesting data projects. The fastest way to reach me is email or phone.",
-  ctaLabel: "Email Me",
+    "I am open to .NET backend and cloud roles where reliability and scale matter. The fastest way to reach me is email or phone.",
+  ctaLabel: "Email me",
   channels: [
-    { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}`, icon: "mail" },
-    { label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, "")}`, icon: "phone" },
-    { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github, icon: "github" },
-    { label: "LinkedIn", value: "in/yashchhikara", href: PROFILE.links.linkedin, icon: "linkedin" },
-  ] as const,
-  footerNote: "",
-};
+    { label: "Email", value: PROFILE.email, href: `mailto:${PROFILE.email}` },
+    { label: "Phone", value: PROFILE.phone, href: `tel:${PROFILE.phone.replace(/\s/g, "")}` },
+    { label: "GitHub", value: "yashchhikara5", href: PROFILE.links.github },
+    { label: "LinkedIn", value: "in/yashchhikara", href: PROFILE.links.linkedin },
+  ],
+} as const;

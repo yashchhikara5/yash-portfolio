@@ -1,29 +1,33 @@
-import { About } from "@/components/About";
-import { BootLoader } from "@/components/BootLoader";
-import { Builder } from "@/components/Builder";
+import { Approach } from "@/components/Approach";
 import { Contact } from "@/components/Contact";
-import { Experience } from "@/components/Experience";
 import { Hero } from "@/components/Hero";
-import { Marquee } from "@/components/Marquee";
-import { ProgressRail } from "@/components/ProgressRail";
+import { Impact } from "@/components/Impact";
 import { Projects } from "@/components/Projects";
-import { Services } from "@/components/Services";
+import { SiteHeader } from "@/components/SiteHeader";
+import { Skills } from "@/components/Skills";
+import { Story } from "@/components/Story";
+import { Work } from "@/components/Work";
 
 export default function Home() {
   return (
     <>
-      <BootLoader />
-      <ProgressRail />
-      <main className="relative overflow-x-clip bg-bg font-sans text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+      >
+        Skip to content
+      </a>
+      <SiteHeader />
+      <main id="main" className="bg-bg font-sans text-ink">
         <Hero />
-        <Marquee />
-        <About />
-        <Experience />
-        <Services />
+        <Story />
+        <Work />
+        <Impact />
         <Projects />
+        <Approach />
+        <Skills />
         <Contact />
       </main>
-      <Builder />
     </>
   );
 }
