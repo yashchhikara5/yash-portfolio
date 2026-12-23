@@ -368,6 +368,8 @@ export const BEYOND_INTRO =
   "The person behind the pull requests. Time away from a screen keeps me sharp for the work.";
 
 export type BeyondItem = {
+  /** Key used in public/strava.json for live Strava numbers. */
+  id: string;
   label: string;
   title: string;
   text: string;
@@ -377,6 +379,7 @@ export type BeyondItem = {
 
 export const BEYOND: BeyondItem[] = [
   {
+    id: "fitness",
     label: "Fitness enthusiast",
     title: "The gym is my reset.",
     text: "33 weight-training sessions in 2026, 38h 12m in total. On the bike: 20 rides and 628.3 km all time.",
@@ -384,6 +387,7 @@ export const BEYOND: BeyondItem[] = [
     linkLabel: "See my Strava",
   },
   {
+    id: "runner",
     label: "Runner",
     title: "A run clears my head.",
     text: "74 runs and 593.2 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21.",
@@ -391,6 +395,7 @@ export const BEYOND: BeyondItem[] = [
     linkLabel: "See my Strava",
   },
   {
+    id: "travel",
     label: "Travel geek",
     title: "New map, new view.",
     text: "New places, new food and new points of view. Travel reminds me that every problem looks different from another corner of the world.",

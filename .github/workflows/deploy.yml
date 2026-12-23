@@ -46,8 +46,14 @@ jobs:
       - name: Upload public files
         run: >
           aws s3 sync out "s3://${{ secrets.S3_BUCKET }}"
-          --exclude "_next/*" --exclude "*.html"
+          --exclude "_next/*" --exclude "*.html" --exclude "strava.json"
           --cache-control "public, max-age=86400"
+
+      # Live Strava numbers must always be fresh.
+      - name: Upload strava.json
+        run: >
+          aws s3 cp out/strava.json "s3://${{ secrets.S3_BUCKET }}/strava.json"
+          --cache-control "public, max-age=0, must-revalidate"
 
       # HTML must revalidate so new deploys show at once.
       - name: Upload HTML

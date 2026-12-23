@@ -45,6 +45,23 @@ Everything you need to edit is in **`lib/content.ts`**:
 
 Put your CV at `public/cv.pdf` for the Download CV button.
 
+## Live Strava numbers
+
+The Fitness and Runner cards read `public/strava.json` in the browser and fall back to the static text in `BEYOND` if the file is missing. Any sync service can update the cards by writing this file to the site bucket:
+
+```json
+{
+  "updated_at": "2026-12-23T10:32:10Z",
+  "source": "manual",
+  "cards": {
+    "fitness": "33 weight-training sessions in 2026, 38h 12m in total. On the bike: 20 rides and 628.3 km all time.",
+    "runner": "74 runs and 593.2 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21."
+  }
+}
+```
+
+Keys in `cards` match `BEYOND[].id` (`fitness`, `runner`, `travel`).
+
 ## Deploy
 
 The site is static (`output: "export"`), hosted on AWS S3 behind Cloudflare at `https://yashchhikara.com`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and syncs it to the S3 bucket.
