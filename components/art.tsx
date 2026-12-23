@@ -165,7 +165,7 @@ export function TravelArt({ className = "" }: { className?: string }) {
 /* Project covers                                                      */
 /* ------------------------------------------------------------------ */
 
-export function FraudCover({ className = "" }: { className?: string }) {
+function FraudCover({ className = "" }: { className?: string }) {
   const hot = new Set([34, 35, 50, 51, 52, 67, 68, 69, 84, 85, 101, 118]);
   const cells = [];
   for (let row = 0; row < 11; row++) {
@@ -193,7 +193,7 @@ export function FraudCover({ className = "" }: { className?: string }) {
   );
 }
 
-export function GraphCover({ className = "" }: { className?: string }) {
+function GraphCover({ className = "" }: { className?: string }) {
   const nodes = [
     [150, 160], [250, 110], [330, 200], [260, 290], [160, 300], [430, 130],
     [520, 240], [470, 340], [350, 380], [590, 150], [650, 300], [560, 420],
@@ -230,7 +230,7 @@ export function GraphCover({ className = "" }: { className?: string }) {
   );
 }
 
-export function BotCover({ className = "" }: { className?: string }) {
+function BotCover({ className = "" }: { className?: string }) {
   const wave = (amp: number, shift: number) => {
     const pts: string[] = [];
     for (let x = 0; x <= 800; x += 20) {

@@ -7,7 +7,7 @@ A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&
 1. **Hero** — headline, summary, skill chips, portrait, and a proof strip with four numbers.
 2. **Selected work** — the role and three production stories, each with a diagram (speed, lock, pipeline).
 3. **Projects** — three personal ML projects with cover art and code links.
-4. **Off the clock** — live Strava numbers, a 12-week activity chart, best efforts, and three life cards.
+4. **Off the clock** — a dark Strava band with four live numbers and a 12-week chart, then three life cards.
 5. **How I work** — four habits (Measure, Design, Ship, Operate) and what Yash is looking for.
 6. **Background** — timeline, toolkit chips, education and certifications.
 7. **Contact** — email, phone, GitHub, LinkedIn.
@@ -40,7 +40,7 @@ Everything is in **`lib/content.ts`**:
 
 ## Photos
 
-The site works with no photos: every image slot has code-drawn art as a fallback. Drop a file into `public/photos/` to replace the art:
+Every image slot has code-drawn art as a fallback if a file is missing. Drop a file into `public/photos/` with one of these names to replace it:
 
 | File | Where it shows |
 | --- | --- |

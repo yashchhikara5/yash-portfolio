@@ -38,38 +38,6 @@ export function FadeIn({
 }
 
 /* ------------------------------------------------------------------ */
-/* RevealText: words turn from muted to full colour, in reading order  */
-/* ------------------------------------------------------------------ */
-
-export function RevealText({ text, className = "" }: { text: string; className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <p className={className}>{text}</p>;
-
-  const words = text.split(" ");
-  return (
-    <motion.p
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once: true, margin: "0px 0px -20% 0px" }}
-      transition={{ staggerChildren: 0.045 }}
-    >
-      {words.map((word, i) => (
-        <motion.span
-          key={i}
-          className="inline-block"
-          variants={{ hidden: { opacity: 0.22 }, show: { opacity: 1 } }}
-          transition={{ duration: 0.6, ease: EASE }}
-        >
-          {word}
-          {i < words.length - 1 ? "\u00A0" : ""}
-        </motion.span>
-      ))}
-    </motion.p>
-  );
-}
-
-/* ------------------------------------------------------------------ */
 /* SectionIntro: label, serif heading, short intro line                */
 /* ------------------------------------------------------------------ */
 

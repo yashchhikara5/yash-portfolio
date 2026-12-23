@@ -194,7 +194,8 @@ export const PROJECTS: Project[] = [
 export const BEYOND = {
   label: "Off the clock",
   eyebrow: "Strava · live",
-  title: "The training log.",
+  titleLead: "The training",
+  titleAccent: "log.",
   intro:
     "I lift, run and cycle. Strava keeps the score, and the numbers below update by themselves when I log a session.",
   stravaProfile: "https://www.strava.com/athletes/yash_chhikara",
@@ -226,8 +227,6 @@ export const BEYOND = {
 
 export interface LiveStrava {
   updated_at?: string;
-  source?: string;
-  cards?: Partial<Record<string, string>>;
   stats?: StravaStats;
 }
 
@@ -247,13 +246,6 @@ export interface StravaStats {
 /** Shown until /strava.json answers, and if it is missing. */
 export const STRAVA_FALLBACK: LiveStrava = {
   updated_at: "2026-12-23T19:03:57Z",
-  source: "strava",
-  cards: {
-    fitness:
-      "33 weight-training sessions in 2026, 36h 12m in total. On the bike: 20 rides and 628.4 km all time.",
-    runner:
-      "74 runs and 593.3 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21.",
-  },
   stats: {
     year: 2026,
     strength_sessions: 33,
