@@ -367,7 +367,15 @@ export const JOURNEY = [
 export const BEYOND_INTRO =
   "The person behind the pull requests. Time away from a screen keeps me sharp for the work.";
 
-export const BEYOND = [
+export type BeyondItem = {
+  label: string;
+  title: string;
+  text: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+export const BEYOND: BeyondItem[] = [
   {
     label: "Fitness enthusiast",
     title: "The gym is my reset.",
@@ -376,14 +384,16 @@ export const BEYOND = [
   {
     label: "Runner",
     title: "A run clears my head.",
-    text: "It is just me, the road and a pace I can hold. Long runs are where my best ideas about slow jobs and stuck queues arrive.",
+    text: "74 runs and 593.2 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21.",
+    href: "https://www.strava.com/athletes/yash_chhikara",
+    linkLabel: "See my Strava",
   },
   {
     label: "Travel geek",
     title: "New map, new view.",
     text: "New places, new food and new points of view. Travel reminds me that every problem looks different from another corner of the world.",
   },
-] as const;
+];
 
 /* ------------------------------------------------------------------ */
 /* Contact                                                             */

@@ -1,4 +1,4 @@
-import { FadeIn, SectionIntro } from "@/components/primitives";
+import { FadeIn, SectionIntro, TextLink } from "@/components/primitives";
 import { BEYOND, BEYOND_INTRO } from "@/lib/content";
 
 export function Beyond() {
@@ -23,6 +23,13 @@ export function Beyond() {
                 <p className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{b.label}</p>
                 <h3 className="mt-3 font-display text-3xl italic leading-tight text-ink">{b.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-muted">{b.text}</p>
+                {b.href ? (
+                  <div className="mt-auto pt-5">
+                    <TextLink href={b.href} external>
+                      {b.linkLabel ?? "View more"}
+                    </TextLink>
+                  </div>
+                ) : null}
               </article>
             </FadeIn>
           ))}
