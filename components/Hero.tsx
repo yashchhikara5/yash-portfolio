@@ -10,14 +10,16 @@ export function Hero() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pb-14 pt-12 sm:px-8 sm:pt-16 md:pb-20 md:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
         <div>
           <FadeIn>
-            <p className="font-mono text-xs uppercase tracking-[0.2em] text-rust">{HERO.name}</p>
-            <p className="mt-2 font-mono text-xs uppercase tracking-[0.16em] text-faint">{HERO.eyebrow}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-rust">{HERO.eyebrow}</p>
           </FadeIn>
 
           <FadeIn delay={0.08}>
-            <h1 className="mt-5 font-display text-5xl leading-[0.98] tracking-[-0.015em] text-ink sm:text-6xl md:text-7xl">
-              {HERO.titleLead} <em className="block italic text-rust">{HERO.titleAccent}</em>
+            <h1 className="mt-4 font-display text-6xl leading-[0.92] tracking-[-0.02em] text-ink sm:text-7xl md:text-8xl">
+              {HERO.name}
             </h1>
+            <p className="mt-5 font-display text-3xl italic leading-tight text-rust sm:text-4xl md:text-5xl">
+              {HERO.titleLead} {HERO.titleAccent}
+            </p>
           </FadeIn>
 
           <FadeIn delay={0.16}>
