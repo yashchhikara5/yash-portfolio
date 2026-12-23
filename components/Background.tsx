@@ -18,7 +18,7 @@ export function Background() {
                 <li key={j.title}>
                   <FadeIn delay={i * 0.05}>
                     <div className="grid gap-1 border-b border-line py-5 sm:grid-cols-[92px_1fr] sm:gap-6">
-                      <span className="font-mono text-xs uppercase tracking-[0.16em] text-rust sm:pt-1.5">
+                      <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent sm:pt-1.5">
                         {j.when}
                       </span>
                       <div>
@@ -39,7 +39,7 @@ export function Background() {
             <div className="mt-4 space-y-7">
               {BACKGROUND.skillGroups.map((g, i) => (
                 <FadeIn key={g.title} delay={0.04 * (i % 3)}>
-                  <h4 className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{g.title}</h4>
+                  <h4 className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{g.title}</h4>
                   <ul className="mt-2.5 flex flex-wrap gap-1.5">
                     {g.items.map((item) => (
                       <li

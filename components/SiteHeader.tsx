@@ -9,7 +9,7 @@ export function SiteHeader() {
           href="#top"
           className="font-display text-2xl leading-none tracking-[-0.01em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
         >
-          Yash Chhikara<span className="text-rust">.</span>
+          Yash Chhikara<span className="text-accent">.</span>
         </a>
 
         <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">

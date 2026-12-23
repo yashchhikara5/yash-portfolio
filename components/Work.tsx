@@ -12,7 +12,7 @@ export function Work() {
           label={WORK.label}
           title={
             <>
-              Three problems from <em className="italic text-rust">my day job.</em>
+              Three problems from <em className="italic text-accent">my day job.</em>
             </>
           }
           intro={WORK.intro}
@@ -40,11 +40,11 @@ export function Work() {
             return (
               <FadeIn key={s.title} delay={i * 0.08} className="h-full">
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-card">
-                  <div className="h-52 border-b border-line bg-[#f3ddd5]">
+                  <div className="h-52 border-b border-line bg-[#e7efe8]">
                     <Diagram />
                   </div>
                   <div className="flex flex-1 flex-col p-6">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{s.n}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{s.n}</p>
                     <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{s.title}</h3>
                     <dl className="mt-5 space-y-4">
                       <div>
@@ -76,7 +76,7 @@ export function Work() {
               <li key={m.label} className="border-b border-line">
                 <FadeIn>
                   <div className="py-5">
-                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{m.label}</span>
+                    <span className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{m.label}</span>
                     <p className="mt-2 text-sm leading-relaxed text-muted sm:text-base">{m.text}</p>
                   </div>
                 </FadeIn>
@@ -87,7 +87,7 @@ export function Work() {
 
         <FadeIn className="mt-14">
           <div className="rounded-2xl border border-line bg-card p-6 sm:p-8">
-            <p className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{WORK.earlierLabel}</p>
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{WORK.earlierLabel}</p>
             <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
               <h3 className="font-display text-2xl leading-tight text-ink">{WORK.earlier.role}</h3>
               <span className="font-mono text-xs uppercase tracking-[0.16em] text-faint">{WORK.earlier.period}</span>

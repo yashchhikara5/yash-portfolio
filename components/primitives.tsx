@@ -86,7 +86,7 @@ export function SectionIntro({
 }) {
   return (
     <FadeIn>
-      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/60" : "text-rust"}`}>{label}</p>
+      <p className={`font-mono text-xs uppercase tracking-[0.2em] ${dark ? "text-bg/60" : "text-accent"}`}>{label}</p>
       <h2
         className={`mt-4 max-w-3xl font-display text-4xl leading-[1.05] tracking-[-0.01em] sm:text-5xl md:text-6xl ${
           dark ? "text-bg" : "text-ink"
@@ -121,7 +121,7 @@ export function Button({
   return (
     <a
       href={href}
-      className={`inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-ink text-sm font-semibold text-bg transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-rust active:scale-[0.98] ${FOCUS} ${
+      className={`inline-flex select-none items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-ink text-sm font-semibold text-bg transition-[background-color,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent active:scale-[0.98] ${FOCUS} ${
         size === "sm" ? "px-4 py-2.5" : "px-5 py-3"
       }`}
     >

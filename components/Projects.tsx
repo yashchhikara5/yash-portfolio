@@ -11,7 +11,7 @@ export function Projects() {
           label="Projects"
           title={
             <>
-              Built after hours. <em className="italic text-rust">Built to learn.</em>
+              Built after hours. <em className="italic text-accent">Built to learn.</em>
             </>
           }
           intro={PROJECTS_INTRO}
@@ -27,7 +27,7 @@ export function Projects() {
                   </Photo>
                 </div>
                 <div className="flex flex-1 flex-col p-6">
-                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-rust">{p.category}</p>
+                  <p className="font-mono text-xs uppercase tracking-[0.14em] text-accent">{p.category}</p>
                   <h3 className="mt-2 font-display text-2xl leading-tight text-ink">{p.title}</h3>
                   <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
                   <p className="mt-5 font-mono text-xs uppercase tracking-[0.12em] text-faint">

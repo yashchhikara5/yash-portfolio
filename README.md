@@ -12,7 +12,7 @@ A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&
 6. **Background** — timeline, toolkit chips, education and certifications.
 7. **Contact** — email, phone, GitHub, LinkedIn.
 
-Look: cream `#F9EBE7` background, ink `#2A0A0C` text, rust `#B01721` accents, Instrument Serif for headings and Geist for body text. Motion is light: sections fade up once.
+Look: emerald and ivory theme. Ivory `#F6F2E9` background, deep forest ink `#10241C` text, emerald `#0F6B4F` accents, amber `#D99A2B` highlights. Instrument Serif for headings and Geist for body text. Motion is light: sections fade up once.
 
 ## Run
 

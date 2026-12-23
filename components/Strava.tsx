@@ -10,9 +10,9 @@ import { BEYOND, type LiveStrava, STRAVA_FALLBACK } from "@/lib/content";
 const LIFE_ART = { gym: GymArt, run: RunArt, travel: TravelArt } as const;
 
 const WEEK_COLORS = {
-  runs: "bg-[#f9ebe7]",
-  rides: "bg-[#fd4b16]",
-  strength: "bg-[#b01721]",
+  runs: "bg-[#f6f2e9]",
+  rides: "bg-[#e0a13a]",
+  strength: "bg-[#2f9e78]",
 } as const;
 
 function formatDuration(seconds: number) {
@@ -91,7 +91,7 @@ export function Strava() {
             label={BEYOND.eyebrow}
             title={
               <>
-                The training <em className="italic text-ember">log.</em>
+                The training <em className="italic text-gold">log.</em>
               </>
             }
             intro={BEYOND.intro}
@@ -202,9 +202,9 @@ export function Strava() {
 
       <div className="mx-auto max-w-6xl px-6 py-20 sm:px-8 sm:py-24">
         <FadeIn>
-          <p className="font-mono text-xs uppercase tracking-[0.2em] text-rust">{BEYOND.label}</p>
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-accent">{BEYOND.label}</p>
           <h3 className="mt-4 max-w-2xl font-display text-3xl leading-tight text-ink sm:text-4xl">
-            A little more <em className="italic text-rust">human.</em>
+            A little more <em className="italic text-accent">human.</em>
           </h3>
         </FadeIn>
 
@@ -220,7 +220,7 @@ export function Strava() {
                     </Photo>
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-rust">{b.label}</p>
+                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-accent">{b.label}</p>
                     <h4 className="mt-2 font-display text-2xl italic leading-tight text-ink">{b.title}</h4>
                     <p className="mt-2 text-sm leading-relaxed text-muted">{b.text}</p>
                   </div>
