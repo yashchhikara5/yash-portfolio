@@ -390,7 +390,7 @@ export const BEYOND: BeyondItem[] = [
     id: "runner",
     label: "Runner",
     title: "A run clears my head.",
-    text: "74 runs and 593.2 km on Strava all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21.",
+    text: "74 runs and 593.2 km on Garmin all time, 584.6 km of it in 2026. Best efforts: 5K in 24:15, 10K in 49:19 and a half marathon in 1:46:21.",
     href: "https://www.strava.com/athletes/yash_chhikara",
     linkLabel: "See my Strava",
   },

@@ -5,20 +5,20 @@ import { FadeIn, SectionIntro, TextLink } from "@/components/primitives";
 import { BEYOND, BEYOND_INTRO } from "@/lib/content";
 
 /**
- * Live Strava numbers. The sync service writes this file to the site bucket
- * after each activity. If it is missing or old, the static card text stays.
+ * Live activity numbers. scripts/sync_garmin.py writes public/fitness.json
+ * from Garmin Connect. If the file is missing, the static card text stays.
  */
-type LiveStrava = {
+type LiveFitness = {
   updated_at?: string;
   cards?: Partial<Record<string, string>>;
 };
 
 export function Beyond() {
-  const [live, setLive] = useState<LiveStrava | null>(null);
+  const [live, setLive] = useState<LiveFitness | null>(null);
 
   useEffect(() => {
     let alive = true;
-    fetch(`/strava.json?t=${Date.now()}`, { cache: "no-store" })
+    fetch(`/fitness.json?t=${Date.now()}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (alive && data && typeof data === "object") setLive(data);
@@ -70,7 +70,7 @@ export function Beyond() {
 
         {synced ? (
           <p className="mt-6 text-right font-mono text-xs uppercase tracking-[0.14em] text-faint">
-            Strava numbers synced {synced}
+            Garmin numbers synced {synced}
           </p>
         ) : null}
       </div>
