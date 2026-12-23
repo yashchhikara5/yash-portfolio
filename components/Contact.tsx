@@ -7,7 +7,7 @@ export function Contact() {
     <section id="contact" className="scroll-mt-20 border-t border-line">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:px-8 sm:py-24 md:py-28">
         <SectionIntro
-          index="06"
+          index="08"
           label="Contact"
           title={
             <>

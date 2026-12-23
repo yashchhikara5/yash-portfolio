@@ -25,8 +25,8 @@ export const NAV = [
   { id: "story", label: "Story" },
   { id: "work", label: "Work" },
   { id: "projects", label: "Projects" },
-  { id: "approach", label: "Approach" },
-  { id: "skills", label: "Skills" },
+  { id: "journey", label: "Journey" },
+  { id: "beyond", label: "Life" },
 ] as const;
 
 /* ------------------------------------------------------------------ */
@@ -325,6 +325,65 @@ export const BACKGROUND = {
     },
   ],
 } as const;
+
+/* ------------------------------------------------------------------ */
+/* Journey: how I got here                                             */
+/* ------------------------------------------------------------------ */
+
+export const JOURNEY_INTRO = "The short version of how I got here, from a classroom in Delhi to production.";
+
+export const JOURNEY = [
+  {
+    when: "2024",
+    title: "B.Tech, Computer Science and Engineering",
+    text: "Guru Gobind Singh Indraprastha University (GGSIPU), Delhi. Graduated with CGPA 9.2/10.",
+  },
+  {
+    when: "2024",
+    title: "Full Stack Developer Intern",
+    text: "SS Web Solutions, for six months. Built responsive full-stack features with JavaScript/TypeScript and SQL-backed data.",
+  },
+  {
+    when: "Jun 2024",
+    title: "Software Development Engineer (.NET)",
+    text: "Joined S&P Global Market Intelligence and the Cappitech team. Learned the reconciliation platform from its hardest files.",
+  },
+  {
+    when: "2025",
+    title: "Oracle OCI certifications",
+    text: "Certified Generative AI Professional and AI Foundations Associate.",
+  },
+  {
+    when: "2026",
+    title: "Ownership at scale",
+    text: "Cut the largest reconciliation file by about 70%, led the Notification Service to production, and handled 154 production bugs.",
+  },
+] as const;
+
+/* ------------------------------------------------------------------ */
+/* Beyond work: who I am off the clock                                 */
+/* ------------------------------------------------------------------ */
+
+export const BEYOND_INTRO =
+  "The person behind the pull requests. Time away from a screen keeps me sharp for the work.";
+
+export const BEYOND = [
+  {
+    label: "Fitness enthusiast",
+    title: "The gym is my reset.",
+    text: "Training teaches the same lesson as production: steady work beats sudden bursts. A good session clears my head for the next debugging round.",
+  },
+  {
+    label: "Runner",
+    title: "A run clears my head.",
+    text: "It is just me, the road and a pace I can hold. Long runs are where my best ideas about slow jobs and stuck queues arrive.",
+  },
+  {
+    label: "Travel geek",
+    title: "New map, new view.",
+    text: "New places, new food and new points of view. Travel reminds me that every problem looks different from another corner of the world.",
+  },
+] as const;
 
 /* ------------------------------------------------------------------ */
 /* Contact                                                             */

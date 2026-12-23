@@ -11,7 +11,9 @@ The page reads like a short editorial story:
 5. **03 Projects** — three personal projects, each with a code link.
 6. **04 Approach** — four habits: Measure, Design, Ship, Operate.
 7. **05 Toolkit** — grouped skills, education and certifications.
-8. **06 Contact** — email and channels.
+8. **06 Journey** — a short timeline: university, internship, S&P Global, certifications, 2026 results.
+9. **07 Beyond work** — fitness, running and travel.
+10. **08 Contact** — email and channels.
 
 Look: cream `#F9EBE7` background, ink `#2A0A0C` text, rust `#B01721` accents, an editorial serif (Instrument Serif) for headings and Geist for body text. Motion is light: sections fade up once, the statement reveals word by word. No robots, no marquee, no boot loader.
 
@@ -37,6 +39,8 @@ Everything you need to edit is in **`lib/content.ts`**:
 | `PROJECTS` / `PROJECTS_INTRO` | Project cards and their code links |
 | `APPROACH` / `APPROACH_INTRO` | The four steps in "how I work" |
 | `SKILL_GROUPS` / `BACKGROUND` | Skills, education, certifications |
+| `JOURNEY` / `JOURNEY_INTRO` | The timeline in the Journey section |
+| `BEYOND` / `BEYOND_INTRO` | The three cards in Beyond work |
 | `CONTACT` | Contact blurb and channels |
 
 Put your CV at `public/cv.pdf` for the Download CV button.
