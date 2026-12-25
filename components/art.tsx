@@ -232,43 +232,6 @@ function FraudCover({ className = "" }: { className?: string }) {
   );
 }
 
-function GraphCover({ className = "" }: { className?: string }) {
-  const nodes = [
-    [150, 160], [250, 110], [330, 200], [260, 290], [160, 300], [430, 130],
-    [520, 240], [470, 340], [350, 380], [590, 150], [650, 300], [560, 420],
-    [380, 480], [220, 450], [120, 500], [700, 470], [470, 520], [640, 540],
-  ];
-  const edges = [
-    [0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [2, 5], [5, 6], [6, 7], [7, 8],
-    [8, 3], [6, 9], [9, 10], [10, 11], [11, 7], [11, 16], [8, 16], [8, 12],
-    [12, 13], [13, 14], [14, 4], [10, 15], [15, 17], [17, 10], [15, 11],
-  ];
-  const rogue = new Set([6, 11, 15]);
-  return (
-    <Frame viewBox="0 0 800 600" label="Fraud ring graph" className={className}>
-      <rect width="800" height="600" fill={INK} />
-      {edges.map(([a, b]) => (
-        <line
-          key={`${a}-${b}`}
-          x1={nodes[a][0]}
-          y1={nodes[a][1]}
-          x2={nodes[b][0]}
-          y2={nodes[b][1]}
-          stroke={CREAM}
-          strokeWidth="1.6"
-          opacity="0.24"
-        />
-      ))}
-      {nodes.map(([x, y], i) => (
-        <g key={i}>
-          {rogue.has(i) ? <circle cx={x} cy={y} r="22" fill={GOLD} opacity="0.25" /> : null}
-          <circle cx={x} cy={y} r={rogue.has(i) ? 10 : 7} fill={rogue.has(i) ? GOLD : CREAM} opacity={rogue.has(i) ? 1 : 0.8} />
-        </g>
-      ))}
-    </Frame>
-  );
-}
-
 function StravaCover({ className = "" }: { className?: string }) {
   const nodes = [
     { x: 46, label: "WEBHOOK" },
@@ -349,8 +312,113 @@ function StravaCover({ className = "" }: { className?: string }) {
   );
 }
 
-export function coverArt(kind: "strava" | "fraud" | "graph") {
+function HisabCover({ className = "" }: { className?: string }) {
+  const sources = [
+    { y: 150, label: "PAYOUTS" },
+    { y: 268, label: "BANK" },
+    { y: 386, label: "ORDERS" },
+  ];
+  return (
+    <Frame
+      viewBox="0 0 800 600"
+      label="Hisab matching: payouts, bank credits and orders reconciled, exceptions flagged"
+      className={className}
+    >
+      <rect width="800" height="600" fill={INK} />
+      <g opacity="0.2" stroke={CREAM} strokeWidth="1">
+        {Array.from({ length: 9 }, (_, i) => (
+          <line key={`h${i}`} x1="0" y1={60 + i * 60} x2="800" y2={60 + i * 60} />
+        ))}
+      </g>
+      {sources.map((n) => (
+        <g key={n.label}>
+          <rect
+            x="70"
+            y={n.y}
+            width="150"
+            height="72"
+            rx="16"
+            fill="#162942"
+            stroke={CREAM}
+            strokeOpacity="0.22"
+            strokeWidth="2"
+          />
+          <text
+            x="145"
+            y={n.y + 44}
+            textAnchor="middle"
+            fill={CREAM}
+            fontFamily="ui-monospace, monospace"
+            fontSize="17"
+            letterSpacing="1.5"
+          >
+            {n.label}
+          </text>
+          <path
+            d={`M228 ${n.y + 36} C 300 ${n.y + 36}, 300 300, 368 300`}
+            fill="none"
+            stroke={GOLD}
+            strokeWidth="3"
+            strokeLinecap="round"
+          />
+        </g>
+      ))}
+      <rect x="376" y="248" width="170" height="104" rx="18" fill={ACCENT} stroke={CREAM} strokeOpacity="0.25" strokeWidth="2" />
+      <text
+        x="461"
+        y="306"
+        textAnchor="middle"
+        fill={CREAM}
+        fontFamily="ui-monospace, monospace"
+        fontSize="18"
+        letterSpacing="1.5"
+      >
+        MATCH
+      </text>
+      <path d="M554 282 h52 m-12 -10 l12 10 l-12 10" fill="none" stroke={GOLD} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M554 332 h52 m-12 -10 l12 10 l-12 10" fill="none" stroke={CREAM} strokeOpacity="0.45" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="618" y="238" width="132" height="72" rx="16" fill="#162942" stroke={GOLD} strokeWidth="2" />
+      <text
+        x="684"
+        y="282"
+        textAnchor="middle"
+        fill={CREAM}
+        fontFamily="ui-monospace, monospace"
+        fontSize="15"
+        letterSpacing="1"
+      >
+        MATCHED
+      </text>
+      <rect x="618" y="330" width="132" height="72" rx="16" fill="none" stroke={CREAM} strokeOpacity="0.35" strokeWidth="2" strokeDasharray="6 6" />
+      <text
+        x="684"
+        y="374"
+        textAnchor="middle"
+        fill={CREAM}
+        fillOpacity="0.75"
+        fontFamily="ui-monospace, monospace"
+        fontSize="14"
+        letterSpacing="1"
+      >
+        EXCEPTION
+      </text>
+      <text
+        x="400"
+        y="96"
+        textAnchor="middle"
+        fill={GOLD}
+        fontFamily="ui-monospace, monospace"
+        fontSize="15"
+        letterSpacing="2.5"
+      >
+        HISAB · EVERY RUPEE ACCOUNTED FOR
+      </text>
+    </Frame>
+  );
+}
+
+export function coverArt(kind: "hisab" | "strava" | "fraud") {
+  if (kind === "hisab") return <HisabCover />;
   if (kind === "fraud") return <FraudCover />;
-  if (kind === "graph") return <GraphCover />;
   return <StravaCover />;
 }

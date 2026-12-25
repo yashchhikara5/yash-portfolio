@@ -70,8 +70,8 @@ h4 {
    sections up on entry; others show them at rest. */
 @keyframes reveal-up {
   from {
-    opacity: 0;
-    transform: translateY(24px);
+    opacity: 0.35;
+    transform: translateY(12px);
   }
   to {
     opacity: 1;

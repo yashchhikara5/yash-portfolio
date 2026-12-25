@@ -96,7 +96,7 @@ export default function Home() {
           <SectionIntro
             label="Work"
             title="Work selected for the decisions behind it."
-            intro="Strava Sync, fraud scoring and graph analytics. Each case study shows the problem, the choices and what came out."
+            intro="Hisab, Strava Sync and fraud scoring. Each case study shows the problem, the choices and what came out."
           />
 
           <div className="mt-14 grid gap-20 md:mt-20 md:gap-28">

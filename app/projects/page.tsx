@@ -16,7 +16,7 @@ import {
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Case studies: Strava Sync, a .NET 10 Lambda service on AWS, Fraud Risk Scoring with LightGBM and SHAP, and Graph Fraud Detection with NetworkX.",
+    "Case studies: Hisab, a .NET 10 payment-matching product in progress, Strava Sync on AWS serverless, and Fraud Risk Scoring with LightGBM and SHAP.",
 };
 
 export default function ProjectsPage() {
@@ -30,7 +30,7 @@ export default function ProjectsPage() {
       >
         <div aria-hidden className="relative mx-auto hidden aspect-square w-full max-w-[520px] lg:block">
           <div className="absolute left-0 top-[8%] w-[72%] -rotate-6 overflow-hidden rounded-2xl border border-bg/15 bg-navy shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
-            <div className="aspect-[16/10]">{coverArt("graph")}</div>
+            <div className="aspect-[16/10]">{coverArt("hisab")}</div>
           </div>
           <div className="absolute right-0 top-[30%] w-[64%] rotate-3 overflow-hidden rounded-2xl border border-bg/15 bg-navy shadow-[0_30px_80px_rgba(0,0,0,0.5)]">
             <div className="aspect-[16/10]">{coverArt("strava")}</div>
@@ -137,7 +137,7 @@ export default function ProjectsPage() {
           </div>
           <div className="lg:justify-self-end">
             <p className="mb-6 max-w-md text-base leading-relaxed text-bg/65">
-              Strava Sync, Fraud Risk Scoring and Graph Fraud Detection are public on GitHub. The rest of my
+              Hisab, Strava Sync and Fraud Risk Scoring are public on GitHub. The rest of my
               repositories are earlier practice and experiments.
             </p>
             <div className="flex flex-wrap items-center gap-x-7 gap-y-4">

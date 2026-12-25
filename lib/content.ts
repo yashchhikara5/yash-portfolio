@@ -10,7 +10,7 @@ export const PROFILE = {
   cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf",
   location: "Gurugram, India",
   metaDescription:
-    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He works on reconciliation services that handle ~8 GB production archives and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. He led the Notification Service to production and resolved 154 production issues in 2026. Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
+    "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He owns the Notification Service and production reliability for reconciliation services handling ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%). Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
   links: {
     github: "https://github.com/yashchhikara5",
     linkedin: "https://www.linkedin.com/in/yashchhikara/",
@@ -42,7 +42,7 @@ export const WORK = {
   period: "Jun 2024 – Present",
   location: "Gurugram, India",
   summary:
-    "Cappitech Recon and Task Coordinator: Scheduler, Delivery, API and Notification services. They produce regulatory reconciliation reports for global financial institutions across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA.",
+    "Cappitech Recon and Task Coordinator (Scheduler, Delivery, API, Notification): regulatory reconciliation reports across EMIR Refit, SFTR, CFTC, ASIC, MiFID II and HKMA, where a wrong or duplicate report is a regulatory problem, not just a bug.",
   stack: ["C#", ".NET 8 → .NET 10", "AWS S3 · SQS · Lambda", "MySQL", "Docker", "Helm", "GitHub Actions"],
   earlier: {
     role: "Full Stack Developer Intern",
@@ -69,14 +69,14 @@ export const HOME = {
   titleLead: "Backend systems that hold up.",
   titleAccent: "Reports that stay right.",
   intro:
-    "I build C# and .NET backend services for regulatory reporting at S&P Global Market Intelligence. I like the hard parts: slow jobs, duplicate messages, and the runbooks that keep production quiet.",
+    "I own the Notification Service and production reliability for reconciliation services at S&P Global Market Intelligence. I like the hard parts: slow jobs, duplicate messages, and the runbooks that keep production quiet.",
   primary: { label: "Explore selected work", href: "/projects" },
   secondary: { label: "View experience", href: "/experience" },
   stats: [
     { value: "2.5+", label: "Years building .NET backend systems" },
     { value: "~70%", label: "Faster on a 1.4 GB reconciliation archive" },
     { value: "~8 GB", label: "Production archives processed, zipped" },
-    { value: "154", label: "Production issues handled in 2026" },
+    { value: "154", label: "Production issues resolved in 2026" },
   ],
   graph: {
     code: "YA / 01",
@@ -114,7 +114,7 @@ export interface Project {
   code: string;
   /** Cover image in public/photos/. Code art shows if the field or file is missing. */
   cover?: string;
-  art: "strava" | "fraud" | "graph";
+  art: "hisab" | "strava" | "fraud";
 }
 
 export interface ProjectCase extends Project {
@@ -128,11 +128,50 @@ export interface ProjectCase extends Project {
 }
 
 export const PROJECTS_INTRO =
-  "A .NET service that powers the live Training numbers on the home page, plus personal projects in Python and machine learning.";
+  "A .NET payment-matching product in progress, the service behind this page's live numbers, and one ML pipeline.";
 
 export const PROJECT_CASES: ProjectCase[] = [
   {
     n: "01",
+    slug: "hisab",
+    title: "Hisab",
+    category: ".NET 10 · Payment matching",
+    status: "In progress",
+    period: "2026",
+    summary:
+      "Payment matching for Indian businesses: compares gateway payouts, bank credits and orders, and flags every exception with a reason. Matching engine, streaming CSV parsers and PostgreSQL schema are built and tested; auth and the exceptions inbox are next.",
+    overview:
+      "Payment matching for Indian businesses. Hisab compares gateway payouts, bank credits and orders, then flags every exception with a reason. The matching engine, streaming CSV parsers and PostgreSQL schema are built and tested. Auth and the exceptions inbox are next.",
+    stack: [".NET 10", "PostgreSQL", "Matching engine", "Docker", "CI"],
+    code: "https://github.com/yashchhikara5/hisab",
+    art: "hisab",
+    sections: [
+      {
+        label: "What is built",
+        bullets: [
+          "A matching engine that compares gateway payouts, bank credits and orders.",
+          "Streaming CSV parsers for the payout, bank and order files.",
+          "A PostgreSQL schema for the matched records and exceptions.",
+          "Tests cover the matching engine, the parsers and the schema.",
+        ],
+      },
+      {
+        label: "What comes next",
+        bullets: [
+          "Auth, so each business sees only its own data.",
+          "The exceptions inbox, so a person can review and resolve each unmatched item.",
+        ],
+      },
+    ],
+    metrics: [
+      { value: "3", label: "sources compared: gateway payouts, bank credits and orders" },
+      { value: "1", label: "reason attached to every exception" },
+      { value: "2", label: "items next: auth and the exceptions inbox" },
+    ],
+    links: [{ label: "View code on GitHub", href: "https://github.com/yashchhikara5/hisab" }],
+  },
+  {
+    n: "02",
     slug: "strava-sync",
     title: "Strava Sync",
     category: ".NET 10 · AWS serverless",
@@ -180,7 +219,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     links: [{ label: "View code on GitHub", href: "https://github.com/yashchhikara5/strava-sync" }],
   },
   {
-    n: "02",
+    n: "03",
     slug: "fraud-risk-scoring",
     title: "Fraud Risk Scoring",
     category: "Machine learning · IEEE-CIS",
@@ -227,51 +266,6 @@ export const PROJECT_CASES: ProjectCase[] = [
     ],
     links: [{ label: "View code on GitHub", href: "https://github.com/yashchhikara5/fraud-risk-project" }],
   },
-  {
-    n: "03",
-    slug: "graph-fraud-detection",
-    title: "Graph Fraud Detection",
-    category: "Graph analytics · Fraud rings",
-    status: "Built after hours",
-    period: "Project",
-    summary:
-      "An entity graph of cards, devices, email domains and addresses that finds fraud rings and mule networks. Graph features like PageRank, degree and component fraud rate raised AUC from 0.911 to 0.937.",
-    overview:
-      "An entity graph of cards, devices, email domains and addresses that finds fraud rings and mule networks. Graph features are joined with transaction features and fed into a LightGBM model.",
-    stack: ["Python", "NetworkX", "LightGBM", "PyVis"],
-    code: "https://github.com/yashchhikara5/graph-fraud-project",
-    cover: "/photos/project-graph.jpg",
-    art: "graph",
-    sections: [
-      {
-        label: "What I built",
-        bullets: [
-          "An entity graph of cards, devices, email domains and addresses built with NetworkX.",
-          "Graph features: PageRank, degree and component fraud rate for each entity.",
-          "A LightGBM model that combines graph features with transaction features.",
-          "A PyVis view of the graph, so a fraud ring can be seen, not only scored.",
-        ],
-      },
-      {
-        label: "Decisions and trade-offs",
-        bullets: [
-          "Fraud rings show up as structure, not as single transactions. Shared devices and email domains tie accounts together.",
-          "Graph features are added to the tabular model, so both views of the data feed one score.",
-          "The graph is rendered for review, so a person can check the suspected ring behind a flag.",
-        ],
-      },
-      {
-        label: "Result",
-        paragraphs: ["Graph features raised AUC from 0.911 to 0.937 on the fraud detection task."],
-      },
-    ],
-    metrics: [
-      { value: "0.937", label: "AUC after graph features" },
-      { value: "0.911", label: "AUC before graph features" },
-      { value: "4", label: "entity types: cards, devices, email domains, addresses" },
-    ],
-    links: [{ label: "View code on GitHub", href: "https://github.com/yashchhikara5/graph-fraud-project" }],
-  },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -284,10 +278,10 @@ export const EXPERIENCE = {
     "Reconciliation services, distributed locks, notification pipelines and production operations at S&P Global Market Intelligence, plus an internship before that.",
   resumeLabel: "Download résumé",
   bullets: [
-    "Performance at production scale: production consolidated archives reach ~8 GB zipped. Measured the write path at 320 to 336 seconds per 25,000-item batch against a ~2 second database phase, then cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Also fixed zip handling above 2 GB.",
-    "Effectively once processing: built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat with conditional takeover, instance-scoped release and a cap of 2 large files in flight over SQS at-least-once delivery.",
-    "Ownership end to end: led the Notification Service as primary author, with data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart, runbook and QA/UAT sign-off.",
-    "Production reliability: handled 154 production issues in 2026, including 82 high priority and 14 TechOps escalations. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
+    "Performance at production scale: contributor inside the existing service. Production consolidated archives reach ~8 GB zipped. Measured the write path at 320 to 336 seconds per 25,000-item batch against a ~2 second database phase, then cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Also fixed zip handling above 2 GB.",
+    "Effectively once processing: contributor inside the existing worker. Designed and built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat with conditional takeover, instance-scoped release and a cap of 2 large files in flight over SQS at-least-once delivery.",
+    "Ownership end to end: primary author of the Notification Service, with data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. It passed QA and UAT end-to-end tests and removed manual report fetching from S3 for QA and operations.",
+    "Production reliability: resolved 154 production issues in 2026, including 82 high priority and 14 TechOps escalations. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
     "CI/CD and releases: maintain GitHub Actions pipelines with SonarQube, Mend and Fortify gates, and raised 34 pull requests across Helm deployment repos supporting releases every 2 to 3 weeks.",
     "Platform work: contribute across the Task Coordinator's Scheduler, Delivery and API services, including configurable parallel message processing, and work with Product on Price, Valuation and Event Date logic.",
     "Modernisation: upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
@@ -354,7 +348,7 @@ export const ABOUT = {
     "Performance under load",
     "Idempotency and retries",
     "Observability and runbooks",
-    "Fraud and graph analytics",
+    "Fraud and anomaly detection",
     "Strength training",
     "Running",
     "Travel",
@@ -391,8 +385,7 @@ export const BEYOND = {
   eyebrow: "Strava · live",
   titleLead: "The training",
   titleAccent: "log.",
-  intro:
-    "I lift, run and cycle. Strava keeps the score, and the numbers below update by themselves when I log a session.",
+  intro: "I lift, run and cycle — and these numbers update by themselves when I log a session.",
   stravaProfile: "https://www.strava.com/athletes/yash_chhikara",
   stravaLabel: "Follow me on Strava",
   life: [
@@ -400,21 +393,21 @@ export const BEYOND = {
       id: "gym",
       label: "Fitness",
       title: "The gym is my reset.",
-      text: "Weight training, most weeks. It keeps my head clear for hard problems.",
+      text: "Weight training, most weeks.",
       photo: "/photos/gym.jpg",
     },
     {
       id: "run",
       label: "Running",
       title: "A run clears my head.",
-      text: "Road and trail runs near Gurugram. Best efforts: 5K 24:15, 10K 49:19, half marathon 1:46:21.",
+      text: "Road and trail runs near Gurugram.",
       photo: "/photos/run.jpg",
     },
     {
       id: "travel",
       label: "Travel",
       title: "New map, new view.",
-      text: "New places, new food and new points of view. Every problem looks different from another corner of the world.",
+      text: "New places, new food, new points of view.",
       photo: "/photos/travel.jpg",
     },
   ],
@@ -484,19 +477,19 @@ export const PRODUCTION_WORK = [
   {
     n: "01",
     title: "Reconciliation pipeline",
-    text: "Cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Fixed zip handling above 2 GB for archives that reach ~8 GB zipped in production.",
+    text: "Contributor inside the existing service: cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Fixed zip handling above 2 GB for archives that reach ~8 GB zipped in production.",
     tags: ["C#", ".NET", "S3", "MySQL"],
   },
   {
     n: "02",
     title: "Effectively once processing",
-    text: "Built a MySQL/Dapper distributed lock keyed by the S3 file key: insert-based acquire, heartbeat, conditional takeover and instance-scoped release over SQS at-least-once delivery.",
+    text: "Contributor inside the existing worker: built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat, conditional takeover and instance-scoped release over SQS at-least-once delivery.",
     tags: ["MySQL", "Dapper", "SQS", "Locks"],
   },
   {
     n: "03",
     title: "Notification Service",
-    text: "Led the service end to end: data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart, runbook and QA/UAT sign-off.",
+    text: "Owned end to end as primary author: data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. Passed QA and UAT end-to-end tests.",
     tags: ["SQS", "MySQL", "Helm", "Outbox"],
   },
 ] as const;

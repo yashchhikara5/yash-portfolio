@@ -8,9 +8,9 @@ A multi-page portfolio for Yash Chhikara, .NET Software Development Engineer at 
 | --- | --- |
 | `/` | Hero with a rotating systems map, four headline numbers, three selected case studies, career preview, how I work, tagline reveal, life cards, live Strava band, contact call to action. |
 | `/projects` | All three case studies, the production work at S&P Global, and the GitHub link. |
+| `/projects/hisab` | Case study: the .NET 10 payment-matching product in progress. |
 | `/projects/strava-sync` | Case study: the .NET 10 Lambda service that keeps the Training numbers current. |
 | `/projects/fraud-risk-scoring` | Case study: LightGBM, Isolation Forest and SHAP, served from FastAPI. |
-| `/projects/graph-fraud-detection` | Case study: NetworkX entity graph, graph features and AUC 0.911 to 0.937. |
 | `/experience` | Role, seven work highlights, platform context, internship, toolkit, education and certifications. |
 | `/about` | Story, three places, languages, curiosity list and quote. |
 | `/contact` | Email with a copy button, LinkedIn, GitHub, résumé, time zone and privacy note. |
@@ -62,9 +62,8 @@ Every image slot has code-drawn art as a fallback if a file is missing. Drop a f
 | `run.jpg` | Home life card, Running (4:3) |
 | `travel.jpg` | Home life card and about card, Travel (4:3) |
 | `project-fraud.jpg` | Fraud Risk Scoring cover and case study (4:3) |
-| `project-graph.jpg` | Graph Fraud Detection cover and case study (4:3) |
 
-The Strava Sync card uses code art. Keep each photo under about 250 KB (compress to WebP or JPEG quality 80).
+The Hisab and Strava Sync cards, and the Delhi and Gurugram about cards, use code art. Keep each photo under about 250 KB (compress to WebP or JPEG quality 80).
 
 ## Live Strava numbers
 
