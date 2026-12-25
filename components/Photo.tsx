@@ -4,7 +4,7 @@ import { useState, type ReactNode } from "react";
 
 /**
  * Photo slot. Shows the image at `src` (for example /photos/portrait.jpg).
- * If the file is missing, the fallback art stays.
+ * If the file is missing, the fallback art shows when given.
  */
 export function Photo({
   src,
@@ -17,12 +17,12 @@ export function Photo({
   alt: string;
   className?: string;
   priority?: boolean;
-  children: ReactNode;
+  children?: ReactNode;
 }) {
   const [failed, setFailed] = useState(false);
 
   if (failed) {
-    return <>{children}</>;
+    return <>{children ?? null}</>;
   }
 
   return (

@@ -1,26 +1,29 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { IBM_Plex_Mono, Manrope } from "next/font/google";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { SiteFooter } from "@/components/SiteFooter";
+import { SiteHeader } from "@/components/SiteHeader";
 import { PROFILE } from "@/lib/content";
 import "./globals.css";
 
-const serif = Instrument_Serif({
-  weight: "400",
-  style: ["normal", "italic"],
+const sans = Manrope({ subsets: ["latin"], variable: "--nf-sans", display: "swap" });
+const mono = IBM_Plex_Mono({
+  weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--nf-serif",
+  variable: "--nf-mono",
   display: "swap",
 });
-const geist = Geist({ subsets: ["latin"], variable: "--nf-geist", display: "swap" });
-const mono = Geist_Mono({ subsets: ["latin"], variable: "--nf-mono", display: "swap" });
 
-const TITLE = `${PROFILE.fullName} — ${PROFILE.role}`;
-
+const TITLE = `${PROFILE.fullName} — Backend engineer (.NET)`;
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yashchhikara.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: TITLE,
+  title: {
+    default: TITLE,
+    template: `%s — ${PROFILE.fullName}`,
+  },
   description: PROFILE.metaDescription,
   openGraph: {
     title: TITLE,
@@ -32,14 +35,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f6f2e9",
+  themeColor: "#07111f",
   colorScheme: "light",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${geist.variable} ${mono.variable}`}>
-      <body>{children}</body>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+      <body className="bg-bg font-sans text-ink">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-navy focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-bg"
+        >
+          Skip to content
+        </a>
+        <ScrollProgress />
+        <SiteHeader />
+        <main id="main">{children}</main>
+        <SiteFooter />
+      </body>
     </html>
   );
 }

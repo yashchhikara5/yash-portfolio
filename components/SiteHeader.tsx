@@ -1,71 +1,151 @@
 "use client";
 
-import { useState } from "react";
-import { Menu, X } from "lucide-react";
-import { Button } from "@/components/primitives";
-import { NAV } from "@/lib/content";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight } from "lucide-react";
+import { PAGES, PROFILE } from "@/lib/content";
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`) || pathname === href.replace(/\/$/, "");
+}
 
 export function SiteHeader() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  return (
-    <header className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6 sm:px-8">
-        <a
-          href="#top"
-          onClick={() => setOpen(false)}
-          className="font-display text-2xl leading-none tracking-[-0.01em] text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
-        >
-          Yash Chhikara<span className="text-accent">.</span>
-        </a>
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex">
-          {NAV.map((n) => (
-            <a
-              key={n.id}
-              href={`#${n.id}`}
-              className="text-sm font-medium text-muted transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-            >
-              {n.label}
-            </a>
-          ))}
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header className="sticky top-0 z-50 border-b border-bg/10 bg-navy/90 text-bg backdrop-blur-xl">
+      <div className="mx-auto flex min-h-[76px] max-w-[1480px] items-center justify-between gap-6 px-6 sm:px-8">
+        <Link
+          href="/"
+          className="flex min-w-max flex-col leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+        >
+          <span className="text-base font-extrabold tracking-[-0.035em] text-bg">
+            Yash Chhikara <span className="text-aqua">.</span>
+          </span>
+          <span className="mt-1.5 hidden font-mono text-[10px] uppercase tracking-[0.14em] text-bg/50 sm:block">
+            Backend engineer · .NET
+          </span>
+        </Link>
+
+        <nav aria-label="Primary" className="ml-auto hidden h-[76px] items-center gap-8 lg:flex xl:gap-10">
+          {PAGES.map((p) => {
+            const active = isActive(pathname, p.href);
+            return (
+              <Link
+                key={p.href}
+                href={p.href}
+                aria-current={active ? "page" : undefined}
+                className={`relative flex h-full items-center font-mono text-xs font-medium uppercase tracking-[0.1em] transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua ${
+                  active ? "text-white" : "text-bg/65 hover:text-white"
+                }`}
+              >
+                {p.label}
+                <span
+                  className={`absolute inset-x-0 bottom-0 h-0.5 origin-left bg-aqua transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    active ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </Link>
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-2">
-          <div className="hidden sm:block">
-            <Button href="#contact" size="sm">
-              Get in touch
-            </Button>
-          </div>
+        <div className="flex items-center gap-3">
+          <span className="hidden items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-bg/60 xl:flex">
+            <span className="size-1.5 rounded-full bg-aqua shadow-[0_0_0_4px_rgba(45,226,197,0.14)]" />
+            Building at S&amp;P Global
+          </span>
+          <a
+            href={PROFILE.cv}
+            download=""
+            className="hidden items-center gap-5 rounded-[10px] border border-bg/40 px-3.5 py-2.5 font-mono text-xs font-medium uppercase tracking-[0.08em] text-bg transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-bg hover:bg-bg hover:text-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua sm:inline-flex"
+          >
+            CV
+            <ArrowUpRight className="size-3.5" />
+          </a>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="inline-flex size-10 items-center justify-center rounded-lg border border-line text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg lg:hidden"
+            className="flex size-11 flex-col items-center justify-center gap-[5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua lg:hidden"
           >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
+            <span
+              className={`block h-px w-[21px] bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                open ? "translate-y-[3px] rotate-45" : ""
+              }`}
+            />
+            <span
+              className={`block h-px w-[21px] bg-white transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                open ? "-translate-y-[3px] -rotate-45" : ""
+              }`}
+            />
           </button>
         </div>
       </div>
 
       {open ? (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-bg lg:hidden">
-          <ul className="mx-auto max-w-6xl px-6 py-4 sm:px-8">
-            {NAV.map((n) => (
-              <li key={n.id} className="border-b border-line last:border-b-0">
-                <a
-                  href={`#${n.id}`}
-                  onClick={() => setOpen(false)}
-                  className="block py-3 text-base font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ink focus-visible:ring-offset-2 focus-visible:ring-offset-bg"
-                >
-                  {n.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div
+          id="mobile-nav"
+          className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg sm:px-8 lg:hidden"
+        >
+          <nav aria-label="Mobile">
+            <ul className="space-y-1">
+              {[{ href: "/", label: "Home" }, ...PAGES].map((p, i) => {
+                const active = p.href === "/" ? pathname === "/" : isActive(pathname, p.href);
+                return (
+                  <li
+                    key={p.href}
+                    style={{ transitionDelay: `${Math.min(i * 60, 360)}ms` }}
+                    className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
+                    }`}
+                  >
+                    <Link
+                      href={p.href}
+                      aria-current={active ? "page" : undefined}
+                      onClick={() => setOpen(false)}
+                      className={`flex items-center justify-between border-b border-bg/10 py-4 font-mono text-sm font-medium uppercase tracking-[0.1em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua ${
+                        active ? "text-aqua" : "text-bg/75 hover:text-white"
+                      }`}
+                    >
+                      {p.label}
+                      <span className="font-mono text-xs text-bg/35">0{i + 1}</span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <a
+              href={PROFILE.cv}
+              download=""
+              className="inline-flex items-center gap-4 rounded-[10px] border border-bg/40 px-4 py-3 font-mono text-xs font-medium uppercase tracking-[0.08em] text-bg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
+            >
+              Download CV
+              <ArrowUpRight className="size-3.5" />
+            </a>
+            <span className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.1em] text-bg/50">
+              <span className="size-1.5 rounded-full bg-aqua" />
+              Building at S&amp;P Global
+            </span>
+          </div>
+        </div>
       ) : null}
     </header>
   );

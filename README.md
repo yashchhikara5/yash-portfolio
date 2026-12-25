@@ -1,18 +1,24 @@
 # Yash Chhikara — Portfolio
 
-A one-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence (Cappitech).
+A multi-page portfolio for Yash Chhikara, .NET Software Development Engineer at S&P Global Market Intelligence (Cappitech).
 
-## Page structure
+## Pages
 
-1. **Hero** — name, role line, summary, skill chips, CV/GitHub/LinkedIn links, portrait, and a proof strip with four personal numbers.
-2. **Selected work** — the role, a platform context strip (attributed, platform-wide figures), an ownership map, three case studies (context, scope, diagnosis, design, ship, operate, result), a production ownership band, and the earlier internship.
-3. **Projects** — Strava Sync first, then Fraud Risk Scoring and Graph Fraud Detection. Each whole card links to its code.
-4. **How I work** — four habits: Measure, Design, Ship, Operate.
-5. **Background** — timeline, trimmed toolkit, education and certifications.
-6. **Off the clock** — a compact dark Strava band with four live numbers, a 12-week chart, and three small life cards.
-7. **Contact** — email, GitHub, LinkedIn, CV. No phone number.
+| Route | What it shows |
+| --- | --- |
+| `/` | Hero with a rotating systems map, four headline numbers, three selected case studies, career preview, how I work, tagline reveal, life cards, live Strava band, contact call to action. |
+| `/projects` | All three case studies, the production work at S&P Global, and the GitHub link. |
+| `/projects/strava-sync` | Case study: the .NET 10 Lambda service that keeps the Training numbers current. |
+| `/projects/fraud-risk-scoring` | Case study: LightGBM, Isolation Forest and SHAP, served from FastAPI. |
+| `/projects/graph-fraud-detection` | Case study: NetworkX entity graph, graph features and AUC 0.911 to 0.937. |
+| `/experience` | Role, seven work highlights, platform context, internship, toolkit, education and certifications. |
+| `/about` | Story, three places, languages, curiosity list and quote. |
+| `/contact` | Email with a copy button, LinkedIn, GitHub, résumé, time zone and privacy note. |
+| Any other path | Branded 404 page. |
 
-Look: emerald and ivory theme. Ivory `#F6F2E9` background, deep forest ink `#10241C` text, emerald `#0F6B4F` accents, amber `#D99A2B` highlights. Instrument Serif for headings and Geist for body text. Reveal motion uses CSS scroll-driven animation only: content stays visible without JavaScript or with reduced motion.
+Shared header (status pill, page links, CV, mobile full-height menu) and footer sit in `app/layout.tsx`.
+
+Look: dark navy heroes and footers (`#07111F`), paper `#F5F7FB` body, blue `#386FE8` primary actions, aqua `#2DE2C5` highlights. Manrope for text, IBM Plex Mono for uppercase labels and buttons. Motion uses CSS scroll-driven reveals, a per-word tagline reveal on scroll, and a draggable systems map that pauses under reduced motion.
 
 ## Run
 
@@ -29,15 +35,17 @@ Everything is in **`lib/content.ts`**:
 | Export | What it controls |
 | --- | --- |
 | `PROFILE` | Name, role, email, location, CV path, links, SEO text |
-| `NAV` | Header links (desktop and mobile menu) |
-| `HERO` / `PROOF` | Headline, summary, chips, buttons and the proof strip |
-| `PLATFORM` | Platform context strip under Selected work (platform-wide, attributed) |
-| `WORK` | Role, ownership map, three case studies, production band, earlier internship |
-| `PROJECTS` | Project cards, cover paths and code links |
+| `PAGES` | Header links |
+| `HOME` / `HOME_TAGLINE` | Hero copy, system map nodes, stats, tagline reveal |
+| `PROJECTS_INTRO` / `PROJECT_CASES` | Projects page intro, project cards and case study pages (slug, sections, metrics, links) |
+| `PRODUCTION_WORK` / `TOOLKIT` | Production work tiles and toolkit categories on the projects page |
+| `EXPERIENCE` | Experience page intro, résumé label and bullets |
+| `WORK` / `PLATFORM` | Current role, experience entry, internship, platform figures |
 | `BEYOND` / `STRAVA_FALLBACK` | Training band text, life cards, fallback numbers |
+| `ABOUT` | Story, places, languages, curiosity, quote |
 | `APPROACH` | Four habits |
-| `BACKGROUND` | Timeline, toolkit, education, certifications |
-| `CONTACT` | Contact blurb and channels |
+| `BACKGROUND` | Toolkit, education, certifications |
+| `CONTACT_PAGE` | Contact copy and privacy note |
 
 ## CV
 
@@ -50,11 +58,11 @@ Every image slot has code-drawn art as a fallback if a file is missing. Drop a f
 | File | Where it shows |
 | --- | --- |
 | `portrait.jpg` | Hero portrait (3:4) |
-| `gym.jpg` | Off the clock, Fitness card (4:3) |
-| `run.jpg` | Off the clock, Running card (4:3) |
-| `travel.jpg` | Off the clock, Travel card (4:3) |
-| `project-fraud.jpg` | Fraud Risk Scoring cover (4:3) |
-| `project-graph.jpg` | Graph Fraud Detection cover (4:3) |
+| `gym.jpg` | Home life card, Fitness (4:3) |
+| `run.jpg` | Home life card, Running (4:3) |
+| `travel.jpg` | Home life card and about card, Travel (4:3) |
+| `project-fraud.jpg` | Fraud Risk Scoring cover and case study (4:3) |
+| `project-graph.jpg` | Graph Fraud Detection cover and case study (4:3) |
 
 The Strava Sync card uses code art. Keep each photo under about 250 KB (compress to WebP or JPEG quality 80).
 
@@ -66,6 +74,6 @@ The deploy workflow never uploads or deletes `strava.json`, because the worker o
 
 ## Deploy
 
-The site is static (`output: "export"`), hosted on AWS S3 behind Cloudflare at `https://yashchhikara.com`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and syncs it to the S3 bucket.
+The site is static (`output: "export"`, `trailingSlash: true`) hosted on AWS S3 behind Cloudflare at `https://yashchhikara.com`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and syncs it to the S3 bucket.
 
 Repository secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`, and optionally `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` for the cache purge.

@@ -1,19 +1,20 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-bg: #f6f2e9;
-  --color-card: #fffdf7;
-  --color-ink: #10241c;
-  --color-muted: #3f5a4e;
-  --color-faint: #5c7266;
-  --color-line: rgb(16 36 28 / 0.14);
-  --color-line-strong: rgb(16 36 28 / 0.28);
-  --color-accent: #0f6b4f;
-  --color-gold: #d99a2b;
+  --color-bg: #f5f7fb;
+  --color-card: #ffffff;
+  --color-ink: #101827;
+  --color-muted: #44536b;
+  --color-faint: #617089;
+  --color-line: rgb(16 38 69 / 0.14);
+  --color-accent: #386fe8;
+  --color-navy: #07111f;
+  --color-navy-2: #0e1c2f;
+  --color-aqua: #2de2c5;
+  --color-blue: #4c7dff;
 
-  --font-sans: var(--nf-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--nf-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--nf-mono), ui-monospace, SFMono-Regular, monospace;
-  --font-display: var(--nf-serif), Georgia, "Times New Roman", serif;
 }
 
 html {
@@ -30,11 +31,39 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: clip;
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
 }
 
 ::selection {
-  background: var(--color-ink);
-  color: var(--color-bg);
+  background: var(--color-aqua);
+  color: var(--color-navy);
+}
+
+/* Grid and glow behind the dark heroes. */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 82% 24%, rgb(76 125 255 / 0.25), transparent 28%),
+    radial-gradient(circle at 72% 82%, rgb(45 226 197 / 0.12), transparent 26%),
+    linear-gradient(rgb(122 151 196 / 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(122 151 196 / 0.055) 1px, transparent 1px);
+  background-size: auto, auto, 64px 64px, 64px 64px;
+}
+
+.closing-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgb(76 125 255 / 0.28), transparent 62%);
 }
 
 /* Content is always visible. Browsers with scroll-driven animations fade
@@ -55,13 +84,29 @@ body {
     .reveal {
       animation: reveal-up linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 55%;
+      animation-range: entry 0% entry 45%;
     }
   }
+}
+
+/* Tagline reveal: each word goes from muted to full colour as it enters.
+   Words stay at full colour until JavaScript arms the effect. */
+.tagline-armed .tagline-word {
+  opacity: 0.28;
+  transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tagline-armed .tagline-word.is-on {
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .tagline-armed .tagline-word {
+    opacity: 1;
+    transition: none;
   }
 }

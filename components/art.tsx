@@ -1,15 +1,15 @@
 /**
  * Code-drawn art for the site. Each piece uses the site palette
- * (ivory #f6f2e9, ink #10241c, accent #0f6b4f, gold #d99a2b) and
+ * (paper #f5f7fb, navy #07111f, blue #386fe8, aqua #2de2c5) and
  * scales to fill its frame.
  */
 
 import type { ReactNode } from "react";
 
-const CREAM = "#f6f2e9";
-const INK = "#10241c";
-const ACCENT = "#0f6b4f";
-const GOLD = "#d99a2b";
+const CREAM = "#f5f7fb";
+const INK = "#07111f";
+const ACCENT = "#386fe8";
+const GOLD = "#2de2c5";
 
 function Frame({
   viewBox,
@@ -32,48 +32,6 @@ function Frame({
     >
       {children}
     </svg>
-  );
-}
-
-/* ------------------------------------------------------------------ */
-/* Hero portrait placeholder (swap with public/photos/portrait.jpg)    */
-/* ------------------------------------------------------------------ */
-
-export function PortraitArt({ className = "" }: { className?: string }) {
-  const dots = [];
-  for (let y = 0; y < 20; y++) {
-    for (let x = 0; x < 15; x++) {
-      dots.push(<circle key={`${x}-${y}`} cx={20 + x * 40} cy={20 + y * 40} r="2.4" />);
-    }
-  }
-  return (
-    <Frame viewBox="0 0 600 800" label="Editorial portrait illustration" className={className}>
-      <rect width="600" height="800" fill={INK} />
-      <g fill={CREAM} opacity="0.09">
-        {dots}
-      </g>
-      <circle cx="300" cy="340" r="252" fill={ACCENT} opacity="0.72" />
-      <circle cx="300" cy="340" r="252" fill="none" stroke={GOLD} strokeWidth="2" opacity="0.7" />
-      <circle cx="300" cy="340" r="292" fill="none" stroke={CREAM} strokeWidth="1" opacity="0.18" />
-      {/* shoulders and torso */}
-      <path d="M96 800 C104 640 196 566 300 566 C404 566 496 640 504 800 Z" fill={CREAM} />
-      <path d="M238 566 L300 690 L362 566 Z" fill={INK} opacity="0.9" />
-      {/* neck */}
-      <rect x="264" y="452" width="72" height="120" rx="28" fill="#e7dcc8" />
-      {/* head */}
-      <ellipse cx="300" cy="330" rx="108" ry="132" fill="#eee4cf" />
-      {/* hair */}
-      <path d="M196 302 C196 208 246 168 302 168 C366 168 408 214 406 306 C390 254 350 232 300 232 C250 232 212 256 196 302 Z" fill={INK} />
-      {/* rim light */}
-      <path d="M406 250 C424 300 418 372 384 420" fill="none" stroke={GOLD} strokeWidth="7" strokeLinecap="round" />
-      {/* simple features: calm, editorial */}
-      <circle cx="262" cy="322" r="7" fill={INK} />
-      <circle cx="338" cy="322" r="7" fill={INK} />
-      <path d="M256 288 Q264 280 274 284" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      <path d="M326 284 Q336 280 344 288" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      <path d="M276 390 Q300 406 324 390" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="round" />
-      <rect x="330" y="690" width="120" height="40" rx="20" fill={ACCENT} opacity="0.9" />
-    </Frame>
   );
 }
 
@@ -131,7 +89,6 @@ export function RunArt({ className = "" }: { className?: string }) {
         <rect x="392" y="452" width="16" height="52" rx="8" />
         <rect x="388" y="524" width="24" height="58" rx="10" />
       </g>
-      {/* runner */}
       <g fill={INK}>
         <circle cx="360" cy="404" r="12" />
         <path d="M344 420 L378 420 L386 466 L370 466 L364 442 L352 468 L336 464 Z" />
@@ -161,6 +118,88 @@ export function TravelArt({ className = "" }: { className?: string }) {
   );
 }
 
+export function CampusArt({ className = "" }: { className?: string }) {
+  return (
+    <Frame viewBox="0 0 800 600" label="Campus building illustration" className={className}>
+      <defs>
+        <linearGradient id="campus-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={INK} />
+          <stop offset="100%" stopColor="#162942" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#campus-sky)" />
+      <circle cx="632" cy="130" r="62" fill={GOLD} opacity="0.85" />
+      <rect x="150" y="250" width="500" height="240" fill="#162942" />
+      <path d="M120 250 L400 120 L680 250 Z" fill={INK} />
+      <path d="M120 250 L400 120 L680 250 Z" fill="none" stroke={CREAM} strokeOpacity="0.25" strokeWidth="3" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <rect
+          key={i}
+          x={200 + i * 90}
+          y="300"
+          width="46"
+          height="150"
+          rx="6"
+          fill={ACCENT}
+          opacity={i === 2 ? 0.85 : 0.35}
+        />
+      ))}
+      <rect x="150" y="470" width="500" height="14" fill={CREAM} opacity="0.18" />
+      <rect y="490" width="800" height="110" fill={INK} opacity="0.9" />
+    </Frame>
+  );
+}
+
+export function OfficeArt({ className = "" }: { className?: string }) {
+  const towers = [
+    { x: 180, y: 170, w: 150, h: 360 },
+    { x: 360, y: 90, w: 180, h: 440 },
+    { x: 570, y: 230, w: 130, h: 300 },
+  ];
+  return (
+    <Frame viewBox="0 0 800 600" label="Office towers illustration" className={className}>
+      <defs>
+        <linearGradient id="office-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor={INK} />
+          <stop offset="100%" stopColor="#123a6b" />
+        </linearGradient>
+      </defs>
+      <rect width="800" height="600" fill="url(#office-sky)" />
+      {towers.map((t) => (
+        <g key={t.x}>
+          <rect x={t.x} y={t.y} width={t.w} height={t.h} rx="10" fill="#162942" />
+          {Array.from({ length: Math.floor((t.h - 40) / 36) }, (_, r) =>
+            Array.from({ length: Math.floor((t.w - 30) / 34) }, (_, c) => {
+              const hot = (r + c + t.x) % 5 === 0;
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={t.x + 18 + c * 34}
+                  y={t.y + 20 + r * 36}
+                  width="18"
+                  height="20"
+                  rx="3"
+                  fill={hot ? ACCENT : CREAM}
+                  opacity={hot ? 0.85 : 0.14}
+                />
+              );
+            }),
+          )}
+        </g>
+      ))}
+      <rect y="520" width="800" height="80" fill={INK} />
+    </Frame>
+  );
+}
+
+export const lifeArt = {
+  gym: GymArt,
+  run: RunArt,
+  travel: TravelArt,
+  campus: CampusArt,
+  office: OfficeArt,
+} as const;
+
 /* ------------------------------------------------------------------ */
 /* Project covers                                                      */
 /* ------------------------------------------------------------------ */
@@ -180,7 +219,7 @@ function FraudCover({ className = "" }: { className?: string }) {
           width="34"
           height="34"
           rx="6"
-          fill={isHot ? (i % 3 === 0 ? GOLD : ACCENT) : "#173328"}
+          fill={isHot ? (i % 3 === 0 ? GOLD : ACCENT) : "#162942"}
         />,
       );
     }
@@ -253,7 +292,7 @@ function StravaCover({ className = "" }: { className?: string }) {
             width="126"
             height="92"
             rx="18"
-            fill={i === 2 ? ACCENT : "#173328"}
+            fill={i === 2 ? ACCENT : "#162942"}
             stroke={i === 3 ? GOLD : CREAM}
             strokeOpacity={i === 3 ? 1 : 0.22}
             strokeWidth="2"
@@ -310,81 +349,8 @@ function StravaCover({ className = "" }: { className?: string }) {
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Work story diagrams                                                 */
-/* ------------------------------------------------------------------ */
-
-export function SpeedDiagram() {
-  return (
-    <div className="flex h-full flex-col justify-center gap-6 px-6 py-8 sm:px-10">
-      <div>
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">Before</span>
-          <span className="font-display text-3xl leading-none text-ink sm:text-4xl">7h 21m</span>
-        </div>
-        <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-ink/10">
-          <div className="h-full w-full rounded-full bg-ink/35" />
-        </div>
-      </div>
-      <div>
-        <div className="flex items-baseline justify-between gap-4">
-          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent">After</span>
-          <span className="font-display text-3xl leading-none text-accent sm:text-4xl">2h 11m</span>
-        </div>
-        <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-ink/10">
-          <div className="h-full w-[30%] rounded-full bg-accent" />
-        </div>
-      </div>
-      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-        1.4 GB test archive · production archives reach ~8 GB zipped
-      </p>
-    </div>
-  );
-}
-
-export function LockDiagram() {
-  const steps = [
-    { k: "01", t: "Acquire", d: "Insert one row, keyed by the S3 file key" },
-    { k: "02", t: "Heartbeat", d: "Renew the lease while the batch runs" },
-    { k: "03", t: "Takeover", d: "Only a stale lease can change owner" },
-  ];
-  return (
-    <ol className="flex h-full flex-col justify-center gap-3 px-6 py-8 sm:px-10">
-      {steps.map((s) => (
-        <li key={s.k} className="flex gap-4">
-          <span className="mt-1 font-mono text-[11px] tracking-[0.18em] text-accent">{s.k}</span>
-          <div>
-            <p className="font-display text-xl leading-tight text-ink">{s.t}</p>
-            <p className="text-xs leading-relaxed text-muted">{s.d}</p>
-          </div>
-        </li>
-      ))}
-    </ol>
-  );
-}
-
-export function PipelineDiagram() {
-  const steps = ["S3 upload", "SQS event", "Lambda worker", "Report ready"];
-  return (
-    <div className="flex h-full flex-col justify-center px-6 py-8 sm:px-10">
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-        {steps.map((s, i) => (
-          <div key={s} className="rounded-xl border border-line bg-bg/50 px-3 py-3">
-            <p className="font-mono text-[10px] tracking-[0.16em] text-accent">0{i + 1}</p>
-            <p className="mt-1 text-sm font-medium leading-tight text-ink">{s}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-faint">
-        Failed delivery → DLQ → replay
-      </p>
-    </div>
-  );
-}
-
 export function coverArt(kind: "strava" | "fraud" | "graph") {
   if (kind === "fraud") return <FraudCover />;
   if (kind === "graph") return <GraphCover />;
   return <StravaCover />;
 }
-
