@@ -102,10 +102,23 @@ export default function Home() {
 
         <div className="relative border-t border-bg/10">
           <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-10 gap-y-4 px-6 py-7 sm:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bg/40">Working with</span>
-            {["S&P Global", "Cappitech", "AWS", ".NET", "PostgreSQL", "Docker", "Kubernetes", "GitHub Actions"].map((logo) => (
-              <span key={logo} className="text-lg font-bold tracking-[-0.02em] text-bg/55 transition-colors hover:text-bg">
-                {logo}
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bg/50">Working with</span>
+            <span className="flex items-center gap-2.5 text-xl font-black tracking-[-0.02em] text-bg">
+              <span aria-hidden className="flex size-9 items-center justify-center rounded-lg bg-[#c8102e] text-sm font-black text-white">S&amp;P</span>
+              S&amp;P Global
+            </span>
+            {[
+              ["amazonwebservices", "AWS"],
+              ["dotnet", ".NET"],
+              ["postgresql", "PostgreSQL"],
+              ["docker", "Docker"],
+              ["kubernetes", "Kubernetes"],
+              ["githubactions", "GitHub Actions"],
+            ].map(([slug, name]) => (
+              <span key={slug} className="flex items-center gap-2.5 text-lg font-bold tracking-[-0.02em] text-bg/85">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={`https://cdn.simpleicons.org/${slug}/white`} alt="" width={26} height={26} loading="lazy" />
+                {name}
               </span>
             ))}
           </div>

@@ -257,7 +257,7 @@ export const PROJECT_CASES: ProjectCase[] = [
     n: "03",
     slug: "fraud-risk-scoring",
     title: "Fraud Risk Scoring",
-    category: "Machine learning · IEEE-CIS",
+    category: "Machine learning · IEEE-CIS · Breadth project",
     status: "Built after hours",
     period: "Project",
     summary:
@@ -423,7 +423,7 @@ export const CONTACT_PAGE = {
   channelsLabel: "You can also find me on",
   reachLabel: "Reach",
   bestLabel: "Email is the best way to reach me.",
-  location: `${PROFILE.location} · India Standard Time`,
+  location: "India · Open to relocation · India Standard Time",
   privacyLabel: "Privacy",
   privacy:
     "No contact forms, no cookies and no ad trackers. This site uses Cloudflare Web Analytics, which counts visits without cookies.",
@@ -580,27 +580,11 @@ export const TOOLKIT = [
 
 export const BACKGROUND = {
   skillGroups: [
-    { title: "Languages", items: ["C#", "SQL", "Python", "TypeScript"] },
-    {
-      title: "Backend and APIs",
-      items: [".NET 8", ".NET 10", "ASP.NET Core", "REST APIs", "async / await", "concurrency", "MediatR", "Dapper", "Polly"],
-    },
-    {
-      title: "Distributed systems",
-      items: ["event-driven architecture", "batch processing", "idempotency", "distributed locking", "retries", "dead-letter queues (DLQ)", "outbox pattern"],
-    },
-    {
-      title: "Data",
-      items: ["MySQL", "PostgreSQL", "query optimisation", "partition pruning", "streaming and buffered I/O"],
-    },
-    {
-      title: "Cloud and DevOps",
-      items: ["AWS S3", "SQS FIFO", "Lambda", "EventBridge", "Secrets Manager", "CloudWatch", "Docker", "Kubernetes", "Helm", "GitHub Actions", "CI/CD"],
-    },
-    {
-      title: "Quality and observability",
-      items: ["NUnit", "MSTest", "Moq", "SonarQube", "Mend", "Fortify", "NLog", ".NET metrics", "health probes", "runbooks"],
-    },
+    { title: "Backend", items: ["C#", ".NET 8 / 10", "ASP.NET Core", "REST APIs", "MediatR", "Dapper"] },
+    { title: "Distributed systems", items: ["event-driven architecture", "idempotency", "distributed locking", "outbox", "DLQ + replay", "batch processing"] },
+    { title: "Data", items: ["MySQL", "PostgreSQL", "query optimisation", "streaming and buffered I/O"] },
+    { title: "Cloud and delivery", items: ["AWS S3 · SQS · Lambda · EventBridge", "Docker", "Kubernetes · Helm", "GitHub Actions", "Terraform"] },
+    { title: "Quality", items: ["NUnit · Moq", "SonarQube", "CloudWatch alerts", "runbooks"] },
   ],
   education: {
     degree: "B.Tech, Computer Science and Engineering",
@@ -620,6 +604,18 @@ export const BACKGROUND = {
       issuer: "Oracle",
       year: "2025",
       href: "https://catalog-education.oracle.com/pls/certview/sharebadge?id=33ECABB0FC2B02AFE2B5FB1E3F6F14764148CB5E564250346550F7D086FE579E",
+    },
+    {
+      title: "McKinsey Forward Program",
+      issuer: "McKinsey & Company",
+      year: "2026",
+      href: "https://www.linkedin.com/in/yashchhikara",
+    },
+    {
+      title: "14 Google Cloud Skill Badges",
+      issuer: "Google Cloud",
+      year: "2026",
+      href: "https://www.linkedin.com/in/yashchhikara",
     },
   ],
 } as const;

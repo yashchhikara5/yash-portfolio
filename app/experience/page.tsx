@@ -28,7 +28,7 @@ export default function ExperiencePage() {
         eyebrow="— Experience"
         title={EXPERIENCE.title}
         intro={EXPERIENCE.intro}
-        meta="2.5+ years · 154 production issues in 2026 · 34 pull requests"
+        meta="2.5+ years · 188 pull requests merged in 2026 · 154 production issues resolved"
         action={
           <Button href={PROFILE.cv} icon={<Download className="size-4" />}>
             {EXPERIENCE.resumeLabel}
@@ -56,10 +56,18 @@ export default function ExperiencePage() {
               </div>
 
               <article className="rounded-[20px] border border-line bg-bg p-6 sm:p-10">
-                <p className="font-mono text-xs uppercase tracking-[0.1em] text-accent">
-                  {WORK.company} · {WORK.location}
+                <p className="flex items-center gap-3">
+                  <span aria-hidden className="flex size-11 items-center justify-center rounded-xl bg-[#c8102e] text-lg font-black tracking-tight text-white">
+                    S&amp;P
+                  </span>
+                  <span className="text-3xl font-black tracking-[-0.04em] text-ink sm:text-4xl">
+                    S&amp;P Global
+                  </span>
                 </p>
-                <h2 className="mt-3 text-3xl font-bold leading-[0.98] tracking-[-0.05em] text-ink sm:text-4xl">
+                <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-accent">
+                  Market Intelligence · Cappitech
+                </p>
+                <h2 className="mt-3 text-2xl font-bold leading-[0.98] tracking-[-0.04em] text-ink sm:text-3xl">
                   {WORK.role}
                 </h2>
                 <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{WORK.summary}</p>
