@@ -347,6 +347,7 @@ export const ABOUT = {
       title: "Roots and education",
       text: "Delhi is home. B.Tech in Computer Science and Engineering at GGSIPU, graduated in 2024 with CGPA 9.2/10, then six months as a full stack intern before joining S&P Global.",
       photo: "/photos/delhi.jpg",
+      alt: "Yash in Delhi at golden hour",
       art: "campus" as const,
     },
     {
@@ -356,6 +357,7 @@ export const ABOUT = {
       title: "Production systems",
       text: "S&P Global Market Intelligence, Cappitech team. Reconciliation and Task Coordinator services that file regulatory reports for capital-markets clients.",
       photo: "/photos/gurugram-office.jpg",
+      alt: "Office towers in Gurugram",
       art: "office" as const,
     },
     {
@@ -365,6 +367,7 @@ export const ABOUT = {
       title: "Fitness, running, travel",
       text: "The gym is my reset. Road and trail runs near Gurugram clear my head. A new map and a new view change how a problem looks.",
       photo: "/photos/shangarh.jpg",
+      alt: "A meadow in Shangarh with a dog",
       art: "travel" as const,
     },
   ],
