@@ -24,7 +24,7 @@ export default function AboutPage() {
       >
         <figure className="relative mx-auto hidden w-full max-w-[420px] overflow-hidden rounded-[26px] border border-bg/10 bg-navy shadow-[0_34px_80px_rgba(0,0,0,0.45)] lg:block">
           <div className="aspect-[4/4.8] w-full">
-            <Photo src="/photos/portrait.jpg" alt={`Portrait of ${PROFILE.fullName}`} priority />
+            <Photo src="/photos/delhi.jpg" alt={`${PROFILE.fullName} in Delhi at golden hour`} priority />
           </div>
           <figcaption className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg bg-navy/70 px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-bg/85 backdrop-blur">
             <span>{PROFILE.fullName}</span>
@@ -70,6 +70,30 @@ export default function AboutPage() {
                 </FadeIn>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-card">
+        <div className="mx-auto max-w-[1480px] px-6 py-20 sm:px-8 sm:py-28">
+          <SectionIntro
+            label={ABOUT.galleryLabel}
+            title={ABOUT.galleryTitle}
+            intro={ABOUT.galleryIntro}
+          />
+          <div className="mt-12 grid grid-cols-2 gap-5 lg:grid-cols-4">
+            {ABOUT.gallery.map((g) => (
+              <FadeIn key={g.photo} className="h-full">
+                <figure className="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white">
+                  <div className="relative aspect-[4/5] overflow-hidden bg-navy">
+                    <Photo src={g.photo} alt={g.alt} />
+                  </div>
+                  <figcaption className="px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                    {g.caption}
+                  </figcaption>
+                </figure>
+              </FadeIn>
+            ))}
           </div>
         </div>
       </section>
