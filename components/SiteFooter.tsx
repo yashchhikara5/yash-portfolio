@@ -33,7 +33,7 @@ export function SiteFooter() {
         </div>
 
         <div className="grid gap-3 py-6 font-mono text-[10px] uppercase leading-relaxed tracking-[0.1em] text-bg/40 md:grid-cols-3">
-          <p>© {new Date().getFullYear()} {PROFILE.fullName} · {PROFILE.location}</p>
+          <p>© {new Date().getFullYear()} {PROFILE.fullName}</p>
           <p className="md:text-center">Next.js · static export · AWS S3 · Cloudflare</p>
           <p className="flex flex-wrap gap-x-5 gap-y-1 md:justify-end">
             {SOCIALS.map((s) => (
