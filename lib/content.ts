@@ -451,6 +451,7 @@ export const BEYOND = {
       title: "The gym is my reset.",
       text: "Weight training, most weeks.",
       photo: "/photos/gym.jpg",
+      alt: "Yash training in the gym",
     },
     {
       id: "run",
@@ -458,6 +459,7 @@ export const BEYOND = {
       title: "A run clears my head.",
       text: "Half marathon in 1h 52m, and counting.",
       photo: "/photos/run-half-marathon.jpg",
+      alt: "Yash with his half marathon medal",
     },
     {
       id: "travel",
@@ -465,6 +467,7 @@ export const BEYOND = {
       title: "New map, new view.",
       text: "Mountains whenever I can: Shangarh, Deoria Tal, Rishikesh.",
       photo: "/photos/shangarh.jpg",
+      alt: "A meadow in Shangarh with a dog",
     },
   ],
 } as const;
