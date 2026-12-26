@@ -5,7 +5,7 @@ import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { Photo } from "@/components/Photo";
 import { RevealTagline } from "@/components/RevealTagline";
 import { Strava } from "@/components/Strava";
-import { SystemsGraph } from "@/components/SystemsGraph";
+import { ProductionShape } from "@/components/ProductionShape";
 import {
   ArrowLink,
   Button,
@@ -40,7 +40,9 @@ export default function Home() {
         <div className="relative mx-auto grid max-w-[1480px] items-center gap-12 px-6 pb-16 pt-16 sm:px-8 sm:pb-20 sm:pt-24 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
           <div>
             <FadeIn>
-              <Eyebrow dark>{HOME.eyebrow}</Eyebrow>
+              <p className="text-[clamp(2.4rem,4.5vw,4.2rem)] font-bold leading-none tracking-[-0.05em] text-bg">
+                {PROFILE.fullName}
+              </p>
             </FadeIn>
             <FadeIn>
               <p className="mt-7 flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.1em] text-bg/60">
@@ -49,7 +51,7 @@ export default function Home() {
               </p>
             </FadeIn>
             <FadeIn>
-              <h1 className="mt-8 max-w-[900px] text-[clamp(2.7rem,5.6vw,5.6rem)] font-bold leading-[0.94] tracking-[-0.055em]">
+              <h1 className="mt-8 max-w-[900px] text-[clamp(2.3rem,4.6vw,4.4rem)] font-bold leading-[0.94] tracking-[-0.055em]">
                 {HOME.titleLead}{" "}
                 <span className="block bg-[linear-gradient(110deg,#ffffff_8%,#86a5ff_54%,#2de2c5_105%)] bg-clip-text text-transparent">
                   {HOME.titleAccent}
@@ -79,7 +81,7 @@ export default function Home() {
           </div>
 
           <FadeIn>
-            <SystemsGraph />
+            <ProductionShape />
           </FadeIn>
         </div>
 
@@ -96,6 +98,17 @@ export default function Home() {
               </FadeIn>
             ))}
           </dl>
+        </div>
+
+        <div className="relative border-t border-bg/10">
+          <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-10 gap-y-4 px-6 py-7 sm:px-8">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bg/40">Working with</span>
+            {["S&P Global", "Cappitech", "AWS", ".NET", "PostgreSQL", "Docker", "Kubernetes", "GitHub Actions"].map((logo) => (
+              <span key={logo} className="text-lg font-bold tracking-[-0.02em] text-bg/55 transition-colors hover:text-bg">
+                {logo}
+              </span>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -139,7 +152,7 @@ export default function Home() {
                   {WORK.role}
                 </p>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                  {WORK.company} · {WORK.location}
+                  {WORK.company}
                 </p>
               </div>
               <ArrowLink href="/experience">Experience</ArrowLink>
@@ -192,7 +205,7 @@ export default function Home() {
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgba(7,17,31,0.75))] px-5 pb-5 pt-12 font-mono text-xs uppercase tracking-[0.08em] text-bg">
                   <span>{PROFILE.fullName}</span>
-                  <span className="text-aqua">{PROFILE.location}</span>
+                  <span className="text-aqua">Backend · .NET</span>
                 </figcaption>
               </figure>
             </FadeIn>
@@ -221,7 +234,6 @@ export default function Home() {
                       </Photo>
                       <span className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg bg-navy/70 px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-bg/85 backdrop-blur">
                         <span>{b.label}</span>
-                        <span className="text-aqua">{PROFILE.location.split(",")[0]}</span>
                       </span>
                     </div>
                     <div className="flex flex-1 flex-col p-6">

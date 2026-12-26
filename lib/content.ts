@@ -217,6 +217,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       "The Training band on this site updates itself when I log a run, ride or gym session. Strava calls a webhook, the service stores the activity and rewrites /strava.json in the site bucket. The page reads that file on load.",
     stack: [".NET 10", "AWS Lambda", "SQS + DLQ", "DynamoDB", "S3", "Terraform"],
     code: "https://github.com/yashchhikara5/strava-sync",
+    cover: "/photos/project-strava.jpg",
     art: "strava",
     sections: [
       {
@@ -452,7 +453,7 @@ export const BEYOND = {
       id: "run",
       label: "Running",
       title: "A run clears my head.",
-      text: "Half marathon in 1h 52m. Road and trail runs near Gurugram.",
+      text: "Half marathon in 1h 52m, and counting.",
       photo: "/photos/run-half-marathon.jpg",
     },
     {
