@@ -28,7 +28,7 @@ export const PLATFORM = {
     { value: ">10%", label: "of EU trading volume" },
     { value: "10+", label: "regulatory regimes" },
   ],
-  text: "Cappitech is S&P Global's regulatory-reporting SaaS. I work on its reconciliation and task-coordination services, where a wrong or duplicate report is a regulatory problem, not just a bug.",
+  text: "Cappitech is S&P Global's regulatory-reporting SaaS. I work on its reconciliation and task-coordination services — ~750 files on a typical weekday, peaks above 3,000, across five trade-repository vendors — where a wrong or duplicate report is a regulatory problem, not just a bug.",
   source: "Platform figures: public Cappitech and S&P Global product materials.",
 } as const;
 
@@ -75,8 +75,8 @@ export const HOME = {
   stats: [
     { value: "2.5+", label: "Years building .NET backend systems" },
     { value: "~70%", label: "Faster on a 1.4 GB reconciliation archive" },
-    { value: "~8 GB", label: "Production archives processed, zipped" },
-    { value: "154", label: "Production issues resolved in 2026" },
+    { value: "~750", label: "Files processed per weekday on the Recon platform" },
+    { value: "188", label: "Pull requests merged in 2026" },
   ],
   graph: {
     code: "YA / 01",
@@ -314,10 +314,10 @@ export const EXPERIENCE = {
   bullets: [
     "Performance at production scale: Contributor inside the existing service. Production consolidated archives reach ~8 GB zipped. Measured the write path at 320 to 336 seconds per 25,000-item batch against a ~2 second database phase, then cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Also fixed zip handling above 2 GB.",
     "Effectively once processing: Contributor inside the existing worker. Designed and built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat with conditional takeover, instance-scoped release and a cap of 2 large files in flight over SQS at-least-once delivery.",
-    "Ownership end to end: Primary author of the Notification Service, with data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. It passed QA and UAT end-to-end tests and removed manual report fetching from S3 for QA and operations.",
-    "Production reliability: Resolved 154 production issues in 2026, including 82 high priority and 14 TechOps escalations. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
-    "CI/CD and releases: Maintain GitHub Actions pipelines with SonarQube, Mend and Fortify gates, and raised 34 pull requests across Helm deployment repos supporting releases every 2 to 3 weeks.",
-    "Platform work: Contribute across the Task Coordinator's Scheduler, Delivery and API services, including configurable parallel message processing, and work with Product on Price, Valuation and Event Date logic.",
+    "Ownership end to end: Designed and led the Notification Service — design reviewed and approved, then built event-driven: S3 object events filtered by EventBridge rules into an ingestion SQS queue, an intake worker that persists every event to the database first, and a dispatch worker delivering to SQS or Apache ActiveMQ. DLQ with configurable retries, database-backed dedupe and manual replay, Helm chart, runbook and full Confluence docs. Passed QA/UAT end to end; production launch is gated on the downstream platform it notifies.",
+    "Production reliability: Resolved ~110 production issues in 2026, including 65 high/highest priority and 20 TechOps escalations, typically within a week of assignment — field and mapping fixes, late-file bugs, reconciliation discrepancies. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and authored the reconciliation troubleshooting guide covering the whole platform.",
+    "Delivery at pace: Main contributor to both the Task Coordinator and Reconciliation repos in 2026 — 188 pull requests merged (including 34 across Helm deployment repos), 62 reviewed, and 15 bi-weekly releases driven (2.55–2.69). Sonar coverage: 87% Task Coordinator, 82% Reconciliation.",
+    "Platform work: Led a cross-account, cross-region S3 file integration (SFTP pickup through delivery across AWS accounts and regions) and the Task Coordinator CI migration. Work across Scheduler, Delivery and API services with TechOps, Infra, DevOps and Product; mentored an intern for three months; three kudos in 2026.",
     "Modernisation: Upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
   ],
 } as const;
@@ -541,8 +541,8 @@ export const PRODUCTION_WORK = [
   {
     n: "03",
     title: "Notification Service",
-    text: "Owned end to end as primary author: data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. Passed QA and UAT end-to-end tests.",
-    tags: ["SQS", "MySQL", "Helm", "Outbox"],
+    text: "Designed and led end to end: S3 events filtered by EventBridge into SQS, intake worker persists every event first, dispatch worker delivers to SQS or Apache ActiveMQ. DLQ, configurable retries, database-backed dedupe and manual replay. Passed QA/UAT; launch gated on the downstream platform.",
+    tags: ["EventBridge", "SQS", "ActiveMQ", "DLQ"],
   },
 ] as const;
 
