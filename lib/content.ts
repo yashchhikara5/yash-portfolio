@@ -7,7 +7,7 @@ export const PROFILE = {
   fullName: "Yash Chhikara",
   email: "work@yashchhikara.com",
   /** CV file in public/. Built by resume/build_resume.py. */
-  cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf?v=7",
+  cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf?v=8",
   location: "Gurugram, India",
   metaDescription:
     "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He owns the Notification Service and production reliability for reconciliation services handling ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%). Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
@@ -78,24 +78,6 @@ export const HOME = {
     { value: "~750", label: "Files processed per weekday on the Recon platform" },
     { value: "188", label: "Pull requests merged in 2026" },
   ],
-  graph: {
-    code: "YA / 01",
-    title: "Everything connects.",
-    nodes: [
-      { label: ".NET 8 · 10", detail: "Daily driver. Reconciliation and task services, upgraded from .NET 8 to .NET 10." },
-      { label: "C#", detail: "Async services, bounded batching, buffered IO and careful concurrency." },
-      { label: "ASP.NET Core", detail: "REST APIs with retries, health probes and honest status wording." },
-      { label: "AWS S3", detail: "Archives up to about 8 GB zipped, including zip handling above 2 GB." },
-      { label: "SQS · DLQ", detail: "At least once delivery with a DLQ, replay and effectively once processing." },
-      { label: "Lambda", detail: "Webhook and worker functions on .NET 10, provisioned with Terraform." },
-      { label: "MySQL · Dapper", detail: "Distributed locks with leases, heartbeats and conditional takeover." },
-      { label: "Docker · Kubernetes", detail: "Helm charts, runbooks and releases every 2 to 3 weeks." },
-      { label: "Terraform", detail: "Infrastructure as code for the Strava Sync stack." },
-      { label: "Observability", detail: "Phase timing logs, CloudWatch SQS age and DLQ alerts, and runbooks." },
-      { label: "GitHub Actions", detail: "Pipelines with SonarQube, Mend and Fortify quality and security gates." },
-      { label: "Distributed systems", detail: "Idempotency, outbox, leases and backpressure in production." },
-    ],
-  },
 } as const;
 
 export const HOME_TAGLINE =
@@ -347,6 +329,7 @@ export const ABOUT = {
       title: "Roots and education",
       text: "Delhi is home. B.Tech in Computer Science and Engineering at GGSIPU, graduated in 2024 with CGPA 9.2/10, then six months as a full stack intern before joining S&P Global.",
       photo: "/photos/delhi.jpg",
+      alt: "Yash Chhikara at India Gate, Delhi, at golden hour",
       art: "campus" as const,
     },
     {
@@ -356,6 +339,7 @@ export const ABOUT = {
       title: "Production systems",
       text: "S&P Global Market Intelligence, Cappitech team. Reconciliation and Task Coordinator services that file regulatory reports for capital-markets clients.",
       photo: "/photos/gurugram-office.jpg",
+      alt: "Glass office towers in Gurugram, near the S&P Global office",
       art: "office" as const,
     },
     {
@@ -365,15 +349,16 @@ export const ABOUT = {
       title: "Fitness, running, travel",
       text: "The gym is my reset. Road and trail runs near Gurugram clear my head. A new map and a new view change how a problem looks.",
       photo: "/photos/shangarh.jpg",
+      alt: "Yash Chhikara sitting with a dog in a meadow in Shangarh, Himachal Pradesh",
       art: "travel" as const,
     },
   ],
   galleryLabel: "02 / Off the clock",
   galleryTitle: "Proof of life outside the terminal.",
   galleryIntro:
-    "A half marathon in 1h 52m, 50 km rides, a Royal Enfield at sunset and the mountains whenever I can get to them. The training numbers on the home page update themselves; these are the moments behind them.",
+    "A half marathon race in 1h 52m, 50 km rides, a Royal Enfield at sunset and the mountains whenever I can get to them. The training numbers on the home page update themselves; these are the moments behind them.",
   gallery: [
-    { photo: "/photos/run-half-marathon.jpg", caption: "Half marathon · 22.31 km · 1h 52m", alt: "Yash lying on the road with his half marathon medal, Strava stats showing 22.31 km in 1h 52m" },
+    { photo: "/photos/run-half-marathon.jpg", caption: "Half marathon race · 22.31 km · 1h 52m", alt: "Yash lying on the road with his half marathon medal, Strava stats showing 22.31 km in 1h 52m" },
     { photo: "/photos/cycle-50k.jpg", caption: "50.38 km ride · Delhi", alt: "Yash's bicycle on a wet Delhi road as a plane takes off overhead" },
     { photo: "/photos/bullet-sunset.jpg", caption: "Royal Enfield · golden hour", alt: "A Royal Enfield Classic 350 parked by the road at sunset" },
     { photo: "/photos/deoria-tal.jpg", caption: "Deoria Tal, Uttarakhand", alt: "Yash in front of Himalayan ridges at Deoria Tal" },
@@ -448,13 +433,15 @@ export const BEYOND = {
       title: "The gym is my reset.",
       text: "Weight training, most weeks.",
       photo: "/photos/gym.jpg",
+      alt: "Yash Chhikara taking a mirror photo in the gym",
     },
     {
       id: "run",
       label: "Running",
       title: "A run clears my head.",
-      text: "Half marathon in 1h 52m, and counting.",
+      text: "Half marathon race in 1h 52m, and counting.",
       photo: "/photos/run-half-marathon.jpg",
+      alt: "Yash Chhikara lying on the road with his half marathon medal and 22.31 km Strava stats",
     },
     {
       id: "travel",
@@ -462,6 +449,7 @@ export const BEYOND = {
       title: "New map, new view.",
       text: "Mountains whenever I can: Shangarh, Deoria Tal, Rishikesh.",
       photo: "/photos/shangarh.jpg",
+      alt: "Yash Chhikara sitting with a dog in a meadow in Shangarh, Himachal Pradesh",
     },
   ],
 } as const;

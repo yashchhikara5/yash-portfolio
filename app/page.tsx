@@ -108,7 +108,7 @@ export default function Home() {
               S&amp;P Global
             </span>
             {[
-              ["amazonwebservices", "AWS"],
+              ["aws", "AWS"],
               ["dotnet", ".NET"],
               ["postgresql", "PostgreSQL"],
               ["docker", "Docker"],
@@ -117,7 +117,7 @@ export default function Home() {
             ].map(([slug, name]) => (
               <span key={slug} className="flex items-center gap-2.5 text-lg font-bold tracking-[-0.02em] text-bg/85">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`https://cdn.simpleicons.org/${slug}/white`} alt="" width={26} height={26} loading="lazy" />
+                <img src={`/logos/${slug}.svg`} alt="" width={26} height={26} loading="lazy" />
                 {name}
               </span>
             ))}
@@ -242,7 +242,7 @@ export default function Home() {
                 <FadeIn key={b.id} className="h-full">
                   <article className="flex h-full flex-col overflow-hidden rounded-[20px] border border-line bg-white">
                     <div className="relative aspect-[4/3] overflow-hidden bg-navy">
-                      <Photo src={b.photo} alt={b.title}>
+                      <Photo src={b.photo} alt={b.alt}>
                         <Art />
                       </Photo>
                       <span className="absolute inset-x-4 bottom-4 flex items-center justify-between rounded-lg bg-navy/70 px-3 py-2 font-mono text-xs uppercase tracking-[0.08em] text-bg/85 backdrop-blur">

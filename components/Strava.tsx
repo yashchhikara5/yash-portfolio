@@ -74,7 +74,7 @@ export function Strava() {
     },
     {
       value: half ?? "—",
-      label: "half marathon best effort",
+      label: "half marathon best effort in a training run",
     },
   ];
 
