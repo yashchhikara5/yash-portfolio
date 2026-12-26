@@ -7,7 +7,7 @@ export const PROFILE = {
   fullName: "Yash Chhikara",
   email: "work@yashchhikara.com",
   /** CV file in public/. Built by resume/build_resume.py. */
-  cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf",
+  cv: "/Yash-Chhikara-Backend-DotNet-CV.pdf?v=6",
   location: "Gurugram, India",
   metaDescription:
     "Yash Chhikara is a .NET backend engineer at S&P Global Market Intelligence (Cappitech). He owns the Notification Service and production reliability for reconciliation services handling ~8 GB production archives, and cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%). Skills: C#, .NET 8/10, ASP.NET Core, AWS (S3, SQS, Lambda), MySQL, Docker, Kubernetes, Helm, GitHub Actions, distributed systems, idempotency.",
