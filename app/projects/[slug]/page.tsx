@@ -145,6 +145,32 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
+      {project.screenshots ? (
+        <section className="border-b border-line bg-bg">
+          <div className="mx-auto max-w-[1480px] px-6 py-16 sm:px-8 sm:py-20">
+            <div className="grid gap-10 lg:grid-cols-[150px_1fr] lg:gap-12">
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-faint lg:pt-2">— Screenshots</h2>
+              <div className="space-y-10">
+                {project.screenshots.map((shot) => (
+                  <FadeIn key={shot.src}>
+                    <figure className="overflow-hidden rounded-3xl border border-line bg-card shadow-[0_30px_80px_rgba(7,17,31,0.14)]">
+                      <div className="aspect-[16/10] w-full">
+                        <Photo src={shot.src} alt={shot.alt}>
+                          {coverArt(project.art)}
+                        </Photo>
+                      </div>
+                      <figcaption className="border-t border-line px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-muted">
+                        {shot.caption}
+                      </figcaption>
+                    </figure>
+                  </FadeIn>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : null}
+
       <section className="border-b border-line bg-bg">
         <div className="mx-auto max-w-[1480px] px-6 py-16 sm:px-8 sm:py-20">
           <div className="space-y-14">

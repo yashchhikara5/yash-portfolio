@@ -123,12 +123,13 @@ export interface ProjectCase extends Project {
   period: string;
   overview: string;
   sections: { label: string; paragraphs?: string[]; bullets?: string[] }[];
+  screenshots?: { src: string; alt: string; caption: string }[];
   metrics: { value: string; label: string }[];
   links: { label: string; href: string }[];
 }
 
 export const PROJECTS_INTRO =
-  "A .NET payment-matching product in progress, the service behind this page's live numbers, and one ML pipeline.";
+  "A .NET payment-matching product with a live dashboard, the service behind this page's live numbers, and one ML pipeline.";
 
 export const PROJECT_CASES: ProjectCase[] = [
   {
@@ -136,39 +137,72 @@ export const PROJECT_CASES: ProjectCase[] = [
     slug: "hisab",
     title: "Hisab",
     category: ".NET 10 · Payment matching",
-    status: "In progress",
+    status: "Working product · demo data",
     period: "2026",
     summary:
-      "Payment matching for Indian businesses: compares gateway payouts, bank credits and orders, and flags every exception with a reason. Matching engine, streaming CSV parsers and PostgreSQL schema are built and tested; auth and the exceptions inbox are next.",
+      "Payment matching for Indian businesses: gateway payouts, bank credits and orders compared automatically, every exception flagged with a reason and an amount at stake. Built end to end — auth, ingestion, matching engine, exceptions inbox, dashboard, alerts — and proven with benchmarks and chaos tests.",
     overview:
-      "Payment matching for Indian businesses. Hisab compares gateway payouts, bank credits and orders, then flags every exception with a reason. The matching engine, streaming CSV parsers and PostgreSQL schema are built and tested. Auth and the exceptions inbox are next.",
-    stack: [".NET 10", "PostgreSQL", "Matching engine", "Docker", "CI"],
+      "Indian businesses lose money in the gaps between three records: what the gateway says it paid out, what actually landed in the bank, and what customers ordered. Hisab ingests all three, matches them deterministically, and turns everything that does not match into an exception with a reason, an owner and a rupee amount at stake. On the bundled sample data it matches 99.58% of net gateway value, settles 29 of 30 settlements into the bank, and leaves exactly 5 open exceptions totalling ₹81,327.63 — each one explainable.",
+    stack: [".NET 10", "PostgreSQL", "Matching engine", "Docker", "Helm", "CI"],
     code: "https://github.com/yashchhikara5/hisab",
+    cover: "/photos/hisab-overview.jpg",
     art: "hisab",
+    screenshots: [
+      {
+        src: "/photos/hisab-overview.jpg",
+        alt: "Hisab dashboard overview with matched percentage, money-flow bars and amount at risk",
+        caption: "Overview — money in, money matched, money at risk (sample data)",
+      },
+      {
+        src: "/photos/hisab-exceptions.jpg",
+        alt: "Hisab exceptions inbox listing unmatched items with reasons and amounts at stake",
+        caption: "Exceptions inbox — decide what happens to money that did not match",
+      },
+    ],
     sections: [
       {
         label: "What is built",
         bullets: [
-          "A matching engine that compares gateway payouts, bank credits and orders.",
-          "Streaming CSV parsers for the payout, bank and order files.",
-          "A PostgreSQL schema for the matched records and exceptions.",
-          "Tests cover the matching engine, the parsers and the schema.",
+          "Auth and workspaces with owner / finance / viewer roles; membership is checked in the database on every request, not trusted from the token.",
+          "Streaming CSV ingestion for gateway settlements, bank statements and orders, deduplicated by file hash — re-uploading the same file is a no-op.",
+          "A deterministic matching engine: exact ID match, fee/GST/TDS drift checks, UTR matching, amount-and-date-window matching, duplicate and orphan-refund detection. Money is integer paise end to end, never floats.",
+          "Settlement grouping and bank matching, an exceptions inbox with investigate / resolve / write-off lifecycle, manual match and unmatch, and CSV export.",
+          "Outbox alerts with a delivery ledger and dead-letter replay, a professional dashboard, Docker demo and a Helm chart.",
+        ],
+      },
+      {
+        label: "Decisions and trade-offs",
+        bullets: [
+          "Effectively-once over at-least-once: a PostgreSQL lease lock claims files, idempotent upserts absorb redelivery, and hash dedupe makes re-uploads safe. Killing the worker mid-file changes nothing in the final state.",
+          "Per-workspace matching serialisation: bulk inserts alone made 10k rows slower (61.6s) through lock thrash; serialising matching per workspace brought it to 10.6s. Measured, not guessed.",
+          "Explainability over cleverness: every match names its rule and every exception its reason, because a finance user must defend each number.",
+        ],
+      },
+      {
+        label: "Proof, not claims",
+        bullets: [
+          "Sample data: 99.58% of net gateway value matched (450 payments, ₹5,81,883.96), 29/30 settlements settled, 479 total matches, 5 open exceptions — asserted by an acceptance script, not eyeballed.",
+          "Benchmarks: 10,000 rows ingested and matched in 10.6s; 100,000 rows completed with exact counts — 100,000 payment matches, 100 settlement matches, 0 open exceptions.",
+          "Chaos tests at 100k rows: kill -9 the worker mid-processing and restart, two workers concurrently, identical re-upload — all three converge to identical final state.",
         ],
       },
       {
         label: "What comes next",
         bullets: [
-          "Auth, so each business sees only its own data.",
-          "The exceptions inbox, so a person can review and resolve each unmatched item.",
+          "Validating the wedge with real D2C businesses — interviews and concierge pilots before building gateway connectors or billing.",
+          "More gateways and bank formats once a pilot business needs them.",
         ],
       },
     ],
     metrics: [
-      { value: "3", label: "sources compared: gateway payouts, bank credits and orders" },
-      { value: "1", label: "reason attached to every exception" },
-      { value: "2", label: "items next: auth and the exceptions inbox" },
+      { value: "99.58%", label: "of net gateway value matched on sample data" },
+      { value: "100k", label: "rows matched with exact counts, 0 open exceptions" },
+      { value: "3/3", label: "chaos scenarios converge to identical final state" },
     ],
-    links: [{ label: "View code on GitHub", href: "https://github.com/yashchhikara5/hisab" }],
+    links: [
+      { label: "View code on GitHub", href: "https://github.com/yashchhikara5/hisab" },
+      { label: "Benchmarks and chaos results", href: "https://github.com/yashchhikara5/hisab/blob/main/docs/BENCHMARKS.md" },
+    ],
   },
   {
     n: "02",
