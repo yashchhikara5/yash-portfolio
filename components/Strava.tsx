@@ -56,7 +56,7 @@ export function Strava() {
   const date = live.updated_at ? new Date(live.updated_at) : null;
   const synced =
     date && !Number.isNaN(date.getTime())
-      ? date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      ? date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })
       : null;
 
   const counters = [
