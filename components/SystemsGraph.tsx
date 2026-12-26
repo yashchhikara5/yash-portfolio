@@ -168,12 +168,35 @@ export function SystemsGraph() {
               onClick={() => setActive(i)}
               onFocus={() => setActive(i)}
               aria-pressed={isActive}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[10px] border px-3 py-2 font-mono text-xs leading-none transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua active:scale-95 ${
+              className={`absolute hidden -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-[10px] border px-3 py-2 font-mono text-xs leading-none transition-[background-color,border-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua active:scale-95 sm:block ${
                 isActive
                   ? "border-aqua bg-aqua text-navy shadow-[0_0_24px_rgba(45,226,197,0.35)]"
                   : "border-[#344760] bg-[#0d1b31]/90 text-[#c8d5ea] shadow-[0_8px_24px_rgba(0,0,0,0.3)] hover:border-[#7d9bff]/70 hover:text-white"
               }`}
               style={{ left: `${p.x}%`, top: `${p.y}%` }}
+            >
+              {node.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Small screens: the ring labels overlap, so show them as wrapped chips instead. */}
+      <div className="flex flex-wrap gap-2 px-6 pb-5 sm:hidden">
+        {nodes.map((node, i) => {
+          const isActive = i === active;
+          return (
+            <button
+              key={node.label}
+              type="button"
+              onClick={() => setActive(i)}
+              onFocus={() => setActive(i)}
+              aria-pressed={isActive}
+              className={`rounded-[10px] border px-2.5 py-2 font-mono text-[11px] leading-none transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua active:scale-95 ${
+                isActive
+                  ? "border-aqua bg-aqua text-navy"
+                  : "border-[#344760] bg-[#0d1b31]/90 text-[#c8d5ea]"
+              }`}
             >
               {node.label}
             </button>

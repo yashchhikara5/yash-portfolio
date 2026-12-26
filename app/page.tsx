@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { lifeArt } from "@/components/art";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
@@ -21,6 +22,14 @@ import {
   PROJECT_CASES,
   WORK,
 } from "@/lib/content";
+import { pageMetadata, SITE_TITLE } from "@/lib/seo";
+
+export const metadata: Metadata = pageMetadata({
+  title: SITE_TITLE,
+  description: PROFILE.metaDescription,
+  path: "/",
+  absoluteTitle: true,
+});
 
 export default function Home() {
   return (

@@ -5,6 +5,7 @@ import { ScrollProgress } from "@/components/ScrollProgress";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PROFILE } from "@/lib/content";
+import { OG_IMAGE, SITE_TITLE, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const sans = Manrope({ subsets: ["latin"], variable: "--nf-sans", display: "swap" });
@@ -15,22 +16,27 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-const TITLE = `${PROFILE.fullName} — Backend engineer (.NET)`;
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yashchhikara.com";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: TITLE,
+    default: SITE_TITLE,
     template: `%s — ${PROFILE.fullName}`,
   },
   description: PROFILE.metaDescription,
   openGraph: {
-    title: TITLE,
+    title: SITE_TITLE,
     description: PROFILE.metaDescription,
     url: "/",
-    siteName: TITLE,
+    siteName: PROFILE.fullName,
+    locale: "en_US",
     type: "website",
+    images: [OG_IMAGE],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: PROFILE.metaDescription,
+    images: [OG_IMAGE.url],
   },
 };
 

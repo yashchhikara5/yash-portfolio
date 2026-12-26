@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { Button, Eyebrow } from "@/components/primitives";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Page not found",
-};
+  description: "The page may be old, or the page may have moved. Go back to the home page or view the projects.",
+  noIndex: true,
+});
 
 export default function NotFound() {
   return (

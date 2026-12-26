@@ -278,13 +278,13 @@ export const EXPERIENCE = {
     "Reconciliation services, distributed locks, notification pipelines and production operations at S&P Global Market Intelligence, plus an internship before that.",
   resumeLabel: "Download résumé",
   bullets: [
-    "Performance at production scale: contributor inside the existing service. Production consolidated archives reach ~8 GB zipped. Measured the write path at 320 to 336 seconds per 25,000-item batch against a ~2 second database phase, then cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Also fixed zip handling above 2 GB.",
-    "Effectively once processing: contributor inside the existing worker. Designed and built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat with conditional takeover, instance-scoped release and a cap of 2 large files in flight over SQS at-least-once delivery.",
-    "Ownership end to end: primary author of the Notification Service, with data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. It passed QA and UAT end-to-end tests and removed manual report fetching from S3 for QA and operations.",
-    "Production reliability: resolved 154 production issues in 2026, including 82 high priority and 14 TechOps escalations. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
-    "CI/CD and releases: maintain GitHub Actions pipelines with SonarQube, Mend and Fortify gates, and raised 34 pull requests across Helm deployment repos supporting releases every 2 to 3 weeks.",
-    "Platform work: contribute across the Task Coordinator's Scheduler, Delivery and API services, including configurable parallel message processing, and work with Product on Price, Valuation and Event Date logic.",
-    "Modernisation: upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
+    "Performance at production scale: Contributor inside the existing service. Production consolidated archives reach ~8 GB zipped. Measured the write path at 320 to 336 seconds per 25,000-item batch against a ~2 second database phase, then cut a 1.4 GB test archive from 7h 21m to 2h 11m (~70%) with streaming, buffered writes and bounded batching. Also fixed zip handling above 2 GB.",
+    "Effectively once processing: Contributor inside the existing worker. Designed and built a MySQL/Dapper distributed lock keyed by the S3 file key, with insert-based acquire, heartbeat with conditional takeover, instance-scoped release and a cap of 2 large files in flight over SQS at-least-once delivery.",
+    "Ownership end to end: Primary author of the Notification Service, with data-driven subscriptions, event and delivery ledgers, lease-based dispatch, outbox relay, DLQ handling, Helm chart and runbook. It passed QA and UAT end-to-end tests and removed manual report fetching from S3 for QA and operations.",
+    "Production reliability: Resolved 154 production issues in 2026, including 82 high priority and 14 TechOps escalations. Added phase-level logging, CloudWatch SQS-age and DLQ alerts, and runbooks.",
+    "CI/CD and releases: Maintain GitHub Actions pipelines with SonarQube, Mend and Fortify gates, and raised 34 pull requests across Helm deployment repos supporting releases every 2 to 3 weeks.",
+    "Platform work: Contribute across the Task Coordinator's Scheduler, Delivery and API services, including configurable parallel message processing, and work with Product on Price, Valuation and Event Date logic.",
+    "Modernisation: Upgraded the Reconciliation Lambda from .NET 8 to .NET 10, and tuned MySQL queries, schemas and partitioning.",
   ],
 } as const;
 
@@ -368,12 +368,14 @@ export const CONTACT_PAGE = {
     "If you are building a team, or working through a backend problem with queues, files or deadlines, email is the fastest way to reach me.",
   emailLabel: "Email",
   ctaLabel: "Send an email",
+  elsewhereLabel: "Elsewhere",
   channelsLabel: "You can also find me on",
+  reachLabel: "Reach",
   bestLabel: "Email is the best way to reach me.",
   location: `${PROFILE.location} · India Standard Time`,
   privacyLabel: "Privacy",
   privacy:
-    "No contact forms and no trackers. This site loads no analytics scripts and sets no cookies.",
+    "No contact forms, no cookies and no ad trackers. This site uses Cloudflare Web Analytics, which counts visits without cookies.",
 } as const;
 
 /* ------------------------------------------------------------------ */

@@ -5,12 +5,14 @@ import { PageHero } from "@/components/PageHero";
 import { Photo } from "@/components/Photo";
 import { ArrowLink, Button, FadeIn, SectionIntro } from "@/components/primitives";
 import { ABOUT, PROFILE } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About",
   description:
     "Yash Chhikara is a .NET backend engineer in Gurugram, India. From a Delhi classroom to production systems at S&P Global Market Intelligence.",
-};
+  path: "/about/",
+});
 
 export default function AboutPage() {
   return (

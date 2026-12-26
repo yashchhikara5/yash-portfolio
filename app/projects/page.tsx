@@ -12,12 +12,14 @@ import {
   PROJECTS_INTRO,
   TOOLKIT,
 } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Projects",
   description:
     "Case studies: Hisab, a .NET 10 payment-matching product in progress, Strava Sync on AWS serverless, and Fraud Risk Scoring with LightGBM and SHAP.",
-};
+  path: "/projects/",
+});
 
 export default function ProjectsPage() {
   return (

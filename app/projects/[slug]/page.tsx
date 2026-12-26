@@ -6,6 +6,7 @@ import { coverArt } from "@/components/art";
 import { Photo } from "@/components/Photo";
 import { ArrowLink, BASE_CURVE, Button, Eyebrow, FadeIn, FOCUS, Tag } from "@/components/primitives";
 import { PROJECT_CASES } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -21,7 +22,12 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = PROJECT_CASES.find((p) => p.slug === slug);
   if (!project) return {};
-  return { title: project.title, description: project.summary };
+  return pageMetadata({
+    title: project.title,
+    description: project.summary,
+    path: `/projects/${project.slug}/`,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({
@@ -118,7 +124,7 @@ export default async function CaseStudyPage({
         <div className="mx-auto max-w-[1480px] px-6 py-16 sm:px-8 sm:py-20">
           <FadeIn>
             <div className="grid gap-6 lg:grid-cols-[150px_1fr] lg:gap-12">
-              <Eyebrow className="lg:pt-2">— Overview</Eyebrow>
+              <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-faint lg:pt-2">— Overview</h2>
               <div>
                 <p className="max-w-3xl text-xl leading-relaxed tracking-[-0.015em] text-ink sm:text-2xl">
                   {project.overview}
@@ -145,9 +151,9 @@ export default async function CaseStudyPage({
             {project.sections.map((section, i) => (
               <FadeIn key={section.label}>
                 <div className="grid gap-5 border-t border-line pt-8 lg:grid-cols-[150px_1fr] lg:gap-12">
-                  <Eyebrow className="lg:pt-1">
+                  <h2 className="font-mono text-xs uppercase tracking-[0.14em] text-faint lg:pt-1">
                     {String(i + 1).padStart(2, "0")} / {section.label}
-                  </Eyebrow>
+                  </h2>
                   <div className="max-w-3xl">
                     {section.paragraphs?.map((p) => (
                       <p key={p} className="text-base leading-relaxed text-muted sm:text-lg">

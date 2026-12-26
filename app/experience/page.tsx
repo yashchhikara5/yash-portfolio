@@ -12,12 +12,14 @@ import {
   Tag,
 } from "@/components/primitives";
 import { BACKGROUND, EXPERIENCE, PLATFORM, PROFILE, WORK } from "@/lib/content";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Experience",
   description:
     "Software Development Engineer (.NET) at S&P Global Market Intelligence: reconciliation pipeline, distributed lock, Notification Service, production reliability and CI/CD.",
-};
+  path: "/experience/",
+});
 
 export default function ExperiencePage() {
   return (

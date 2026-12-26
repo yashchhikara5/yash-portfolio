@@ -46,6 +46,7 @@ Everything is in **`lib/content.ts`**:
 | `APPROACH` | Four habits |
 | `BACKGROUND` | Toolkit, education, certifications |
 | `CONTACT_PAGE` | Contact copy and privacy note |
+| `lib/seo.ts` | Per-page title, description, canonical, Open Graph and Twitter tags, plus the default share image `public/og.jpg` |
 
 ## CV
 
@@ -76,3 +77,12 @@ The deploy workflow never uploads or deletes `strava.json`, because the worker o
 The site is static (`output: "export"`, `trailingSlash: true`) hosted on AWS S3 behind Cloudflare at `https://yashchhikara.com`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `out/` and syncs it to the S3 bucket.
 
 Repository secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_REGION`, `S3_BUCKET`, and optionally `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` for the cache purge.
+
+The build writes `sitemap.xml` and `robots.txt` from `app/sitemap.ts` and `app/robots.ts`.
+
+### One-time hosting settings (outside this repo)
+
+- **S3 static website hosting:** set the error document to `404.html`, so missing paths serve the branded page instead of the S3 XML error. The index document is `index.html`.
+- **Cloudflare Email Address Obfuscation:** turn it off (Scrape Shield). It rewrites `mailto:` links and email text, which causes a React page-load error on every page.
+- **Cloudflare managed robots.txt:** if Cloudflare still serves the Content Signals Policy file, turn off the managed robots.txt rule (AI Crawl Control, or Security Settings filtered by Bot traffic), so the `robots.txt` from this build is served.
+- **Cloudflare Web Analytics:** the privacy note on `/contact/` says Cloudflare Web Analytics counts visits without cookies. If you turn Web Analytics off, update `CONTACT_PAGE.privacy` to match.
