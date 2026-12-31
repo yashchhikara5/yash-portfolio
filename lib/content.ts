@@ -376,6 +376,7 @@ export const ABOUT = {
   galleryIntro:
     "A half marathon in 1h 52m, 50 km rides, a Royal Enfield at sunset and the mountains whenever I can get to them. The training numbers on the home page update themselves; these are the moments behind them.",
   gallery: [
+    { photo: "/photos/team.jpg", caption: "The Cappitech team · Gurugram", alt: "Yash with his Cappitech team colleagues" },
     { photo: "/photos/run-half-marathon.jpg", caption: "Half marathon · 22.31 km · 1h 52m", alt: "Yash lying on the road with his half marathon medal, Strava stats showing 22.31 km in 1h 52m" },
     { photo: "/photos/cycle-50k.jpg", caption: "50.38 km ride · Delhi", alt: "Yash's bicycle on a wet Delhi road as a plane takes off overhead" },
     { photo: "/photos/bullet-sunset.jpg", caption: "Royal Enfield · golden hour", alt: "A Royal Enfield Classic 350 parked by the road at sunset" },
