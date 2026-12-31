@@ -1,3 +1,7 @@
+"use client";
+
+import { useState } from "react";
+
 const STEPS = [
   { n: "01", title: "Files land in S3", text: "Consolidated archives up to ~8 GB zipped, ~750 files a weekday." },
   { n: "02", title: "Events, filtered", text: "EventBridge rules route what matters into SQS queues with DLQs." },
@@ -8,12 +12,13 @@ const STEPS = [
 const STACK = ["C# · .NET 10", "AWS S3 · SQS · Lambda", "MySQL", "Docker · Helm", "GitHub Actions"];
 
 export function ProductionShape() {
+  const [active, setActive] = useState(0);
   return (
     <div className="overflow-hidden rounded-[26px] border border-bg/12 bg-white/[0.04] p-6 shadow-[0_34px_80px_rgba(0,0,0,0.35)] backdrop-blur sm:p-8">
       <p className="font-mono text-xs uppercase tracking-[0.14em] text-aqua">— The shape of my production work</p>
       <ol className="mt-7 space-y-0">
         {STEPS.map((s, i) => (
-          <li key={s.n} className="relative flex gap-5 pb-7 last:pb-1">
+          <li key={s.n} onMouseEnter={() => setActive(i)} onClick={() => setActive(i)} className={`relative flex cursor-pointer gap-5 rounded-2xl px-3 py-3 pb-7 transition-all duration-300 last:pb-3 ${active === i ? "bg-white/[0.06]" : "opacity-60 hover:opacity-90"}`}>
             {i < STEPS.length - 1 ? (
               <span aria-hidden className="absolute left-[19px] top-11 h-[calc(100%-2.4rem)] w-px bg-bg/15" />
             ) : null}

@@ -61,7 +61,7 @@ export function SiteHeader() {
   return (
     <>
     <header
-      className={`sticky top-0 z-50 border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`sticky top-0 z-[60] border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
       } ${open ? "" : hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
     >

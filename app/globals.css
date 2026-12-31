@@ -128,3 +128,9 @@ h4 {
     animation: none;
   }
 }
+
+/* Justified body copy for a cleaner editorial edge. */
+main p {
+  text-align: justify;
+  hyphens: auto;
+}
