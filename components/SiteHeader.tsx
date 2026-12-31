@@ -31,7 +31,7 @@ export function SiteHeader() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 320 && y > lastY + 8 && !open);
+      setHidden(false);
       if (y < lastY - 8 || y < 320) setHidden(false);
       lastY = y;
     };
@@ -78,7 +78,7 @@ export function SiteHeader() {
             Yash Chhikara <span className="text-aqua">.</span>
           </span>
           <span className="mt-1.5 hidden font-mono text-[10px] uppercase tracking-[0.14em] text-bg/50 sm:block">
-            Backend engineer · .NET
+            Software engineer · .NET
           </span>
         </Link>
 

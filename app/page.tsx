@@ -82,7 +82,18 @@ export default function Home() {
           </div>
 
           <FadeIn>
-            <ProductionShape />
+            <div className="relative mx-auto max-w-[520px]">
+              <div aria-hidden className="absolute inset-x-8 bottom-0 top-16 rounded-full bg-[radial-gradient(circle,rgba(45,226,197,0.22),transparent_65%)] blur-2xl" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/photos/portrait-cutout.webp"
+                alt={`Portrait of ${PROFILE.fullName}`}
+                width={660}
+                height={856}
+                fetchPriority="high"
+                className="relative w-full drop-shadow-[0_32px_60px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
+              />
+            </div>
           </FadeIn>
         </div>
 
@@ -134,6 +145,12 @@ export default function Home() {
           <span className="text-sm text-muted">Learning <strong className="text-ink">Azure AI (AI-200)</strong></span>
           <span className="text-sm text-muted">Contributing to <strong className="text-ink">Brighter</strong> and <strong className="text-ink">Wolverine</strong></span>
           <span className="ml-auto hidden font-mono text-xs text-faint md:block">Press Cmd+K</span>
+        </div>
+      </section>
+
+      <section className="border-b border-line bg-navy-2 text-bg">
+        <div className="mx-auto max-w-[1480px] px-6 py-16 sm:px-8">
+          <ProductionShape />
         </div>
       </section>
 
@@ -230,7 +247,7 @@ export default function Home() {
                 </div>
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between bg-[linear-gradient(transparent,rgba(7,17,31,0.75))] px-5 pb-5 pt-12 font-mono text-xs uppercase tracking-[0.08em] text-bg">
                   <span>{PROFILE.fullName}</span>
-                  <span className="text-aqua">Backend · .NET</span>
+                  <span className="text-aqua">Software · .NET</span>
                 </figcaption>
               </figure>
             </FadeIn>

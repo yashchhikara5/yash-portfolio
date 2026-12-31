@@ -65,7 +65,7 @@ export const PAGES = [
 
 export const HOME = {
   eyebrow: `${PROFILE.fullName} · ${PROFILE.location}`,
-  status: "Backend engineer at S&P Global Market Intelligence",
+  status: "Software engineer at S&P Global Market Intelligence",
   titleLead: "Backend systems that hold up.",
   titleAccent: "Reports that stay right.",
   intro:
