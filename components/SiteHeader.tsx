@@ -62,7 +62,7 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
-      } ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
+      } ${open ? "" : hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
     >
       <div
         className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 px-6 transition-all duration-500 sm:px-8 ${
