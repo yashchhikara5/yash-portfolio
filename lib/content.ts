@@ -329,11 +329,12 @@ export const EXPERIENCE = {
 
 export const ABOUT = {
   label: "About",
-  title: "From a Delhi classroom to production systems.",
+  title: "From Sonipat to production systems.",
   intro: [
-    "I am a .NET backend engineer in Gurugram, India. I studied computer science at Guru Gobind Singh Indraprastha University in Delhi, and graduated in 2024 with a CGPA of 9.2 out of 10.",
-    "Since June 2024 I have worked at S&P Global Market Intelligence on Cappitech, its regulatory reporting platform. My days sit inside reconciliation services, task coordination, queues, locks and production incidents.",
-    "Outside work I lift, run and travel. This site is my own project too: I built it, and the Strava service that keeps its numbers current.",
+    "I grew up in Sonipat, Haryana, where my favourite memories are school friends, studying together, and cricket. Tech pulled me in early — YouTube tutorials, sci-fi shows and films — and I learned to program in school.",
+    "At GGSIPU in Delhi (B.Tech CSE, 2024, CGPA 9.2/10), I did hackathons, the college fest, and organised IEEE talks on RAG architectures, AI and machine learning. S&P Global came through campus placement: a coding assessment and four interview rounds. Since June 2024 I have worked on Cappitech, its regulatory reporting platform — my first big team, and a domain that was completely new to me.",
+    "I was overweight for most of my life, peaking around 120 kg. Through the gym, running and cycling, I lost about 50 kg. It taught me what hard work and consistency actually mean, and how to balance work with health.",
+    "I lost 50 kg the same way I fix production systems: measure honestly, show up daily, and don't quit when it's slow.",
   ],
   journeyLabel: "01 / Journey",
   journeyTitle: "A route that is still unfolding.",
@@ -345,7 +346,7 @@ export const ABOUT = {
       tag: "Delhi NCR",
       place: "Delhi",
       title: "Roots and education",
-      text: "Delhi is home. B.Tech in Computer Science and Engineering at GGSIPU, graduated in 2024 with CGPA 9.2/10, then six months as a full stack intern before joining S&P Global.",
+      text: "Sonipat is where I grew up; Delhi is home now. B.Tech CSE at GGSIPU, graduated 2024 with CGPA 9.2/10 — hackathons, the college fest, and IEEE talks on RAG, AI and ML along the way.",
       photo: "/photos/delhi.jpg",
       alt: "Yash in Delhi at golden hour",
       art: "campus" as const,
@@ -355,7 +356,7 @@ export const ABOUT = {
       tag: "Gurugram",
       place: "Gurugram",
       title: "Production systems",
-      text: "S&P Global Market Intelligence, Cappitech team. Reconciliation and Task Coordinator services that file regulatory reports for capital-markets clients.",
+      text: "Joined S&P Global through campus placement — a coding assessment and four interview rounds. Cappitech team: reconciliation and task-coordination services for regulatory reporting.",
       photo: "/photos/gurugram-office.jpg",
       alt: "Office towers in Gurugram",
       art: "office" as const,
@@ -365,7 +366,7 @@ export const ABOUT = {
       tag: "Off the clock",
       place: "On the road",
       title: "Fitness, running, travel",
-      text: "The gym is my reset. Road and trail runs near Gurugram clear my head. A new map and a new view change how a problem looks.",
+      text: "I lost about 50 kg through the gym, running and cycling. My favourite trip was the UAE: my sister in Dubai, Abu Dhabi, and snorkelling in Fujairah.",
       photo: "/photos/shangarh.jpg",
       alt: "A meadow in Shangarh with a dog",
       art: "travel" as const,
@@ -389,7 +390,7 @@ export const ABOUT = {
   languagesLabel: "03 / Languages",
   languagesTitle: "Two languages, one clear style",
   languagesText:
-    "I work in English and think in Hindi. Moving between them taught me to explain hard decisions in plain words, without losing precision.",
+    "English and Hindi, mostly. I dabble in German and French on Duolingo — nothing serious yet.",
   languages: [
     { name: "English", level: "Professional" },
     { name: "Hindi", level: "Native" },
@@ -397,13 +398,13 @@ export const ABOUT = {
   curiosityLabel: "04 / Curiosity",
   curiosityTitle: "What keeps me exploring",
   curiosityText:
-    "I am drawn to systems that must be right under failure, and to the tools that show what really happens in production.",
+    "I like learning topics I know little about. Sci-fi, on screen and on the page, and keeping up with what is happening in the world.",
   curiosity: [
     "Distributed systems",
     "Performance under load",
     "Idempotency and retries",
     "Observability and runbooks",
-    "Fraud and anomaly detection",
+    "Science fiction",
     "Strength training",
     "Running",
     "Travel",
