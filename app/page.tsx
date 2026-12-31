@@ -86,10 +86,10 @@ export default function Home() {
               <div aria-hidden className="absolute inset-x-8 bottom-0 top-16 rounded-full bg-[radial-gradient(circle,rgba(45,226,197,0.22),transparent_65%)] blur-2xl" />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="/photos/portrait-cutout.webp"
+                src="/photos/portrait-cutout-v2.webp"
                 alt={`Portrait of ${PROFILE.fullName}`}
                 width={660}
-                height={856}
+                height={907}
                 fetchPriority="high"
                 className="relative w-full drop-shadow-[0_32px_60px_rgba(0,0,0,0.45)] [mask-image:linear-gradient(to_bottom,black_88%,transparent_100%)]"
               />
@@ -148,12 +148,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="border-b border-line bg-navy-2 text-bg">
-        <div className="mx-auto max-w-[1480px] px-6 py-16 sm:px-8">
-          <ProductionShape />
-        </div>
-      </section>
-
       {/* Selected work */}
       <section className="border-b border-line bg-bg">
         <div className="mx-auto max-w-[1480px] px-6 py-20 sm:px-8 sm:py-28">
@@ -205,10 +199,11 @@ export default function Home() {
 
       {/* How I work */}
       <section className="border-b border-line bg-bg">
-        <div className="mx-auto max-w-[1480px] px-6 py-20 sm:px-8 sm:py-28">
+        <div className="mx-auto grid max-w-[1480px] items-start gap-12 px-6 py-20 sm:px-8 sm:py-28 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
+          <div>
           <SectionIntro label={APPROACH.label} title={APPROACH.title} intro={APPROACH.intro} />
 
-          <ol className="mt-12 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+          <ol className="mt-12 grid gap-3.5 sm:grid-cols-2">
             {APPROACH.habits.map((h) => (
               <li key={h.n} className="h-full">
                 <FadeIn className="h-full">
@@ -222,6 +217,12 @@ export default function Home() {
               </li>
             ))}
           </ol>
+          </div>
+          <FadeIn>
+            <div className="rounded-[26px] bg-navy p-2 text-bg shadow-[0_24px_70px_rgba(7,17,31,0.25)]">
+              <ProductionShape />
+            </div>
+          </FadeIn>
         </div>
       </section>
 
