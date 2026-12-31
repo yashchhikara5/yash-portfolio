@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 /**
  * Photo slot. Serves responsive WebP variants (public/photos/webp/) with
@@ -22,6 +22,12 @@ export function Photo({
 }) {
   const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+
+  // Cached images can finish before hydration attaches onLoad.
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) setLoaded(true);
+  }, []);
 
   if (failed) {
     return <>{children ?? null}</>;
@@ -36,6 +42,7 @@ export function Photo({
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
+      ref={imgRef}
       src={src}
       srcSet={srcSet}
       sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 900px"

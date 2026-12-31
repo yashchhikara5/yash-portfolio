@@ -31,8 +31,8 @@ export function SiteHeader() {
     const onScroll = () => {
       const y = window.scrollY;
       setScrolled(y > 24);
-      setHidden(y > 320 && y > lastY + 4 && !open);
-      if (y < lastY - 4) setHidden(false);
+      setHidden(y > 320 && y > lastY + 8 && !open);
+      if (y < lastY - 8 || y < 320) setHidden(false);
       lastY = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -61,7 +61,7 @@ export function SiteHeader() {
   return (
     <>
     <header
-      className={`sticky top-0 z-[60] border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`sticky top-0 z-[60] border-b border-bg/10 text-bg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
       } ${open ? "" : hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
     >
@@ -167,7 +167,7 @@ export function SiteHeader() {
                   <li
                     key={p.href}
                     style={{ transitionDelay: `${Math.min(i * 60, 360)}ms` }}
-                    className={`transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
                       open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
                     }`}
                   >
