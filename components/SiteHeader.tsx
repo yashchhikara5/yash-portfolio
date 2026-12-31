@@ -13,6 +13,39 @@ function isActive(pathname: string, href: string) {
 export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [mounted, setMounted] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setMounted(true);
+    } else {
+      const t = setTimeout(() => setMounted(false), 350);
+      return () => clearTimeout(t);
+    }
+  }, [open]);
+
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      setScrolled(y > 24);
+      setHidden(y > 320 && y > lastY + 4 && !open);
+      if (y < lastY - 4) setHidden(false);
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [open]);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -26,8 +59,16 @@ export function SiteHeader() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-bg/10 bg-navy/90 text-bg backdrop-blur-xl">
-      <div className="mx-auto flex min-h-[76px] max-w-[1480px] items-center justify-between gap-6 px-6 sm:px-8">
+    <header
+      className={`sticky top-0 z-50 border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
+      } ${hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
+    >
+      <div
+        className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 px-6 transition-all duration-500 sm:px-8 ${
+          scrolled && !open ? "min-h-[60px]" : "min-h-[76px]"
+        }`}
+      >
         <Link
           href="/"
           className="flex min-w-max flex-col leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
@@ -98,10 +139,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {open ? (
+      {mounted ? (
         <div
           id="mobile-nav"
-          className="fixed inset-x-0 bottom-0 top-[76px] z-40 overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg sm:px-8 lg:hidden"
+          aria-hidden={!open}
+          className={`absolute inset-x-0 top-full z-40 h-[calc(100dvh-76px)] overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 lg:hidden ${
+            open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"
+          }`}
         >
           <nav aria-label="Mobile">
             <ul className="space-y-1">

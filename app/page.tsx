@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { lifeArt } from "@/components/art";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
+import { CountUp } from "@/components/CountUp";
 import { Photo } from "@/components/Photo";
 import { RevealTagline } from "@/components/RevealTagline";
 import { Strava } from "@/components/Strava";
@@ -90,7 +91,7 @@ export default function Home() {
             {HOME.stats.map((s) => (
               <FadeIn key={s.label}>
                 <div>
-                  <dt className="text-4xl font-bold leading-none tracking-[-0.04em] sm:text-5xl">{s.value}</dt>
+                  <dt className="text-4xl font-bold leading-none tracking-[-0.04em] sm:text-5xl"><CountUp value={s.value} /></dt>
                   <dd className="mt-2.5 max-w-[15rem] font-mono text-xs uppercase leading-relaxed tracking-[0.06em] text-bg/45">
                     {s.label}
                   </dd>
