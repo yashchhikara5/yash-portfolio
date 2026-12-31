@@ -62,7 +62,7 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-50 border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
-      } ${hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
+      } ${hidden && !open ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
     >
       <div
         className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 px-6 transition-all duration-500 sm:px-8 ${
@@ -143,7 +143,7 @@ export function SiteHeader() {
         <div
           id="mobile-nav"
           aria-hidden={!open}
-          className={`absolute inset-x-0 top-full z-40 h-[calc(100dvh-76px)] overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 lg:hidden ${
+          className={`fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 lg:hidden ${
             open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"
           }`}
         >
