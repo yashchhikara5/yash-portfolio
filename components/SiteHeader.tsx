@@ -59,6 +59,7 @@ export function SiteHeader() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`sticky top-0 z-50 border-b border-bg/10 text-bg transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
@@ -139,12 +140,23 @@ export function SiteHeader() {
         </div>
       </div>
 
+    </header>
+
       {mounted ? (
+        <>
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+          className={`fixed inset-0 z-40 bg-navy/30 backdrop-blur-[2px] transition-opacity duration-300 lg:hidden ${
+            open ? "opacity-100" : "pointer-events-none opacity-0"
+          }`}
+        />
         <div
           id="mobile-nav"
           aria-hidden={!open}
-          className={`fixed inset-x-0 top-[76px] bottom-0 z-40 overflow-y-auto border-t border-bg/10 bg-navy px-6 py-9 text-bg transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-8 lg:hidden ${
-            open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-3 opacity-0"
+          className={`fixed right-4 top-[88px] z-50 w-[min(320px,calc(100vw-2rem))] origin-top-right overflow-y-auto rounded-[24px] border border-white/15 bg-navy/80 p-5 text-bg shadow-[0_32px_80px_rgba(7,17,31,0.55)] backdrop-blur-2xl transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] lg:hidden ${
+            open ? "visible scale-100 translate-y-0 opacity-100" : "invisible scale-95 -translate-y-2 opacity-0"
           }`}
         >
           <nav aria-label="Mobile">
@@ -163,8 +175,8 @@ export function SiteHeader() {
                       href={p.href}
                       aria-current={active ? "page" : undefined}
                       onClick={() => setOpen(false)}
-                      className={`flex items-center justify-between border-b border-bg/10 py-4 font-mono text-sm font-medium uppercase tracking-[0.1em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua ${
-                        active ? "text-aqua" : "text-bg/75 hover:text-white"
+                      className={`flex items-center justify-between rounded-2xl px-4 py-3.5 font-mono text-sm font-medium uppercase tracking-[0.1em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua ${
+                        active ? "bg-white/10 text-aqua" : "text-bg/80 hover:bg-white/5 hover:text-white"
                       }`}
                     >
                       {p.label}
@@ -175,7 +187,7 @@ export function SiteHeader() {
               })}
             </ul>
           </nav>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
+          <div className="mt-4 flex flex-wrap items-center gap-4 border-t border-white/10 px-2 pt-4">
             <a
               href={PROFILE.cv}
               download=""
@@ -190,7 +202,8 @@ export function SiteHeader() {
             </span>
           </div>
         </div>
+        </>
       ) : null}
-    </header>
+    </>
   );
 }
