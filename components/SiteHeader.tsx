@@ -14,7 +14,6 @@ export function SiteHeader() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  const [hidden, setHidden] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -27,14 +26,7 @@ export function SiteHeader() {
   }, [open]);
 
   useEffect(() => {
-    let lastY = window.scrollY;
-    const onScroll = () => {
-      const y = window.scrollY;
-      setScrolled(y > 24);
-      setHidden(false);
-      if (y < lastY - 8 || y < 320) setHidden(false);
-      lastY = y;
-    };
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, [open]);
@@ -63,7 +55,7 @@ export function SiteHeader() {
     <header
       className={`sticky top-0 z-[60] border-b border-bg/10 text-bg transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
         open ? "bg-navy" : "bg-navy/90 backdrop-blur-xl"
-      } ${open ? "" : hidden ? "-translate-y-full" : "translate-y-0"} ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
+      } ${scrolled ? "shadow-[0_12px_40px_rgba(7,17,31,0.35)]" : ""}`}
     >
       <div
         className={`mx-auto flex max-w-[1480px] items-center justify-between gap-6 px-6 transition-all duration-500 sm:px-8 ${

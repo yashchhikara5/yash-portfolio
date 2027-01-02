@@ -29,12 +29,15 @@ export function CommandPalette() {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  const restoreRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (open) {
+      restoreRef.current = document.activeElement as HTMLElement;
       setTerm([]);
       setTimeout(() => inputRef.current?.focus(), 50);
     } else {
       setQuery("");
+      restoreRef.current?.focus?.();
     }
   }, [open]);
 
@@ -76,11 +79,14 @@ export function CommandPalette() {
     <div className="fixed inset-0 z-[80] flex items-start justify-center bg-navy/50 px-4 pt-[12vh] backdrop-blur-sm" onClick={() => setOpen(false)}>
       <div
         role="dialog"
+        aria-modal="true"
         aria-label="Command palette"
         className="w-full max-w-xl overflow-hidden rounded-[24px] border border-white/15 bg-navy/90 text-bg shadow-[0_40px_100px_rgba(7,17,31,0.6)] backdrop-blur-2xl"
         onClick={(e) => e.stopPropagation()}
       >
+        <label htmlFor="command-palette-input" className="sr-only">Command</label>
         <input
+          id="command-palette-input"
           ref={inputRef}
           value={query}
           onChange={(e) => setQuery(e.target.value)}

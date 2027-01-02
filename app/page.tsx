@@ -140,7 +140,7 @@ export default function Home() {
       {/* Now strip */}
       <section className="border-b border-line bg-card">
         <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-8 gap-y-3 px-6 py-5 sm:px-8">
-          <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Now — Dec 2026</span>
+          <span className="font-mono text-xs uppercase tracking-[0.14em] text-accent">Now — Jan 2027</span>
           <span className="text-sm text-muted">Building <strong className="text-ink">Hisab</strong> and <strong className="text-ink">SuryaOps</strong></span>
           <span className="text-sm text-muted">Learning <strong className="text-ink">Azure AI (AI-200)</strong></span>
           <span className="text-sm text-muted">Contributing to <strong className="text-ink">Brighter</strong> and <strong className="text-ink">Wolverine</strong></span>
