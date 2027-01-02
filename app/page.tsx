@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { lifeArt } from "@/components/art";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { CountUp } from "@/components/CountUp";
@@ -58,8 +58,11 @@ export default function Home() {
                   {HOME.titleAccent}
                 </span>
               </h1>
-              <p className="mt-8 max-w-[670px] text-base leading-relaxed text-bg/65 sm:text-lg">
+              <p className="mt-8 max-w-[670px] text-base leading-relaxed text-bg/75 sm:text-lg">
                 {HOME.intro}
+              </p>
+              <p className="mt-5 font-mono text-xs uppercase tracking-[0.1em] text-aqua">
+                Distributed systems · Production reliability · .NET on AWS
               </p>
             </FadeIn>
             <FadeIn>
@@ -76,6 +79,9 @@ export default function Home() {
                   icon={<ArrowRight className="size-4" />}
                 >
                   {HOME.secondary.label}
+                </Button>
+                <Button href={PROFILE.cv} variant="ghost" icon={<Download className="size-4" />}>
+                  Download CV
                 </Button>
               </div>
             </FadeIn>
@@ -103,7 +109,7 @@ export default function Home() {
               <FadeIn key={s.label}>
                 <div>
                   <dt className="text-4xl font-bold leading-none tracking-[-0.04em] sm:text-5xl"><CountUp value={s.value} /></dt>
-                  <dd className="mt-2.5 max-w-[15rem] font-mono text-xs uppercase leading-relaxed tracking-[0.06em] text-bg/45">
+                  <dd className="mt-2.5 max-w-[15rem] font-mono text-xs uppercase leading-relaxed tracking-[0.06em] text-bg/65">
                     {s.label}
                   </dd>
                 </div>
@@ -114,7 +120,7 @@ export default function Home() {
 
         <div className="relative border-t border-bg/10">
           <div className="mx-auto flex max-w-[1480px] flex-wrap items-center gap-x-10 gap-y-4 px-6 py-7 sm:px-8">
-            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bg/50">Working with</span>
+            <span className="font-mono text-xs uppercase tracking-[0.14em] text-bg/65">Working with</span>
             <span className="flex items-center gap-2.5 text-xl font-black tracking-[-0.02em] text-bg">
               <span aria-hidden className="flex size-9 items-center justify-center rounded-lg bg-[#c8102e] text-sm font-black text-white">S&amp;P</span>
               S&amp;P Global

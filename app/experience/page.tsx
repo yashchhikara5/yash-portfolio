@@ -72,6 +72,19 @@ export default function ExperiencePage() {
                 </h2>
                 <p className="mt-5 max-w-3xl text-base leading-relaxed text-muted sm:text-lg">{WORK.summary}</p>
 
+                <div className="mt-8 grid gap-4 md:grid-cols-3">
+                  {[
+                    ["Archive performance", "~70% faster consolidation (7h 21m to 2h 11m on a 1.4 GB test archive; production archives reach ~8 GB zipped)."],
+                    ["Notification Service", "Designed and led end to end; QA/UAT passed, launch gated on downstream platform testing."],
+                    ["Production reliability", "154 production issues resolved in 2026, 82 high priority, 14 TechOps escalations."],
+                  ].map(([title, text]) => (
+                    <div key={title} className="rounded-2xl border border-line bg-white p-5">
+                      <h3 className="text-lg font-bold tracking-[-0.02em] text-ink">{title}</h3>
+                      <p className="mt-2 text-sm leading-relaxed text-muted">{text}</p>
+                    </div>
+                  ))}
+                </div>
+
                 <ul className="mt-8 space-y-4">
                   {EXPERIENCE.bullets.map((b) => {
                     const [head, ...rest] = b.split(": ");
@@ -107,14 +120,14 @@ export default function ExperiencePage() {
                   {PLATFORM.stats.map((s) => (
                     <div key={s.label}>
                       <dt className="text-3xl font-bold leading-none tracking-[-0.04em] sm:text-5xl">{s.value}</dt>
-                      <dd className="mt-2.5 font-mono text-xs uppercase leading-snug tracking-[0.06em] text-bg/45">
+                      <dd className="mt-2.5 font-mono text-xs uppercase leading-snug tracking-[0.06em] text-bg/65">
                         {s.label}
                       </dd>
                     </div>
                   ))}
                 </dl>
                 <p className="mt-7 max-w-3xl text-base leading-relaxed text-bg/75">{PLATFORM.text}</p>
-                <p className="mt-4 font-mono text-xs leading-relaxed tracking-[0.06em] text-bg/45">
+                <p className="mt-4 font-mono text-xs leading-relaxed tracking-[0.06em] text-bg/65">
                   {PLATFORM.source}
                 </p>
               </div>

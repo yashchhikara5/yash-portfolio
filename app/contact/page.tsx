@@ -86,7 +86,7 @@ export default function ContactPage() {
                     className="group flex items-center justify-between gap-4 rounded-[18px] border border-bg/15 bg-bg/[0.04] px-5 py-4 transition-colors duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-aqua/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-aqua"
                   >
                     <span className="min-w-0">
-                      <span className="block font-mono text-xs uppercase tracking-[0.12em] text-bg/45">
+                      <span className="block font-mono text-xs uppercase tracking-[0.12em] text-bg/65">
                         {l.label}
                       </span>
                       <span className="mt-1 block truncate text-base font-semibold text-bg">
@@ -109,7 +109,7 @@ export default function ContactPage() {
             <h2 className="mt-3 text-2xl font-bold leading-tight tracking-[-0.04em]">
               {CONTACT_PAGE.bestLabel}
             </h2>
-            <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-bg/45">
+            <p className="mt-3 font-mono text-xs uppercase tracking-[0.1em] text-bg/65">
               {CONTACT_PAGE.location}
             </p>
           </FadeIn>

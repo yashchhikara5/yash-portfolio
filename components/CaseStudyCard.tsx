@@ -24,7 +24,7 @@ export function CaseStudyCard({
         href={href}
         tabIndex={-1}
         aria-hidden
-        className={`group relative block overflow-hidden rounded-3xl bg-navy shadow-[0_24px_70px_rgba(7,17,31,0.16)] ${
+        className={`group relative block overflow-hidden rounded-3xl bg-navy shadow-[0_24px_70px_rgba(7,17,31,0.16)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_32px_90px_rgba(7,17,31,0.28)] ${
           flip ? "md:order-2" : ""
         }`}
       >
