@@ -143,7 +143,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       "Payment matching for Indian businesses: gateway payouts, bank credits and orders compared automatically, every exception flagged with a reason and an amount at stake. Built end to end — auth, ingestion, matching engine, exceptions inbox, dashboard, alerts — and proven with benchmarks and chaos tests.",
     overview:
       "Indian businesses lose money in the gaps between three records: what the gateway says it paid out, what actually landed in the bank, and what customers ordered. Hisab ingests all three, matches them deterministically, and turns everything that does not match into an exception with a reason, an owner and a rupee amount at stake. On the bundled sample data it matches 99.58% of net gateway value, settles 29 of 30 settlements into the bank, and leaves exactly 5 open exceptions totalling ₹81,327.63 — each one explainable.",
-    stack: [".NET 10", "PostgreSQL", "Matching engine", "Docker", "Helm", "CI"],
+    stack: [".NET 10", "PostgreSQL", "EF Core + SQL Server", "Angular", "Azure", "Terraform"],
     code: "https://github.com/yashchhikara5/hisab",
     cover: "/photos/hisab-overview.jpg",
     art: "hisab",
@@ -200,6 +200,7 @@ export const PROJECT_CASES: ProjectCase[] = [
       { value: "3/3", label: "chaos scenarios converge to identical final state" },
     ],
     links: [
+      { label: "Live demo on Azure", href: "https://hisab-e27fxl-api.orangeplant-d0c29346.centralindia.azurecontainerapps.io" },
       { label: "View code on GitHub", href: "https://github.com/yashchhikara5/hisab" },
       { label: "Benchmarks and chaos results", href: "https://github.com/yashchhikara5/hisab/blob/main/docs/BENCHMARKS.md" },
     ],
